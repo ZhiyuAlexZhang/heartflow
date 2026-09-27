@@ -1,0 +1,827 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style>
+<title>HeartFlow 中秋节</title>
+<meta name="description" content="HeartFlow Level 2 prototype: teacher soundboard for the Mid-Autumn Festival lessons.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+  :root {
+    --paper: #FFF8EC;
+    --paper-2: #FBEFD9;
+    --card: #FFFFFF;
+    --ink: #2B211A;
+    --muted: #8A7561;
+    --line: #EAD9BF;
+    --accent: #F08A1D;
+    --accent-soft: #FDE3C2;
+    --accent-ink: #B85E05;
+    --moon: #6E6BB0;
+    --moon-soft: #E3E1F7;
+    --pink: #F4A29B;
+    --green: #5C9E56;
+    --shadow: 0 10px 30px rgba(120, 80, 20, 0.12);
+    --focus: 0 0 0 3px var(--paper), 0 0 0 6px var(--accent);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #171A2F;
+      --paper-2: #1F2340;
+      --card: #252A4C;
+      --ink: #F5EDDD;
+      --muted: #B3AAC8;
+      --line: #383D67;
+      --accent: #F5A03A;
+      --accent-soft: #4A3A22;
+      --accent-ink: #FFD08A;
+      --moon: #B9B5F2;
+      --moon-soft: #33366A;
+      --pink: #F4A29B;
+      --green: #7FC278;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #171A2F;
+    --paper-2: #1F2340;
+    --card: #252A4C;
+    --ink: #F5EDDD;
+    --muted: #B3AAC8;
+    --line: #383D67;
+    --accent: #F5A03A;
+    --accent-soft: #4A3A22;
+    --accent-ink: #FFD08A;
+    --moon: #B9B5F2;
+    --moon-soft: #33366A;
+    --pink: #F4A29B;
+    --green: #7FC278;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: none; box-shadow: var(--focus); }
+
+  .app {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding-inline: 16px;
+    padding-block: 10px 12px;
+    gap: 10px;
+    max-width: 1400px;
+    margin-inline: auto;
+  }
+
+  /* Header */
+  .top {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .brand {
+    font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
+    font-size: 22px; line-height: 1; letter-spacing: 0.02em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .brand small { font-family: "Noto Sans SC", sans-serif; font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+  .lessons { display: flex; gap: 6px; flex-wrap: wrap; }
+  .lesson-tab {
+    border: 1.5px solid var(--line); background: var(--card); border-radius: 999px;
+    padding: 6px 14px; font-weight: 500; font-size: 14px;
+  }
+  .lesson-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .lesson-tab .lv { opacity: .7; font-size: 12px; margin-right: 4px; }
+  .top-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    border: 1.5px solid var(--line); background: var(--card); border-radius: 999px;
+    width: 38px; height: 38px; display: grid; place-items: center; font-size: 16px;
+  }
+  .icon-btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+
+  /* Stage */
+  .stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr minmax(180px, 230px);
+    gap: 14px;
+    min-height: 0;
+  }
+  .main-btn {
+    position: relative;
+    border: 3px solid var(--line);
+    background: var(--card);
+    border-radius: 26px;
+    padding: 14px 14px 16px;
+    display: grid;
+    grid-template-rows: 1fr auto auto;
+    gap: 8px;
+    min-height: 0;
+    box-shadow: var(--shadow);
+    transition: transform .12s ease, border-color .2s ease, background .2s ease;
+    overflow: hidden;
+    text-align: center;
+  }
+  .main-btn:active { transform: scale(.985); }
+  .main-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .main-btn .art {
+    min-height: 0; display: grid; place-items: center; overflow: hidden;
+  }
+  .main-btn .art img {
+    width: 100%; height: 100%; max-width: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .main-btn .art .glyph {
+    font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
+    font-size: clamp(64px, 12vw, 150px); line-height: 1; color: var(--accent);
+  }
+  .main-btn .name {
+    font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
+    font-size: clamp(22px, 2.6vw, 34px); line-height: 1.1;
+  }
+  .bars { display: flex; justify-content: center; gap: 8px; height: 10px; }
+  .bars i { display: block; height: 10px; border-radius: 999px; background: var(--accent); opacity: .9; }
+  .bars .l { width: 78%; } .bars .m { width: 40%; } .bars .s { width: 18%; }
+  .main-btn .progress {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: transparent;
+  }
+  .main-btn .progress i { display: block; height: 100%; width: 0%; background: var(--accent); }
+  .main-btn .badge {
+    position: absolute; top: 12px; left: 14px; font-size: 12px; color: var(--muted);
+    background: var(--paper); border-radius: 999px; padding: 2px 9px; border: 1px solid var(--line);
+  }
+  .main-btn[aria-pressed="true"] .badge { color: var(--accent-ink); border-color: var(--accent); }
+
+  /* Side column */
+  .side { display: grid; grid-template-rows: auto 1fr 1fr auto; gap: 10px; min-height: 0; }
+  .side-head { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-inline: 4px; }
+  .signal-btn {
+    border: 3px solid var(--line); background: var(--card); border-radius: 22px;
+    display: grid; grid-template-rows: 1fr auto; gap: 4px; padding: 12px; min-height: 0;
+    box-shadow: var(--shadow); text-align: center; position: relative; overflow: hidden;
+    transition: transform .12s ease, border-color .2s ease, background .2s ease;
+  }
+  .signal-btn:active { transform: scale(.98); }
+  .signal-btn[aria-pressed="true"] { border-color: var(--moon); background: var(--moon-soft); }
+  .signal-btn .sig-art { display: grid; place-items: center; min-height: 0; }
+  .signal-btn svg { width: min(100%, 92px); height: auto; }
+  .signal-btn .name { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-size: 22px; line-height: 1.1; }
+  .signal-btn .sub { font-size: 11px; color: var(--muted); }
+  .signal-btn .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; }
+  .signal-btn .progress i { display: block; height: 100%; width: 0%; background: var(--moon); }
+  .stop-btn {
+    border: 2px solid var(--line); background: var(--paper-2); border-radius: 18px;
+    padding: 12px; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .stop-btn .sq { width: 14px; height: 14px; border-radius: 3px; background: var(--ink); opacity: .8; }
+
+  /* Footer */
+  .foot {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px; color: var(--muted);
+  }
+  .now { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); flex: none; }
+  .dot.on { background: var(--green); box-shadow: 0 0 0 4px rgba(92,158,86,.18); }
+  .now b { color: var(--ink); font-weight: 500; }
+  .now .t { font-variant-numeric: tabular-nums; }
+  .foot .spacer { flex: 1; }
+  .vol { display: flex; align-items: center; gap: 8px; }
+  .vol input { width: 120px; accent-color: var(--accent); }
+  .seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg button { border: 0; background: var(--card); padding: 5px 12px; font-size: 13px; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+  /* Overlay: start / loading */
+  .veil {
+    position: fixed; inset: 0; background: var(--paper); display: grid; place-items: center; z-index: 20;
+    padding: 24px;
+  }
+  .veil[hidden] { display: none; }
+  .veil .box { text-align: center; max-width: 420px; display: grid; gap: 14px; justify-items: center; }
+  .veil h1 { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-size: 40px; margin: 0; line-height: 1.1; }
+  .veil p { margin: 0; color: var(--muted); }
+  .veil .go {
+    border: 0; background: var(--accent); color: #fff; border-radius: 999px; padding: 14px 34px;
+    font-size: 18px; font-weight: 700; box-shadow: var(--shadow);
+  }
+  .veil .go[disabled] { opacity: .6; }
+  .loadbar { width: 240px; height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .loadbar i { display: block; height: 100%; width: 0%; background: var(--accent); transition: width .2s; }
+
+  /* Drawer */
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 92vw);
+    background: var(--card); border-left: 1px solid var(--line); box-shadow: var(--shadow);
+    transform: translateX(105%); transition: transform .25s ease; z-index: 15;
+    display: grid; grid-template-rows: auto 1fr; padding-top: env(safe-area-inset-top, 0px);
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .drawer header h2 { margin: 0; font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-size: 22px; font-weight: 400; flex: 1; }
+  .drawer .body { overflow-y: auto; padding: 16px 18px 40px; -webkit-user-select: text; user-select: text; }
+  .drawer .body h3 { font-size: 14px; color: var(--accent-ink); letter-spacing: .06em; margin: 20px 0 6px; }
+  .drawer .body h3:first-child { margin-top: 0; }
+  .drawer .body p { margin: 0 0 10px; max-width: 62ch; }
+  .drawer .body p.note { color: var(--muted); font-size: 13px; }
+  .cue {
+    display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--accent); color: var(--accent-ink);
+    background: var(--accent-soft); border-radius: 999px; padding: 4px 12px; margin: 4px 0 10px; font-weight: 500;
+  }
+  .cue.sig { border-color: var(--moon); color: var(--moon); background: var(--moon-soft); }
+  .cue[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .cue.sig[aria-pressed="true"] { background: var(--moon); color: #fff; }
+  .kbd { font-family: ui-monospace, Menlo, monospace; font-size: 12px; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; background: var(--paper); }
+  .help-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .help-list li { display: flex; gap: 10px; align-items: baseline; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--paper);
+    padding: 10px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 30;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 900px) {
+    .stage { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(160px, 1fr); }
+    .side { grid-column: 1 / -1; grid-template-columns: 1fr 1fr auto; grid-template-rows: auto; align-items: stretch; }
+    .side-head { grid-column: 1 / -1; }
+    .signal-btn { min-height: 110px; }
+    .main-btn .name { font-size: 22px; }
+  }
+  @media (max-width: 560px) {
+    .app { padding-inline: 16px; }
+    .stage { grid-template-columns: 1fr; grid-auto-rows: minmax(150px, auto); }
+    .side { grid-template-columns: 1fr 1fr; }
+    .stop-btn { grid-column: 1 / -1; }
+    .vol input { width: 90px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .main-btn, .signal-btn, .drawer { transition: none; }
+  }
+</style>
+
+<div class="app" id="app">
+  <div class="top">
+    <div class="brand">心乐律动 <small>HeartFlow · Level 2 原型</small></div>
+    <div class="lessons" role="tablist" id="lessons"></div>
+    <div class="top-right">
+      <button class="icon-btn" id="storyBtn" title="故事旁白" aria-label="故事旁白" aria-pressed="false">📖</button>
+      <button class="icon-btn" id="helpBtn" title="说明与快捷键" aria-label="说明与快捷键" aria-pressed="false">?</button>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <!-- three main buttons injected here -->
+    <div class="side">
+      <div class="side-head">Side Signals · 随时触发</div>
+      <button class="signal-btn" id="sig0" aria-pressed="false" data-kind="signal" data-index="0">
+        <div class="sig-art">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="30" fill="#FFD66B"/>
+            <circle cx="40" cy="42" r="5" fill="#F2B84B" opacity=".7"/>
+            <circle cx="58" cy="58" r="7" fill="#F2B84B" opacity=".7"/>
+            <circle cx="60" cy="38" r="3" fill="#F2B84B" opacity=".7"/>
+            <g stroke="#FFD66B" stroke-width="3" stroke-linecap="round">
+              <line x1="50" y1="8" x2="50" y2="16"/><line x1="50" y1="84" x2="50" y2="92"/>
+              <line x1="8" y1="50" x2="16" y2="50"/><line x1="84" y1="50" x2="92" y2="50"/>
+              <line x1="20" y1="20" x2="26" y2="26"/><line x1="74" y1="74" x2="80" y2="80"/>
+              <line x1="80" y1="20" x2="74" y2="26"/><line x1="26" y1="74" x2="20" y2="80"/>
+            </g>
+          </svg>
+        </div>
+        <div class="name">月亮</div>
+        <div class="sub" id="sig0sub"></div>
+        <div class="progress"><i></i></div>
+      </button>
+      <button class="signal-btn" id="sig1" aria-pressed="false" data-kind="signal" data-index="1">
+        <div class="sig-art">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M14 22 L70 62" stroke="#B9B5F2" stroke-width="10" stroke-linecap="round" opacity=".5"/>
+            <path d="M22 18 L72 58" stroke="#FFD66B" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="74,52 86,60 80,72 72,66 66,74 60,60 48,58 60,50 62,38 70,48" fill="#FFD66B"/>
+            <circle cx="24" cy="78" r="2.5" fill="#FFD66B"/><circle cx="86" cy="24" r="2" fill="#FFD66B"/><circle cx="40" cy="90" r="1.8" fill="#FFD66B"/>
+          </svg>
+        </div>
+        <div class="name">流星</div>
+        <div class="sub" id="sig1sub"></div>
+        <div class="progress"><i></i></div>
+      </button>
+      <button class="stop-btn" id="stopBtn"><span class="sq"></span> 停 <span class="kbd">空格</span></button>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="now"><span class="dot" id="dot"></span><span id="nowText">未播放</span></div>
+    <div class="spacer"></div>
+    <div class="seg" role="group" aria-label="Side signal 期间主音乐">
+      <button id="modeDuck" aria-pressed="true">信号时主音乐减弱</button>
+      <button id="modePause" aria-pressed="false">信号时暂停</button>
+    </div>
+    <div class="vol"><span>音量</span><input type="range" id="vol" min="0" max="100" value="90" aria-label="音量"></div>
+  </div>
+</div>
+
+<div class="veil" id="veil">
+  <div class="box">
+    <h1>心乐律动</h1>
+    <p>Level 2 · 中秋节 · 教师端原型<br>先把 iPad 接上音箱，然后点开始。</p>
+    <div class="loadbar"><i id="loadbarFill"></i></div>
+    <p id="loadText">正在加载音乐…</p>
+    <button class="go" id="goBtn" disabled>开始上课</button>
+  </div>
+</div>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <header>
+    <h2 id="drawerTitle">故事旁白</h2>
+    <button class="icon-btn" id="drawerClose" aria-label="关闭">✕</button>
+  </header>
+  <div class="body" id="drawerBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  // ---------- Lesson data ----------
+  // bars: l = 长 (half note), m = 一拍 (quarter), ss = 短短 (two eighths). Taken from the 时值 worksheets.
+  const LESSONS = [
+    {
+      id: 'change', level: 'L2', title: '嫦娥奔月',
+      mains: [
+        { id: 'piao',  name: '嫦娥飘',   file: 'audio/change-piao.mp3',   img: 'img/change-piao.png',   bars: ['l'] },
+        { id: 'zou',   name: '嫦娥走',   file: 'audio/change-zou.mp3',    img: 'img/change-zou.png',    bars: ['m'] },
+        { id: 'tiaowu',name: '嫦娥跳舞', file: 'audio/change-tiaowu.mp3', img: 'img/change-tiaowu.png', bars: ['s','s'] },
+      ],
+      story: [
+        ['h','第一层｜飘'],
+        ['p','嫦娥吃下了仙丹。过了一会儿，她忽然觉得自己的身体变得越来越轻，越来越轻……长长的裙摆轻轻地飘了起来。咦？这是怎么回事？紧接着，嫦娥的双脚也慢慢离开了地面，她真的飘起来了！'],
+        ['cue','piao','🎵 飘 ①'],
+        ['p','嫦娥轻轻地向上飘，慢慢飘上了天空。她越飘越高，低头一看，刚才还在身边的房子变小了，树也变小了，远处的山好像也变得小小的。可是嫦娥还在继续向上升……'],
+        ['cue','piao','🎵 飘 ②'],
+        ['p','她越飘越高，越飘越远。渐渐地，天空变暗了，嫦娥来到了高高的夜空。一颗、两颗、三颗……好多星星在她身边亮了起来。就在星星的前面，她突然看见，哇，好大、好亮的月亮！嫦娥向着月亮继续飘去。'],
+        ['cue','piao','🎵 飘 ③'],
+        ['p','越来越近，越来越近……终于，她轻轻地落在了月亮上。'],
+        ['h','第二层｜走'],
+        ['p','嫦娥站稳了脚，看看四周。脚下是一片银白色的月光，周围安安静静的。远处，好像有一座宫殿。“那是什么地方？”嫦娥决定过去看看。'],
+        ['cue','zou','🎵 走 ①'],
+        ['p','她一步一步走到宫殿前，抬起头，好高的大门呀！嫦娥轻轻推开门，里面静悄悄的，一个人也没有。她很好奇，决定进去看看。'],
+        ['cue','zou','🎵 走 ②'],
+        ['p','嫦娥这里走走，那里看看，慢慢走进了月宫。走着走着，她发现前面有一扇大大的窗户，于是向窗边走去。'],
+        ['cue','zou','🎵 走 ③'],
+        ['p','她来到窗前，向很远很远的地方望去。远处，有一个小小的、熟悉的世界，那就是她刚刚离开的家。'],
+        ['h','第三层｜飘 + 走'],
+        ['p','嫦娥很快发现，在月宫里有一件特别奇妙的事情：她可以在月宫里一步一步地走，可是有时候身体忽然变得轻轻的，她又会慢慢飘起来。等双脚轻轻落到地面，她又可以继续向前走。'],
+        ['p','听听音乐，嫦娥现在是在走，还是飘起来了呢？'],
+        ['cue','piao','🎵 飘'], ['cue','zou','🎵 走'],
+        ['note','此处不再加入旁白，直接沿用“飘”和“走”音乐，由老师自由切换。'],
+        ['h','第四层｜加入跳舞'],
+        ['p','日子一天天过去。月宫虽然很美，可是这里实在太安静了。嫦娥想：“每天只有我一个人，我还可以做些什么呢？”她忽然想起来，我最喜欢跳舞呀！于是嫦娥张开长长的衣袖，在月光下跳起了舞。'],
+        ['cue','tiaowu','🎵 跳舞 ①'],
+        ['p','跳完一支舞，嫦娥开心极了。原来一个人在月宫，也可以这么好玩！她换了一个地方，又跳起了另一支舞。'],
+        ['cue','tiaowu','🎵 跳舞 ②'],
+        ['p','月亮越来越亮，嫦娥看着自己的影子落在银白色的地面上。“再来一次！”'],
+        ['cue','tiaowu','🎵 跳舞 ③'],
+        ['h','第五层｜飘 + 走 + 跳舞'],
+        ['p','从这以后，嫦娥慢慢习惯了月宫里的生活。有时候，她喜欢在月宫里到处走一走；有时候走着走着，身体忽然变得轻轻的，她就飘了起来；还有的时候，她的心里好像响起了音乐，于是就在月光下跳起舞来。'],
+        ['p','仔细听听音乐，这时候，嫦娥在干什么呢？'],
+        ['cue','piao','🎵 飘'], ['cue','zou','🎵 走'], ['cue','tiaowu','🎵 跳舞'],
+        ['note','自由切换三种已经熟悉的音乐。可以改变顺序、连续重复同一种音乐，或逐渐加快切换，让孩子真正通过聆听判断，而不是记忆顺序。'],
+        ['h','结尾'],
+        ['p','最后，音乐慢慢安静下来。嫦娥走到月宫的窗前，抬头看看星星，又低头看看遥远的人间。从那以后，她就住在了月宫里。每当夜晚来临，人们抬起头，看见天空中那一轮又大、又圆、又亮的月亮，就会想起，住在月宫里的嫦娥。'],
+      ]
+    },
+    {
+      id: 'yutu', level: 'L2', title: '玉兔捣药',
+      mains: [
+        { id: 'kan',    name: '玉兔看',   file: 'audio/yutu-kan.mp3',    img: 'img/yutu-kan.png',    bars: ['l'] },
+        { id: 'tiao',   name: '玉兔跳',   file: 'audio/yutu-tiao.mp3',   img: 'img/yutu-tiao.png',   bars: ['m'] },
+        { id: 'daoyao', name: '玉兔捣药', file: 'audio/yutu-daoyao.mp3', img: 'img/yutu-daoyao.png', bars: ['s','s'] },
+      ],
+      story: [
+        ['p','嫦娥一个人住在月宫里，虽然每天可以在月亮上走一走、飘一飘、跳跳舞，可是时间久了，她还是觉得有一点孤单。于是，有一只小兔子来到了月亮上，陪嫦娥一起生活。它就是，玉兔。'],
+        ['h','第一层｜看'],
+        ['p','玉兔第一次来到月亮，什么都没有见过。它刚刚站稳，就竖起两只长长的耳朵，睁大眼睛，这里是什么地方呀？它先向这边看看，又向那边看看。远处银白色的月光下面，好像有什么东西……'],
+        ['cue','kan','🎵 看 ①'],
+        ['p','玉兔东看看、西看看，什么都觉得新鲜。走着走着，它发现前面有一座好大的宫殿。“咦？这里面会有什么呢？”玉兔把脑袋探过去，仔仔细细地看。'],
+        ['cue','kan','🎵 看 ②'],
+        ['p','原来，这就是嫦娥住的月宫！玉兔继续往里面看，忽然发现月宫深处好像还藏着什么东西。“那又是什么？”'],
+        ['cue','kan','🎵 看 ③'],
+        ['h','第二层｜跳'],
+        ['p','玉兔看了半天，终于忍不住了：“我要过去看看！”可是兔子怎么赶路呢？当然是，跳！'],
+        ['cue','tiao','🎵 跳 ①'],
+        ['p','玉兔跳过月宫的大门，跳过银白色的月光，一蹦一跳地向前跑。跳着跳着，它发现前面好像还有一个院子。里面会不会藏着更有趣的东西？玉兔赶紧跳过去看看！'],
+        ['cue','tiao','🎵 跳 ②'],
+        ['p','它越跳越开心，一会儿跳到这里，一会儿又跳到那里。忽然，它看见远处有一个奇怪的影子。“那是什么呀？”'],
+        ['cue','tiao','🎵 跳 ③'],
+        ['note','到这里可以进入 看 / 跳 自由切换。玉兔一会儿停下来仔细看看，一会儿发现了什么，又赶紧跳过去。接下来它是在“看”，还是在“跳”，让孩子直接听音乐判断。'],
+        ['cue','kan','🎵 看'], ['cue','tiao','🎵 跳'],
+        ['h','第三层｜发现捣药工具'],
+        ['p','玉兔跳到了那个奇怪的影子旁边，停下来仔细一看，地上放着一个大大的药臼，还有一根长长的药杵。“这是什么呀？”玉兔拿起药杵，试着往药臼里，咚！哎呀，好大的声音！它又试了一下。咚、咚、咚……原来，这是用来捣药的！'],
+        ['cue','daoyao','🎵 捣药 ①'],
+        ['p','玉兔越捣越有劲。一下、一下，每一下都要稳稳地落进药臼里。捣了一会儿，它低头闻了闻，嗯……好像还没有做好。“那我再捣一会儿！”'],
+        ['cue','daoyao','🎵 捣药 ②'],
+        ['p','这一次，玉兔认真地把药捣呀、捣呀……终于，药做好了！'],
+        ['h','第四层｜看 + 跳 + 捣药'],
+        ['p','从这以后，玉兔也在月宫里住了下来。它每天都忙忙碌碌的：有时候，它竖起长长的耳朵，在月宫里到处看看；发现了什么有趣的东西，就赶紧跳过去；到了做药的时候，它又拿起长长的药杵，认真地捣起药来。'],
+        ['p','可是现在，玉兔到底在做什么呢？仔细听音乐，它是在看？在跳？还是在捣药？'],
+        ['cue','kan','🎵 看'], ['cue','tiao','🎵 跳'], ['cue','daoyao','🎵 捣药'],
+        ['h','Side Signals｜随时发生的小意外'],
+        ['p','有时候，它正看得入神，咻！一颗流星突然划过天空！玉兔吓了一跳，赶紧躲开！'],
+        ['sig',1,'☄️ 流星 Signal'],
+        ['p','还有时候，它正在跳、正在看，甚至正在认真捣药……突然，脚下传来：轰隆隆隆……“怎么回事？！”原来，月震来了！玉兔跟着月亮摇呀摇、晃呀晃……直到月亮重新安静下来，它才继续刚才的事情。'],
+        ['sig',0,'🌕 月亮 / 月震 Signal'],
+        ['note','这两个 Side Signals 不需要固定放在 Storyline 的某一个位置。老师可以在“看 / 跳 / 捣药”的任何音乐中突然触发，结束以后再回到原来的音乐。'],
+        ['h','Ending'],
+        ['p','一天的工作终于结束了。玉兔放下药杵，蹦蹦跳跳地回到了嫦娥身边。从此以后，安静的月宫里不再只有嫦娥一个人。嫦娥有了一个小伙伴，而月亮上，也多了一只每天东看看、西跳跳，还忙着捣药的小玉兔。'],
+      ]
+    },
+    {
+      id: 'wugang', level: 'L3', title: '吴刚砍树', experimental: true,
+      mains: [
+        { id: 'w2', name: '二拍子', file: 'audio/wugang-2.mp3', glyph: '2', bars: ['m','m'] },
+        { id: 'w3', name: '三拍子', file: 'audio/wugang-3.mp3', glyph: '3', bars: ['m','m','m'] },
+        { id: 'w4', name: '四拍子', file: 'audio/wugang-4.mp3', glyph: '4', bars: ['m','m','m','m'] },
+      ],
+      story: [
+        ['note','Level 3 的吴刚砍树目前只有三段不同拍子的音乐，没有旁白稿。这里作为“同一结构、不同内容”的演示放进来，不在 Level 2 spec 之内。'],
+      ]
+    }
+  ];
+
+  // Side signals: the Level 2 spec asks for 月亮/月震 and 流星, but there is no audio for them yet.
+  // The two short Level 3 clips stand in until Xing records the real ones.
+  const SIGNALS = [
+    { id: 'moon',   name: '月亮',  file: 'audio/signal-yueguang.mp3',  placeholder: '占位音频：月光闪耀' },
+    { id: 'meteor', name: '流星',  file: 'audio/signal-yunzheyue.mp3', placeholder: '占位音频：云遮月' },
+  ];
+
+  // ---------- Audio engine ----------
+  const XF = 0.35;         // loop crossfade seconds
+  const SWITCH = 0.6;      // main-to-main crossfade seconds
+  const DUCK = 0.18;       // main gain under a signal
+  const SILENCE = 0.003;   // trim threshold
+
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AC({ latencyHint: 'interactive' });
+  const master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
+  const buffers = new Map();   // file -> { buffer, start, end }
+
+  function trimBounds(buf) {
+    const n = buf.length, chs = buf.numberOfChannels;
+    const data = []; for (let c = 0; c < chs; c++) data.push(buf.getChannelData(c));
+    let s = 0, e = n - 1;
+    // scan a coarse grid first (every 64 samples): ~75k checks per channel instead of millions
+    const STEP = 64;
+    scanS: for (; s < n; s += STEP) for (let c = 0; c < chs; c++) if (data[c][s] > SILENCE || data[c][s] < -SILENCE) break scanS;
+    scanE: for (; e > s; e -= STEP) for (let c = 0; c < chs; c++) if (data[c][e] > SILENCE || data[c][e] < -SILENCE) break scanE;
+    s = Math.max(0, s - STEP); e = Math.min(n - 1, e + STEP);
+    return { start: Math.max(0, s / buf.sampleRate - 0.01), end: Math.min(buf.duration, e / buf.sampleRate + 0.05) };
+  }
+  const yieldToUI = () => new Promise(r => setTimeout(r, 0));
+
+  async function loadAll(onProgress) {
+    const files = new Set();
+    LESSONS.forEach(l => l.mains.forEach(m => files.add(m.file)));
+    SIGNALS.forEach(s => files.add(s.file));
+    const list = [...files]; let done = 0;
+    // fetch in parallel, decode one at a time so the page stays responsive on an iPad
+    const bytes = await Promise.all(list.map(f => fetch(f).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))).catch(err => { console.warn('fetch failed', f, err); return null; })));
+    for (let i = 0; i < list.length; i++) {
+      const f = list[i];
+      try {
+        if (!bytes[i]) throw new Error('no data');
+        const buf = await new Promise((ok, bad) => ctx.decodeAudioData(bytes[i], ok, bad));
+        buffers.set(f, { buffer: buf, ...trimBounds(buf) });
+      } catch (err) {
+        console.warn('decode failed', f, err);
+        buffers.set(f, null);
+      }
+      done++; onProgress(done / list.length);
+      await yieldToUI();
+    }
+  }
+
+  // equal-power fade curves
+  const CURVE_N = 64;
+  const fadeIn = new Float32Array(CURVE_N), fadeOut = new Float32Array(CURVE_N);
+  for (let i = 0; i < CURVE_N; i++) { const t = i / (CURVE_N - 1); fadeIn[i] = Math.sin(t * Math.PI / 2); fadeOut[i] = Math.cos(t * Math.PI / 2); }
+
+  // A Loop plays one buffer forever with crossfaded iterations, through its own lane gain.
+  class Loop {
+    constructor(entry) {
+      this.entry = entry;
+      this.lane = ctx.createGain(); this.lane.gain.value = 0; this.lane.connect(master);
+      this.nodes = []; this.timer = null; this.nextTime = 0; this.startedAt = 0; this.dead = false;
+      this.len = entry.end - entry.start;
+    }
+    scheduleOne(t, first) {
+      const src = ctx.createBufferSource(); src.buffer = this.entry.buffer;
+      const g = ctx.createGain(); src.connect(g); g.connect(this.lane);
+      const L = this.len;
+      if (first) { g.gain.setValueAtTime(1, t); }
+      else { g.gain.setValueAtTime(0, t); g.gain.setValueCurveAtTime(fadeIn, t, XF); }
+      g.gain.setValueAtTime(1, t + L - XF);
+      g.gain.setValueCurveAtTime(fadeOut, t + L - XF, XF);
+      src.start(t, this.entry.start, L);
+      src.stop(t + L + 0.02);
+      src.onended = () => { src.disconnect(); g.disconnect(); this.nodes = this.nodes.filter(n => n !== src); };
+      this.nodes.push(src);
+      this.nextTime = t + L - XF;
+    }
+    start(fade) {
+      const t = ctx.currentTime + 0.03;
+      this.startedAt = t;
+      this.scheduleOne(t, true);
+      this.lane.gain.cancelScheduledValues(t);
+      if (fade > 0) { this.lane.gain.setValueAtTime(0.0001, t); this.lane.gain.exponentialRampToValueAtTime(1, t + fade); }
+      else this.lane.gain.setValueAtTime(1, t);
+      this.timer = setInterval(() => this.tick(), 200);
+    }
+    tick() {
+      if (this.dead) return;
+      while (this.nextTime < ctx.currentTime + 1.0) this.scheduleOne(this.nextTime, false);
+    }
+    position() { // 0..1 within the current iteration
+      const el = (ctx.currentTime - this.startedAt) % (this.len - XF);
+      return Math.max(0, Math.min(1, el / (this.len - XF)));
+    }
+    stop(fade) {
+      if (this.dead) return; this.dead = true;
+      clearInterval(this.timer);
+      const t = ctx.currentTime;
+      this.lane.gain.cancelScheduledValues(t);
+      this.lane.gain.setValueAtTime(Math.max(0.0001, this.lane.gain.value), t);
+      this.lane.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.05, fade));
+      const nodes = this.nodes, lane = this.lane;
+      setTimeout(() => { nodes.forEach(n => { try { n.stop(); } catch (e) {} }); lane.disconnect(); }, (fade + 0.1) * 1000);
+    }
+    duck(to, secs) {
+      const t = ctx.currentTime;
+      this.lane.gain.cancelScheduledValues(t);
+      this.lane.gain.setValueAtTime(Math.max(0.0001, this.lane.gain.value), t);
+      this.lane.gain.exponentialRampToValueAtTime(Math.max(0.0001, to), t + secs);
+    }
+  }
+
+  const state = {
+    lessonIdx: 0,
+    mainIdx: -1,          // active main button index, -1 = none
+    loop: null,
+    signal: null,         // { src, gain, index, endAt, startAt }
+    mode: 'duck',         // 'duck' | 'pause'
+    pausedMain: -1,       // main to resume after a signal in pause mode
+  };
+
+  function currentLesson() { return LESSONS[state.lessonIdx]; }
+
+  function playMain(i, fromCue) {
+    const lesson = currentLesson();
+    const m = lesson.mains[i]; const entry = buffers.get(m.file);
+    if (!entry) { toast('这段音乐没有加载成功：' + m.name); return; }
+    if (state.mainIdx === i && state.loop && !fromCue) { stopMain(); return; }
+    if (state.loop) state.loop.stop(SWITCH);
+    const loop = new Loop(entry);
+    loop.start(state.loop ? SWITCH : 0.08);
+    state.loop = loop; state.mainIdx = i; state.pausedMain = -1;
+    if (state.signal && state.mode === 'duck') loop.duck(DUCK, 0.05);
+    render();
+  }
+  function stopMain() {
+    if (state.loop) state.loop.stop(0.5);
+    state.loop = null; state.mainIdx = -1; state.pausedMain = -1;
+    render();
+  }
+  function stopAll() {
+    stopMain(); stopSignal(true);
+  }
+
+  function playSignal(i) {
+    const s = SIGNALS[i]; const entry = buffers.get(s.file);
+    if (!entry) { toast('这段信号没有加载成功：' + s.name); return; }
+    stopSignal(false);
+    const t = ctx.currentTime + 0.02;
+    const src = ctx.createBufferSource(); src.buffer = entry.buffer;
+    const g = ctx.createGain(); g.gain.value = 1; src.connect(g); g.connect(master);
+    const dur = entry.end - entry.start;
+    src.start(t, entry.start, dur);
+    const sig = { src, gain: g, index: i, startAt: t, endAt: t + dur };
+    state.signal = sig;
+    if (state.loop) {
+      if (state.mode === 'duck') state.loop.duck(DUCK, 0.12);
+      else { state.pausedMain = state.mainIdx; state.loop.stop(0.25); state.loop = null; }
+    }
+    src.onended = () => { if (state.signal === sig) { state.signal = null; g.disconnect(); afterSignal(); } };
+    render();
+  }
+  function stopSignal(silent) {
+    const sig = state.signal; if (!sig) return;
+    state.signal = null;
+    const t = ctx.currentTime;
+    sig.gain.gain.cancelScheduledValues(t);
+    sig.gain.gain.setValueAtTime(sig.gain.gain.value, t);
+    sig.gain.gain.linearRampToValueAtTime(0, t + 0.15);
+    try { sig.src.stop(t + 0.16); } catch (e) {}
+    if (!silent) afterSignal();
+  }
+  function afterSignal() {
+    if (state.loop) state.loop.duck(1, 0.6);
+    else if (state.pausedMain >= 0) { const i = state.pausedMain; state.pausedMain = -1; playMain(i, true); }
+    render();
+  }
+
+  // ---------- UI ----------
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), lessonsEl = $('lessons');
+  const mainBtns = [];
+
+  function buildLessonTabs() {
+    lessonsEl.innerHTML = '';
+    LESSONS.forEach((l, i) => {
+      const b = document.createElement('button');
+      b.className = 'lesson-tab'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === state.lessonIdx));
+      b.innerHTML = `<span class="lv">${l.level}</span>${l.title}${l.experimental ? ' <span class="lv">试验</span>' : ''}`;
+      b.addEventListener('click', () => selectLesson(i));
+      lessonsEl.appendChild(b);
+    });
+  }
+  function buildMains() {
+    mainBtns.forEach(b => b.remove()); mainBtns.length = 0;
+    const lesson = currentLesson();
+    lesson.mains.forEach((m, i) => {
+      const b = document.createElement('button');
+      b.className = 'main-btn'; b.setAttribute('aria-pressed', 'false'); b.dataset.index = i;
+      const art = m.img ? `<img src="${m.img}" alt="">` : `<div class="glyph">${m.glyph}</div>`;
+      const bars = m.bars.map(k => `<i class="${k}"></i>`).join('');
+      b.innerHTML = `<span class="badge">${i + 1}</span><div class="art">${art}</div><div class="name">${m.name}</div><div class="bars">${bars}</div><div class="progress"><i></i></div>`;
+      b.addEventListener('click', () => playMain(i, false));
+      stage.insertBefore(b, stage.querySelector('.side'));
+      mainBtns.push(b);
+    });
+  }
+  function selectLesson(i) {
+    if (i === state.lessonIdx) return;
+    stopAll();
+    state.lessonIdx = i;
+    buildLessonTabs(); buildMains(); buildStory(); render();
+    try { localStorage.setItem('hf.lesson', String(i)); } catch (e) {}
+  }
+
+  function render() {
+    mainBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === state.mainIdx && !!state.loop)));
+    [0, 1].forEach(i => $('sig' + i).setAttribute('aria-pressed', String(!!state.signal && state.signal.index === i)));
+    SIGNALS.forEach((s, i) => $('sig' + i + 'sub').textContent = s.placeholder);
+    const lesson = currentLesson();
+    const parts = [];
+    if (state.loop) parts.push(lesson.mains[state.mainIdx].name);
+    if (state.signal) parts.push(SIGNALS[state.signal.index].name + ' 信号');
+    if (!state.loop && state.pausedMain >= 0) parts.push('（' + lesson.mains[state.pausedMain].name + ' 暂停中）');
+    $('dot').className = 'dot' + (parts.length ? ' on' : '');
+    $('nowText').innerHTML = parts.length ? '正在播放 <b>' + parts.join(' + ') + '</b>' : '未播放';
+    $('modeDuck').setAttribute('aria-pressed', String(state.mode === 'duck'));
+    $('modePause').setAttribute('aria-pressed', String(state.mode === 'pause'));
+    document.querySelectorAll('.cue[data-main]').forEach(c => c.setAttribute('aria-pressed', String(!!state.loop && lesson.mains[state.mainIdx].id === c.dataset.main)));
+    document.querySelectorAll('.cue[data-sig]').forEach(c => c.setAttribute('aria-pressed', String(!!state.signal && String(state.signal.index) === c.dataset.sig)));
+  }
+
+  function animate() {
+    mainBtns.forEach((b, i) => {
+      const bar = b.querySelector('.progress i');
+      bar.style.width = (state.loop && i === state.mainIdx) ? (state.loop.position() * 100).toFixed(1) + '%' : '0%';
+    });
+    [0, 1].forEach(i => {
+      const bar = $('sig' + i).querySelector('.progress i');
+      const s = state.signal;
+      if (s && s.index === i) {
+        const p = (ctx.currentTime - s.startAt) / (s.endAt - s.startAt);
+        bar.style.width = (Math.max(0, Math.min(1, p)) * 100).toFixed(1) + '%';
+      } else bar.style.width = '0%';
+    });
+    requestAnimationFrame(animate);
+  }
+
+  // Drawer: story or help
+  const drawer = $('drawer'), drawerBody = $('drawerBody'), drawerTitle = $('drawerTitle');
+  let drawerMode = null;
+  function buildStory() {
+    if (drawerMode !== 'story') return;
+    const lesson = currentLesson();
+    drawerTitle.textContent = lesson.title + ' · 旁白';
+    const html = lesson.story.map(([k, a, b]) => {
+      if (k === 'h') return `<h3>${a}</h3>`;
+      if (k === 'p') return `<p>${a}</p>`;
+      if (k === 'note') return `<p class="note">${a}</p>`;
+      if (k === 'cue') return `<button class="cue" data-main="${a}" aria-pressed="false">${b}</button> `;
+      if (k === 'sig') return `<button class="cue sig" data-sig="${a}" aria-pressed="false">${b}</button> `;
+      return '';
+    }).join('');
+    drawerBody.innerHTML = html + `<p class="note">旁白按 Xing 的文稿整理，第一版不做旁白音频，老师照着读，🎵 标记可以直接点。</p>`;
+    drawerBody.querySelectorAll('.cue[data-main]').forEach(c => c.addEventListener('click', () => {
+      const i = lesson.mains.findIndex(m => m.id === c.dataset.main); if (i >= 0) playMain(i, true);
+    }));
+    drawerBody.querySelectorAll('.cue[data-sig]').forEach(c => c.addEventListener('click', () => playSignal(Number(c.dataset.sig))));
+    render();
+  }
+  function buildHelp() {
+    drawerTitle.textContent = '说明';
+    drawerBody.innerHTML = `
+      <h3>这个原型做什么</h3>
+      <p>按 Level 2 spec：三个大按钮是 Main Music，点一下播放并循环，再点另一个会淡入淡出切换，点正在播放的那个会停。两个小按钮是 Side Signal，播放一次，期间主音乐减弱（或暂停），信号结束后自动回来。</p>
+      <h3>课前检查</h3>
+      <p>iPad 接蓝牙或有线音箱；关掉静音模式；亮度调高；本页会尽量阻止屏幕自动熄灭，但建议在设置里把自动锁定改为“永不”。</p>
+      <h3>键盘快捷键（笔记本测试用）</h3>
+      <ul class="help-list">
+        <li><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span> 三段主音乐</li>
+        <li><span class="kbd">Q</span> 月亮信号 <span class="kbd">W</span> 流星信号</li>
+        <li><span class="kbd">空格</span> 全部停止</li>
+        <li><span class="kbd">←</span><span class="kbd">→</span> 切换课</li>
+      </ul>
+      <h3>还缺的东西</h3>
+      <p class="note">月亮 / 流星两个信号目前用 Level 3 的「月光闪耀」和「云遮月」占位，等 Xing 录正式版替换 audio 文件夹里的两个文件即可。循环点按静音自动裁切，还没有按乐句对齐。</p>
+      <p class="note">音乐与图片 © Musixing LLC，仅供内部原型使用。</p>`;
+  }
+  function openDrawer(mode) {
+    if (drawerMode === mode && drawer.classList.contains('open')) return closeDrawer();
+    drawerMode = mode;
+    if (mode === 'story') buildStory(); else buildHelp();
+    drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
+    $('storyBtn').setAttribute('aria-pressed', String(mode === 'story'));
+    $('helpBtn').setAttribute('aria-pressed', String(mode === 'help'));
+  }
+  function closeDrawer() {
+    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true');
+    $('storyBtn').setAttribute('aria-pressed', 'false'); $('helpBtn').setAttribute('aria-pressed', 'false');
+  }
+  $('storyBtn').addEventListener('click', () => openDrawer('story'));
+  $('helpBtn').addEventListener('click', () => openDrawer('help'));
+  $('drawerClose').addEventListener('click', closeDrawer);
+
+  let toastTimer;
+  function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400); }
+
+  // Controls
+  $('sig0').addEventListener('click', () => playSignal(0));
+  $('sig1').addEventListener('click', () => playSignal(1));
+  $('stopBtn').addEventListener('click', stopAll);
+  $('modeDuck').addEventListener('click', () => { state.mode = 'duck'; render(); });
+  $('modePause').addEventListener('click', () => { state.mode = 'pause'; render(); });
+  $('vol').addEventListener('input', e => { master.gain.setTargetAtTime(Number(e.target.value) / 100, ctx.currentTime, 0.02); });
+
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    const k = e.key;
+    if (k === '1' || k === '2' || k === '3') { const i = Number(k) - 1; if (i < currentLesson().mains.length) playMain(i, false); }
+    else if (k === 'q' || k === 'Q') playSignal(0);
+    else if (k === 'w' || k === 'W') playSignal(1);
+    else if (k === ' ' || k === 'Escape') { e.preventDefault(); if (drawer.classList.contains('open') && k === 'Escape') closeDrawer(); else stopAll(); }
+    else if (k === 'ArrowLeft') selectLesson((state.lessonIdx + LESSONS.length - 1) % LESSONS.length);
+    else if (k === 'ArrowRight') selectLesson((state.lessonIdx + 1) % LESSONS.length);
+  });
+
+  // iOS: a looping, silent <audio> element switches the audio session to "playback" so the
+  // Web Audio output keeps going with the mute switch on and with the screen dimmed.
+  function makeSilentWav() {
+    const rate = 8000, secs = 1, n = rate * secs, bytes = 44 + n * 2, b = new DataView(new ArrayBuffer(bytes));
+    const w = (o, s) => { for (let i = 0; i < s.length; i++) b.setUint8(o + i, s.charCodeAt(i)); };
+    w(0, 'RIFF'); b.setUint32(4, bytes - 8, true); w(8, 'WAVE'); w(12, 'fmt '); b.setUint32(16, 16, true);
+    b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, rate, true); b.setUint32(28, rate * 2, true);
+    b.setUint16(32, 2, true); b.setUint16(34, 16, true); w(36, 'data'); b.setUint32(40, n * 2, true);
+    return URL.createObjectURL(new Blob([b.buffer], { type: 'audio/wav' }));
+  }
+  let silent;
+  function unlockAudio() {
+    ctx.resume().catch(() => {});
+    if (!silent) { silent = new Audio(makeSilentWav()); silent.loop = true; silent.volume = 0.01; }
+    silent.play().catch(() => {});
+    if (navigator.wakeLock && navigator.wakeLock.request) {
+      navigator.wakeLock.request('screen').then(l => { wakeLock = l; }).catch(() => {});
+    }
+  }
+  let wakeLock = null;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { ctx.resume().catch(() => {}); if (!wakeLock && navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { wakeLock = l; }).catch(() => {}); } });
+
+  // ---------- Boot ----------
+  try { const s = localStorage.getItem('hf.lesson'); if (s !== null && LESSONS[Number(s)]) state.lessonIdx = Number(s); } catch (e) {}
+  buildLessonTabs(); buildMains(); render(); requestAnimationFrame(animate);
+
+  const go = $('goBtn');
+  loadAll(p => { $('loadbarFill').style.width = (p * 100).toFixed(0) + '%'; }).then(() => {
+    const missing = [...buffers.entries()].filter(([, v]) => !v).length;
+    $('loadText').textContent = missing ? `加载完成，但有 ${missing} 段音频没有成功` : '音乐已就绪';
+    go.disabled = false;
+  });
+  go.addEventListener('click', () => {
+    unlockAudio();
+    $('veil').hidden = true;
+  });
+})();
+</script>
+</head><body></body></html>
