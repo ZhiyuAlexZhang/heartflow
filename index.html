@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style>
 <title>HeartFlow 中秋节</title>
-<meta name="description" content="HeartFlow Level 2 prototype: teacher soundboard for the Mid-Autumn Festival lessons.">
+<meta name="description" content="HeartFlow prototype v0.3: teacher soundboard for the Mid-Autumn Festival theme, with narration, theme song, movement music library and tap tempo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
   :root {
@@ -17,183 +17,173 @@
     --moon-soft: #E3E1F7;
     --pink: #F4A29B;
     --green: #5C9E56;
+    --green-soft: #DFF0DC;
     --shadow: 0 10px 30px rgba(120, 80, 20, 0.12);
     --focus: 0 0 0 3px var(--paper), 0 0 0 6px var(--accent);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      --paper: #171A2F;
-      --paper-2: #1F2340;
-      --card: #252A4C;
-      --ink: #F5EDDD;
-      --muted: #B3AAC8;
-      --line: #383D67;
-      --accent: #F5A03A;
-      --accent-soft: #4A3A22;
-      --accent-ink: #FFD08A;
-      --moon: #B9B5F2;
-      --moon-soft: #33366A;
-      --pink: #F4A29B;
-      --green: #7FC278;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --paper: #171A2F; --paper-2: #1F2340; --card: #252A4C; --ink: #F5EDDD; --muted: #B3AAC8; --line: #383D67;
+      --accent: #F5A03A; --accent-soft: #4A3A22; --accent-ink: #FFD08A; --moon: #B9B5F2; --moon-soft: #33366A;
+      --pink: #F4A29B; --green: #7FC278; --green-soft: #2C4A2A; --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --paper: #171A2F;
-    --paper-2: #1F2340;
-    --card: #252A4C;
-    --ink: #F5EDDD;
-    --muted: #B3AAC8;
-    --line: #383D67;
-    --accent: #F5A03A;
-    --accent-soft: #4A3A22;
-    --accent-ink: #FFD08A;
-    --moon: #B9B5F2;
-    --moon-soft: #33366A;
-    --pink: #F4A29B;
-    --green: #7FC278;
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --paper: #171A2F; --paper-2: #1F2340; --card: #252A4C; --ink: #F5EDDD; --muted: #B3AAC8; --line: #383D67;
+    --accent: #F5A03A; --accent-soft: #4A3A22; --accent-ink: #FFD08A; --moon: #B9B5F2; --moon-soft: #33366A;
+    --pink: #F4A29B; --green: #7FC278; --green-soft: #2C4A2A; --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   }
 
   * { box-sizing: border-box; }
   html, body { height: 100%; }
   body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
+    margin: 0; background: var(--paper); color: var(--ink);
     font-family: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
-    font-size: 15px;
-    line-height: 1.5;
-    -webkit-user-select: none; user-select: none;
-    -webkit-tap-highlight-color: transparent;
-    overscroll-behavior: none;
+    font-size: 15px; line-height: 1.5;
+    -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none;
   }
   button { font: inherit; color: inherit; cursor: pointer; }
   button:focus-visible { outline: none; box-shadow: var(--focus); }
+  .kai { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-weight: 400; }
 
   .app {
-    height: 100%;
-    display: grid;
-    grid-template-rows: auto 1fr auto;
-    padding-inline: 16px;
-    padding-block: 10px 12px;
-    gap: 10px;
-    max-width: 1400px;
-    margin-inline: auto;
+    height: 100%; display: grid; grid-template-rows: auto 1fr auto;
+    padding-inline: 16px; padding-block: 10px 12px; gap: 10px; max-width: 1400px; margin-inline: auto;
   }
 
   /* Header */
-  .top {
-    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-  }
-  .brand {
-    font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
-    font-size: 22px; line-height: 1; letter-spacing: 0.02em;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .brand small { font-family: "Noto Sans SC", sans-serif; font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+  .top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .brand { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-size: 22px; line-height: 1; display: flex; align-items: center; gap: 8px; }
+  .brand small { font-family: "Noto Sans SC", sans-serif; font-size: 11px; color: var(--muted); letter-spacing: .12em; text-transform: uppercase; }
   .lessons { display: flex; gap: 6px; flex-wrap: wrap; }
-  .lesson-tab {
-    border: 1.5px solid var(--line); background: var(--card); border-radius: 999px;
-    padding: 6px 14px; font-weight: 500; font-size: 14px;
-  }
+  .lesson-tab { border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 14px; font-weight: 500; font-size: 14px; }
   .lesson-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .lesson-tab.lib[aria-selected="true"] { background: var(--moon); border-color: var(--moon); }
   .lesson-tab .lv { opacity: .7; font-size: 12px; margin-right: 4px; }
   .top-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-  .icon-btn {
-    border: 1.5px solid var(--line); background: var(--card); border-radius: 999px;
-    width: 38px; height: 38px; display: grid; place-items: center; font-size: 16px;
-  }
+  .icon-btn { border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; min-width: 38px; height: 38px; padding: 0 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 15px; }
   .icon-btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+  .mode-seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--card); }
+  .mode-seg button { border: 0; background: transparent; padding: 7px 14px; font-size: 14px; font-weight: 500; }
+  .mode-seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
-  /* Stage */
-  .stage {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr minmax(180px, 230px);
-    gap: 14px;
-    min-height: 0;
-  }
+  /* Stage: main buttons + side column */
+  .stage { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr) minmax(180px, 230px); gap: 14px; min-height: 0; }
   .main-btn {
-    position: relative;
-    border: 3px solid var(--line);
-    background: var(--card);
-    border-radius: 26px;
-    padding: 14px 14px 16px;
-    display: grid;
-    grid-template-rows: 1fr auto auto;
-    gap: 8px;
-    min-height: 0;
-    box-shadow: var(--shadow);
-    transition: transform .12s ease, border-color .2s ease, background .2s ease;
-    overflow: hidden;
-    text-align: center;
+    position: relative; border: 3px solid var(--line); background: var(--card); border-radius: 26px; padding: 14px 14px 16px;
+    display: grid; grid-template-rows: 1fr auto auto; gap: 8px; min-height: 0; box-shadow: var(--shadow);
+    transition: transform .12s ease, border-color .2s ease, background .2s ease; overflow: hidden; text-align: center;
   }
   .main-btn:active { transform: scale(.985); }
   .main-btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
-  .main-btn .art {
-    min-height: 0; display: grid; place-items: center; overflow: hidden;
-  }
-  .main-btn .art img {
-    width: 100%; height: 100%; max-width: 100%;
-    object-fit: contain;
-    pointer-events: none;
-  }
-  .main-btn .art .glyph {
-    font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
-    font-size: clamp(64px, 12vw, 150px); line-height: 1; color: var(--accent);
-  }
-  .main-btn .name {
-    font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif;
-    font-size: clamp(22px, 2.6vw, 34px); line-height: 1.1;
-  }
+  .main-btn .art { min-height: 0; display: grid; place-items: center; overflow: hidden; }
+  .main-btn .art img { width: 100%; height: 100%; max-width: 100%; object-fit: contain; pointer-events: none; }
+  .main-btn .art .glyph { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-size: clamp(56px, 10vw, 140px); line-height: 1; color: var(--accent); }
+  .main-btn .art .glyph.small { font-size: clamp(34px, 5vw, 72px); }
+  .main-btn .name { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-size: clamp(20px, 2.4vw, 32px); line-height: 1.1; }
+  .main-btn .sub { font-size: 12px; color: var(--muted); margin-top: -4px; }
   .bars { display: flex; justify-content: center; gap: 8px; height: 10px; }
   .bars i { display: block; height: 10px; border-radius: 999px; background: var(--accent); opacity: .9; }
   .bars .l { width: 78%; } .bars .m { width: 40%; } .bars .s { width: 18%; }
-  .main-btn .progress {
-    position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: transparent;
-  }
-  .main-btn .progress i { display: block; height: 100%; width: 0%; background: var(--accent); }
-  .main-btn .badge {
-    position: absolute; top: 12px; left: 14px; font-size: 12px; color: var(--muted);
-    background: var(--paper); border-radius: 999px; padding: 2px 9px; border: 1px solid var(--line);
-  }
+  .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; }
+  .progress i { display: block; height: 100%; width: 0%; background: var(--accent); }
+  .main-btn .badge { position: absolute; top: 12px; left: 14px; font-size: 12px; color: var(--muted); background: var(--paper); border-radius: 999px; padding: 2px 9px; border: 1px solid var(--line); }
   .main-btn[aria-pressed="true"] .badge { color: var(--accent-ink); border-color: var(--accent); }
 
   /* Side column */
-  .side { display: grid; grid-template-rows: auto 1fr 1fr auto; gap: 10px; min-height: 0; }
-  .side-head { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-inline: 4px; }
-  .signal-btn {
-    border: 3px solid var(--line); background: var(--card); border-radius: 22px;
-    display: grid; grid-template-rows: 1fr auto; gap: 4px; padding: 12px; min-height: 0;
-    box-shadow: var(--shadow); text-align: center; position: relative; overflow: hidden;
+  .side { display: grid; grid-template-rows: auto auto 1fr 1fr auto; gap: 10px; min-height: 0; }
+  .side.no-theme { grid-template-rows: 1fr 1fr auto; }
+  .side-head { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding-inline: 4px; display: flex; justify-content: space-between; align-items: baseline; }
+  .side-head button { border: 0; background: none; color: var(--accent-ink); font-size: 12px; letter-spacing: 0; text-transform: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+  .theme-btn {
+    border: 3px solid var(--line); background: var(--card); border-radius: 22px; padding: 10px 14px; min-height: 68px;
+    display: flex; align-items: center; gap: 10px; text-align: left; position: relative; overflow: hidden; box-shadow: var(--shadow);
     transition: transform .12s ease, border-color .2s ease, background .2s ease;
+  }
+  .theme-btn:active { transform: scale(.98); }
+  .theme-btn[aria-pressed="true"] { border-color: var(--green); background: var(--green-soft); }
+  .theme-btn .ico { width: 36px; height: 36px; border-radius: 50%; background: #FFD66B; display: grid; place-items: center; flex: none; font-size: 18px; }
+  .theme-btn .name { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-size: 19px; line-height: 1.1; }
+  .theme-btn .sub { font-size: 11px; color: var(--muted); }
+  .theme-btn .progress i { background: var(--green); }
+  .signal-btn {
+    border: 3px solid var(--line); background: var(--card); border-radius: 22px; display: grid; grid-template-rows: 1fr auto; gap: 4px; padding: 10px; min-height: 0;
+    box-shadow: var(--shadow); text-align: center; position: relative; overflow: hidden; transition: transform .12s ease, border-color .2s ease, background .2s ease;
   }
   .signal-btn:active { transform: scale(.98); }
   .signal-btn[aria-pressed="true"] { border-color: var(--moon); background: var(--moon-soft); }
   .signal-btn .sig-art { display: grid; place-items: center; min-height: 0; }
-  .signal-btn svg { width: min(100%, 92px); height: auto; }
-  .signal-btn .name { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-size: 22px; line-height: 1.1; }
+  .signal-btn svg { width: min(100%, 84px); height: auto; }
+  .signal-btn .name { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-size: 21px; line-height: 1.1; }
   .signal-btn .sub { font-size: 11px; color: var(--muted); }
-  .signal-btn .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; }
-  .signal-btn .progress i { display: block; height: 100%; width: 0%; background: var(--moon); }
-  .stop-btn {
-    border: 2px solid var(--line); background: var(--paper-2); border-radius: 18px;
-    padding: 12px; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px;
-  }
+  .signal-btn .progress { height: 4px; } .signal-btn .progress i { background: var(--moon); }
+  .stop-btn { border: 2px solid var(--line); background: var(--paper-2); border-radius: 18px; padding: 12px; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; }
   .stop-btn .sq { width: 14px; height: 14px; border-radius: 3px; background: var(--ink); opacity: .8; }
 
-  /* Footer */
-  .foot {
-    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-    border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px; color: var(--muted);
+  /* Library view */
+  .libview { display: grid; grid-template-columns: 1fr minmax(230px, 290px); gap: 14px; min-height: 0; }
+  .lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); grid-auto-rows: minmax(150px, 210px); gap: 12px; align-content: start; overflow-y: auto; padding: 4px; margin: -4px; }
+  .lib-btn {
+    position: relative; border: 3px solid var(--line); background: var(--card); border-radius: 22px; padding: 34px 16px 20px; min-height: 150px;
+    display: grid; gap: 6px; align-content: center; text-align: left; box-shadow: var(--shadow); overflow: hidden; transition: transform .12s ease, border-color .2s ease, background .2s ease;
   }
+  .lib-btn:active { transform: scale(.985); }
+  .lib-btn[aria-pressed="true"] { border-color: var(--moon); background: var(--moon-soft); }
+  .lib-btn .slot { font-size: 11px; color: var(--muted); letter-spacing: .04em; }
+  .lib-btn .name { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-size: 24px; line-height: 1.1; }
+  .lib-btn .meta { font-size: 12px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+  .lib-btn .meta b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+  .lib-btn .bars { justify-content: flex-start; height: 8px; margin-top: 2px; } .lib-btn .bars i { height: 8px; background: var(--moon); }
+  .lib-btn .progress i { background: var(--moon); }
+  .lib-btn .borrowed { position: absolute; top: 10px; left: 12px; font-size: 10px; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 1px 8px; background: var(--paper); }
+  .tempo { display: grid; grid-template-rows: auto 1fr auto auto; gap: 10px; min-height: 0; }
+  .tap-btn {
+    border: 3px solid var(--moon); background: var(--card); border-radius: 26px; display: grid; place-items: center; gap: 2px; min-height: 150px; box-shadow: var(--shadow);
+    transition: transform .08s ease, background .08s ease;
+  }
+  .tap-btn:active, .tap-btn.hit { transform: scale(.97); background: var(--moon-soft); }
+  .tap-btn .big { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-size: 34px; line-height: 1; }
+  .tap-btn .bpm { font-size: 38px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; margin-top: 6px; }
+  .tap-btn .bpm small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+  .tap-btn .hint { font-size: 12px; color: var(--muted); }
+  .tempo-card { border: 2px solid var(--line); background: var(--card); border-radius: 18px; padding: 12px 14px; display: grid; gap: 8px; }
+  .tempo-card .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+  .tempo-card input[type=range] { width: 100%; accent-color: var(--moon); }
+  .tempo-card .pct { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 18px; }
+  .tempo-card .mini { border: 1.5px solid var(--line); background: var(--paper); border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+
+  /* Prep view */
+  .prep { overflow-y: auto; min-height: 0; display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-content: start; -webkit-user-select: text; user-select: text; padding: 4px; margin: -4px; }
+  .prep section { border: 2px solid var(--line); background: var(--card); border-radius: 22px; padding: 14px 16px; display: grid; gap: 8px; align-content: start; }
+  .prep h2 { margin: 0; font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-weight: 400; font-size: 20px; display: flex; align-items: baseline; gap: 8px; }
+  .prep h2 small { font-family: "Noto Sans SC", sans-serif; font-size: 11px; color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+  .prep p.note { margin: 0; color: var(--muted); font-size: 13px; }
+  .pick { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--paper); }
+  .pick[data-on="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .pick.lib[data-on="true"] { border-color: var(--moon); background: var(--moon-soft); }
+  .pick .chk { width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--line); background: var(--card); display: grid; place-items: center; font-size: 15px; flex: none; }
+  .pick[data-on="true"] .chk { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .pick.lib[data-on="true"] .chk { background: var(--moon); border-color: var(--moon); }
+  .pick .lbl { flex: 1; min-width: 0; display: grid; }
+  .pick .lbl b { font-weight: 500; }
+  .pick .lbl small { color: var(--muted); font-size: 12px; }
+  .pick .sub-toggle { border: 1.5px solid var(--line); background: var(--card); border-radius: 999px; padding: 3px 10px; font-size: 12px; }
+  .pick .sub-toggle[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .pick .arrows { display: inline-flex; gap: 2px; }
+  .pick .arrows button { border: 1.5px solid var(--line); background: var(--card); border-radius: 8px; width: 28px; height: 28px; font-size: 12px; }
+  .pick .arrows button:disabled { opacity: .3; cursor: default; }
+  .today ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
+  .today li small { color: var(--muted); }
+  .go-class { border: 0; background: var(--accent); color: #fff; border-radius: 999px; padding: 12px 22px; font-size: 16px; font-weight: 700; box-shadow: var(--shadow); justify-self: start; }
+
+  /* Footer */
+  .foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px; color: var(--muted); }
   .now { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); flex: none; }
   .dot.on { background: var(--green); box-shadow: 0 0 0 4px rgba(92,158,86,.18); }
   .now b { color: var(--ink); font-weight: 500; }
-  .now .t { font-variant-numeric: tabular-nums; }
   .foot .spacer { flex: 1; }
   .vol { display: flex; align-items: center; gap: 8px; }
   .vol input { width: 120px; accent-color: var(--accent); }
@@ -202,28 +192,19 @@
   .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 
   /* Overlay: start / loading */
-  .veil {
-    position: fixed; inset: 0; background: var(--paper); display: grid; place-items: center; z-index: 20;
-    padding: 24px;
-  }
-  .veil[hidden] { display: none; }
+  .veil { position: fixed; inset: 0; background: var(--paper); display: grid; place-items: center; z-index: 20; padding: 24px; }
   .veil .box { text-align: center; max-width: 420px; display: grid; gap: 14px; justify-items: center; }
   .veil h1 { font-family: "ZCOOL KuaiLe", "Noto Sans SC", sans-serif; font-size: 40px; margin: 0; line-height: 1.1; }
   .veil p { margin: 0; color: var(--muted); }
-  .veil .go {
-    border: 0; background: var(--accent); color: #fff; border-radius: 999px; padding: 14px 34px;
-    font-size: 18px; font-weight: 700; box-shadow: var(--shadow);
-  }
+  .veil .go { border: 0; background: var(--accent); color: #fff; border-radius: 999px; padding: 14px 34px; font-size: 18px; font-weight: 700; box-shadow: var(--shadow); }
   .veil .go[disabled] { opacity: .6; }
   .loadbar { width: 240px; height: 6px; background: var(--line); border-radius: 999px; overflow: hidden; }
   .loadbar i { display: block; height: 100%; width: 0%; background: var(--accent); transition: width .2s; }
 
   /* Drawer */
   .drawer {
-    position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 92vw);
-    background: var(--card); border-left: 1px solid var(--line); box-shadow: var(--shadow);
-    transform: translateX(105%); transition: transform .25s ease; z-index: 15;
-    display: grid; grid-template-rows: auto 1fr; padding-top: env(safe-area-inset-top, 0px);
+    position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 92vw); background: var(--card); border-left: 1px solid var(--line); box-shadow: var(--shadow);
+    transform: translateX(105%); transition: transform .25s ease; z-index: 15; display: grid; grid-template-rows: auto 1fr; padding-top: env(safe-area-inset-top, 0px);
   }
   .drawer.open { transform: translateX(0); }
   .drawer header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
@@ -233,95 +214,97 @@
   .drawer .body h3:first-child { margin-top: 0; }
   .drawer .body p { margin: 0 0 10px; max-width: 62ch; }
   .drawer .body p.note { color: var(--muted); font-size: 13px; }
-  .cue {
-    display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--accent); color: var(--accent-ink);
-    background: var(--accent-soft); border-radius: 999px; padding: 4px 12px; margin: 4px 0 10px; font-weight: 500;
-  }
+  .drawer .body p.lyric { font-size: 17px; line-height: 1.9; margin-bottom: 18px; }
+  .para { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: start; margin: 0 0 10px; }
+  .para p { margin: 0; }
+  .narr-btn { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--accent-ink); display: grid; place-items: center; font-size: 13px; margin-top: 2px; }
+  .narr-btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .narr-btn.missing { border-style: dashed; border-color: var(--line); background: var(--paper); color: var(--muted); cursor: default; }
+  .cue { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--accent); color: var(--accent-ink); background: var(--accent-soft); border-radius: 999px; padding: 4px 12px; margin: 4px 0 10px; font-weight: 500; }
   .cue.sig { border-color: var(--moon); color: var(--moon); background: var(--moon-soft); }
   .cue[aria-pressed="true"] { background: var(--accent); color: #fff; }
   .cue.sig[aria-pressed="true"] { background: var(--moon); color: #fff; }
   .kbd { font-family: ui-monospace, Menlo, monospace; font-size: 12px; border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; background: var(--paper); }
   .help-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-  .help-list li { display: flex; gap: 10px; align-items: baseline; }
-  .toast {
-    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--paper);
-    padding: 10px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 30;
-  }
+  .help-list li { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 999px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 30; }
   .toast.show { opacity: 1; }
+  .empty { border: 2px dashed var(--line); border-radius: 22px; display: grid; place-items: center; color: var(--muted); padding: 30px; text-align: center; }
 
   @media (max-width: 900px) {
     .stage { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(160px, 1fr); }
-    .side { grid-column: 1 / -1; grid-template-columns: 1fr 1fr auto; grid-template-rows: auto; align-items: stretch; }
+    .side, .side.no-theme { grid-column: 1 / -1; grid-template-columns: 1fr 1fr 1fr auto; grid-template-rows: auto 1fr; align-items: stretch; }
+    .side.no-theme { grid-template-columns: 1fr 1fr auto; }
     .side-head { grid-column: 1 / -1; }
     .signal-btn { min-height: 110px; }
     .main-btn .name { font-size: 22px; }
+    .libview { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+    .tempo { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .tap-btn { min-height: 120px; }
+    .prep { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
-    .app { padding-inline: 16px; }
     .stage { grid-template-columns: 1fr; grid-auto-rows: minmax(150px, auto); }
     .side { grid-template-columns: 1fr 1fr; }
-    .stop-btn { grid-column: 1 / -1; }
+    .theme-btn, .stop-btn { grid-column: 1 / -1; }
     .vol input { width: 90px; }
+    .tempo { grid-template-columns: 1fr; }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .main-btn, .signal-btn, .drawer { transition: none; }
-  }
+  @media (prefers-reduced-motion: reduce) { .main-btn, .signal-btn, .drawer, .lib-btn, .theme-btn, .tap-btn { transition: none; } }
 </style>
 
 <div class="app" id="app">
   <div class="top">
-    <div class="brand">心乐律动 <small>HeartFlow · Level 2 原型</small></div>
+    <div class="brand">心乐律动 <small id="brandSub">HeartFlow · 中秋节</small></div>
     <div class="lessons" role="tablist" id="lessons"></div>
     <div class="top-right">
-      <button class="icon-btn" id="storyBtn" title="故事旁白" aria-label="故事旁白" aria-pressed="false">📖</button>
+      <div class="mode-seg" role="group" aria-label="模式">
+        <button id="modePrep" aria-pressed="false">备课</button>
+        <button id="modeClass" aria-pressed="true">上课</button>
+      </div>
+      <button class="icon-btn" id="storyBtn" title="故事旁白" aria-label="故事旁白" aria-pressed="false">📖 <span id="storyLbl">旁白</span></button>
       <button class="icon-btn" id="helpBtn" title="说明与快捷键" aria-label="说明与快捷键" aria-pressed="false">?</button>
     </div>
   </div>
 
   <div class="stage" id="stage">
-    <!-- three main buttons injected here -->
     <div class="side">
-      <div class="side-head">Side Signals · 随时触发</div>
-      <button class="signal-btn" id="sig0" aria-pressed="false" data-kind="signal" data-index="0">
-        <div class="sig-art">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="50" r="30" fill="#FFD66B"/>
-            <circle cx="40" cy="42" r="5" fill="#F2B84B" opacity=".7"/>
-            <circle cx="58" cy="58" r="7" fill="#F2B84B" opacity=".7"/>
-            <circle cx="60" cy="38" r="3" fill="#F2B84B" opacity=".7"/>
-            <g stroke="#FFD66B" stroke-width="3" stroke-linecap="round">
-              <line x1="50" y1="8" x2="50" y2="16"/><line x1="50" y1="84" x2="50" y2="92"/>
-              <line x1="8" y1="50" x2="16" y2="50"/><line x1="84" y1="50" x2="92" y2="50"/>
-              <line x1="20" y1="20" x2="26" y2="26"/><line x1="74" y1="74" x2="80" y2="80"/>
-              <line x1="80" y1="20" x2="74" y2="26"/><line x1="26" y1="74" x2="20" y2="80"/>
-            </g>
-          </svg>
-        </div>
-        <div class="name">月亮</div>
-        <div class="sub" id="sig0sub"></div>
+      <div class="side-head"><span>Theme Song · 主题歌</span><button id="lyricsBtn">歌词</button></div>
+      <button class="theme-btn" id="themeBtn" aria-pressed="false">
+        <div class="ico">🎵</div>
+        <div><div class="name" id="themeName">中秋节</div><div class="sub" id="themeSub">词曲 金幸 · 点一下播放</div></div>
         <div class="progress"><i></i></div>
       </button>
-      <button class="signal-btn" id="sig1" aria-pressed="false" data-kind="signal" data-index="1">
-        <div class="sig-art">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M14 22 L70 62" stroke="#B9B5F2" stroke-width="10" stroke-linecap="round" opacity=".5"/>
-            <path d="M22 18 L72 58" stroke="#FFD66B" stroke-width="5" stroke-linecap="round"/>
-            <polygon points="74,52 86,60 80,72 72,66 66,74 60,60 48,58 60,50 62,38 70,48" fill="#FFD66B"/>
-            <circle cx="24" cy="78" r="2.5" fill="#FFD66B"/><circle cx="86" cy="24" r="2" fill="#FFD66B"/><circle cx="40" cy="90" r="1.8" fill="#FFD66B"/>
-          </svg>
-        </div>
-        <div class="name">流星</div>
-        <div class="sub" id="sig1sub"></div>
-        <div class="progress"><i></i></div>
-      </button>
+      <button class="signal-btn" id="sig0" aria-pressed="false" data-index="0"></button>
+      <button class="signal-btn" id="sig1" aria-pressed="false" data-index="1"></button>
       <button class="stop-btn" id="stopBtn"><span class="sq"></span> 停 <span class="kbd">空格</span></button>
     </div>
   </div>
 
+  <div class="libview" id="libview" hidden>
+    <div class="lib-grid" id="libGrid"></div>
+    <div class="tempo">
+      <div class="side-head"><span>Tap Tempo · 跟着孩子的脚步</span></div>
+      <button class="tap-btn" id="tapBtn">
+        <div class="big">拍</div>
+        <div class="bpm"><span id="bpmNow">--</span><small>BPM</small></div>
+        <div class="hint" id="tapHint">看着孩子的步子，连续点 4 下</div>
+      </button>
+      <div class="tempo-card">
+        <div class="row"><span>速度 Playback speed</span><span class="pct" id="ratePct">100%</span></div>
+        <input type="range" id="rate" min="60" max="150" value="100" aria-label="播放速度">
+        <div class="row"><span id="rateNote">原速 · 不改变原始音乐文件</span><button class="mini" id="rateReset">回到原速</button></div>
+      </div>
+      <button class="stop-btn" id="libStop"><span class="sq"></span> 停 <span class="kbd">空格</span></button>
+    </div>
+  </div>
+
+  <div class="prep" id="prep" hidden></div>
+
   <div class="foot">
     <div class="now"><span class="dot" id="dot"></span><span id="nowText">未播放</span></div>
     <div class="spacer"></div>
-    <div class="seg" role="group" aria-label="Side signal 期间主音乐">
+    <div class="seg" role="group" aria-label="信号 / 旁白期间主音乐">
       <button id="modeDuck" aria-pressed="true">信号时主音乐减弱</button>
       <button id="modePause" aria-pressed="false">信号时暂停</button>
     </div>
@@ -332,7 +315,7 @@
 <div class="veil" id="veil">
   <div class="box">
     <h1>心乐律动</h1>
-    <p>Level 2 · 中秋节 · 教师端原型<br>先把 iPad 接上音箱，然后点开始。</p>
+    <p>中秋节 · 教师端原型 v0.3<br>先把 iPad 接上音箱，然后点开始。</p>
     <div class="loadbar"><i id="loadbarFill"></i></div>
     <p id="loadText">正在加载音乐…</p>
     <button class="go" id="goBtn" disabled>开始上课</button>
@@ -351,11 +334,37 @@
 
 <script>
 (() => {
-  // ---------- Lesson data ----------
-  // bars: l = 长 (half note), m = 一拍 (quarter), ss = 短短 (two eighths). Taken from the 时值 worksheets.
+  // =====================================================================
+  // DATA
+  // =====================================================================
+  const THEME_SONG = {
+    name: '中秋节', by: '金幸', file: 'audio/theme-zhongqiu.mp3',
+    lyrics: [
+      '八月十五月儿圆，\n家人朋友来团圆。\n中秋节，吃月饼，\n抬起头赏月，\n真呀么真高兴。',
+      '嫦娥奔月，\n玉兔捣药，\n吴刚伐桂，故事多。',
+      '秋高气爽月光下，\n桂花飘香乐哈哈。\n入梦乡，不说话，\n飞上天那月宫，\n去呀么去玩耍。',
+    ],
+  };
+
+  // Side signals. Level 2 lessons use the real 月震 / 流星 that Xing uploaded; the two
+  // Level 3 clips (云遮月 / 月光闪耀) stay available for the Level 3 lessons.
+  const SIGNAL_SETS = {
+    l2: [
+      { id: 'yuezhen', name: '月震', sub: '月亮 · 轰隆隆', file: 'audio/signal-yuezhen.mp3', art: 'moon' },
+      { id: 'liuxing', name: '流星', sub: '咻！躲开', file: 'audio/signal-liuxing.mp3', art: 'meteor' },
+    ],
+    l3: [
+      { id: 'yunzheyue', name: '云遮月', sub: 'Level 3 信号', file: 'audio/signal-yunzheyue.mp3', art: 'cloud' },
+      { id: 'yueguang', name: '月光闪耀', sub: 'Level 3 信号', file: 'audio/signal-yueguang.mp3', art: 'sparkle' },
+    ],
+  };
+
+  // Story entries: ['h', heading] | ['p', paragraph] | ['note', text] | ['cue', mainId, label] | ['sig', signalIndex, label]
+  // Every 'p' gets a narration id in order: <lessonId>-01, -02 ... which maps to audio/narration/<id>.mp3.
+  // bars: l = 长 (half note), m = 一拍 (quarter), s s = 短短 (two eighths).
   const LESSONS = [
     {
-      id: 'change', level: 'L2', title: '嫦娥奔月',
+      id: 'change', level: 'L2', title: '嫦娥奔月', signals: 'l2',
       mains: [
         { id: 'piao',  name: '嫦娥飘',   file: 'audio/change-piao.mp3',   img: 'img/change-piao.png',   bars: ['l'] },
         { id: 'zou',   name: '嫦娥走',   file: 'audio/change-zou.mp3',    img: 'img/change-zou.png',    bars: ['m'] },
@@ -400,7 +409,7 @@
       ]
     },
     {
-      id: 'yutu', level: 'L2', title: '玉兔捣药',
+      id: 'yutu', level: 'L2', title: '玉兔捣药', signals: 'l2',
       mains: [
         { id: 'kan',    name: '玉兔看',   file: 'audio/yutu-kan.mp3',    img: 'img/yutu-kan.png',    bars: ['l'] },
         { id: 'tiao',   name: '玉兔跳',   file: 'audio/yutu-tiao.mp3',   img: 'img/yutu-tiao.png',   bars: ['m'] },
@@ -438,62 +447,102 @@
         ['p','有时候，它正看得入神，咻！一颗流星突然划过天空！玉兔吓了一跳，赶紧躲开！'],
         ['sig',1,'☄️ 流星 Signal'],
         ['p','还有时候，它正在跳、正在看，甚至正在认真捣药……突然，脚下传来：轰隆隆隆……“怎么回事？！”原来，月震来了！玉兔跟着月亮摇呀摇、晃呀晃……直到月亮重新安静下来，它才继续刚才的事情。'],
-        ['sig',0,'🌕 月亮 / 月震 Signal'],
+        ['sig',0,'🌕 月震 Signal'],
         ['note','这两个 Side Signals 不需要固定放在 Storyline 的某一个位置。老师可以在“看 / 跳 / 捣药”的任何音乐中突然触发，结束以后再回到原来的音乐。'],
         ['h','Ending'],
         ['p','一天的工作终于结束了。玉兔放下药杵，蹦蹦跳跳地回到了嫦娥身边。从此以后，安静的月宫里不再只有嫦娥一个人。嫦娥有了一个小伙伴，而月亮上，也多了一只每天东看看、西跳跳，还忙着捣药的小玉兔。'],
       ]
     },
     {
-      id: 'wugang', level: 'L3', title: '吴刚砍树', experimental: true,
+      id: 'wugang', level: 'L3', title: '吴刚伐桂', signals: 'l3',
       mains: [
-        { id: 'w2', name: '二拍子', file: 'audio/wugang-2.mp3', glyph: '2', bars: ['m','m'] },
-        { id: 'w3', name: '三拍子', file: 'audio/wugang-3.mp3', glyph: '3', bars: ['m','m','m'] },
         { id: 'w4', name: '四拍子', file: 'audio/wugang-4.mp3', glyph: '4', bars: ['m','m','m','m'] },
+        { id: 'w3', name: '三拍子', file: 'audio/wugang-3.mp3', glyph: '3', bars: ['m','m','m'] },
+        { id: 'w2', name: '二拍子', file: 'audio/wugang-2.mp3', glyph: '2', bars: ['m','m'] },
       ],
       story: [
-        ['note','Level 3 的吴刚砍树目前只有三段不同拍子的音乐，没有旁白稿。这里作为“同一结构、不同内容”的演示放进来，不在 Level 2 spec 之内。'],
+        ['h','第一层｜四拍子'],
+        ['p','月宫里长着一棵神奇的桂花树，又高又大，还开满了香香的桂花。最神奇的是，不管被砍开多大的口子，过不了多久，它都会慢慢合起来，重新长好。吴刚看了看高高的桂花树，又看了看手里的斧头：“我一定要把它砍下来！”说完，他举起斧头，用力地砍了起来……'],
+        ['cue','w4','🎵 四拍子'],
+        ['h','第二层｜三拍子'],
+        ['p','砍了一会儿，吴刚停下来一看：“咦？刚才明明已经砍开了，怎么又长回去了？”吴刚想了想：“这样不行，我得换一种方法。要是砍得勤一点，也许它就来不及长回去了！”说完，他重新握紧斧头，又开始了……'],
+        ['cue','w3','🎵 三拍子'],
+        ['h','第三层｜二拍子'],
+        ['p','吴刚砍呀砍，心想：“这一次总该成功了吧？”可是低头一看——什么？桂花树又长好了！吴刚可不服气：“还不够！这一次我要砍得更勤一点，看看你还能不能这么快长回来！”他握紧斧头，准备再试一次……'],
+        ['cue','w2','🎵 二拍子'],
+        ['h','第四层｜自由切换'],
+        ['p','可是等吴刚停下来，那棵桂花树还是好好地站在那里。吴刚看看桂花树，又看看手里的斧头：“刚才的几种方法我都试过了，到底哪一种最好呢？”他想了想：“有了！我把它们都试一试！”仔细听——这一次，吴刚会怎么挥动他的斧头呢？'],
+        ['cue','w2','🎵 二拍子'], ['cue','w3','🎵 三拍子'], ['cue','w4','🎵 四拍子'],
+        ['note','顺序按 Xing 的旁白稿：四拍子 → 三拍子 → 二拍子（越砍越勤），最后自由切换。'],
       ]
-    }
+    },
+    {
+      id: 'xinjiezou', level: 'L3', title: '新节奏', experimental: true, signals: 'l3',
+      mains: [
+        { id: 'cg', name: '嫦娥 带引导', file: 'audio/l3-change-guided.mp3', img: 'img/change-zou.png',  bars: ['m','s','s'], sub: '新节奏 · 有口令引导' },
+        { id: 'cp', name: '嫦娥 纯音乐', file: 'audio/l3-change-pure.mp3',   img: 'img/change-piao.png', bars: ['m','s','s'], sub: '新节奏 · 纯音乐' },
+        { id: 'yg', name: '玉兔 带引导', file: 'audio/l3-yutu-guided.mp3',   img: 'img/yutu-tiao.png',   bars: ['s','s','m'], sub: '新节奏 · 有口令引导' },
+        { id: 'yp', name: '玉兔 纯音乐', file: 'audio/l3-yutu-pure.mp3',     img: 'img/yutu-kan.png',    bars: ['s','s','m'], sub: '新节奏 · 纯音乐' },
+      ],
+      story: [
+        ['note','Level 3 文件夹里的「嫦娥新节奏」「玉兔新节奏」各有带引导和纯音乐两个版本，先放进来方便 Xing 在课上试。节奏条只是占位，等 Xing 给出时值再改。还没有旁白稿。'],
+      ]
+    },
+  ];
+  LESSONS.forEach(l => { let n = 0; l.story.forEach(e => { if (e[0] === 'p') e[2] = `${l.id}-${String(++n).padStart(2, '0')}`; }); });
+
+  // Movement Music Library. 明子's purpose-made basic movement music is not here yet; each slot borrows
+  // the closest theme track so the tap-tempo workflow can be tried now. bpm = the pulse a teacher would tap
+  // while watching the children's steps (half-note feel for sustained, quarter for walking, eighths for running).
+  const LIBRARY = [
+    { id: 'sustained', slot: '长时值 · Sustained',     name: '长时值',   meter: '2/4', bars: ['l'],         bpm: 45,  file: 'audio/change-piao.mp3',   borrowed: '嫦娥飘' },
+    { id: 'half',      slot: '二分音符感 · Half-note', name: '二分音符', meter: '4/4', bars: ['l'],         bpm: 45,  file: 'audio/yutu-kan.mp3',      borrowed: '玉兔看' },
+    { id: 'walk',      slot: '四分音符 · Walking',     name: '走',       meter: '4/4', bars: ['m'],         bpm: 89,  file: 'audio/change-zou.mp3',    borrowed: '嫦娥走' },
+    { id: 'march',     slot: 'Marching',               name: '行进',     meter: '2/4', bars: ['m','m'],     bpm: 89,  file: 'audio/yutu-tiao.mp3',     borrowed: '玉兔跳' },
+    { id: 'run',       slot: '八分音符 · Running',     name: '跑',       meter: '2/4', bars: ['s','s'],     bpm: 178, file: 'audio/change-tiaowu.mp3', borrowed: '嫦娥跳舞' },
+    { id: 'quick',     slot: '快速小跑 · Quick',       name: '小跑',     meter: '2/4', bars: ['s','s'],     bpm: 178, file: 'audio/yutu-daoyao.mp3',   borrowed: '玉兔捣药' },
+    { id: 'duple',     slot: '二拍子 · Duple',         name: '二拍子',   meter: '2/4', bars: ['m','m'],     bpm: 89,  file: 'audio/wugang-2.mp3',      borrowed: '吴刚 二拍子' },
+    { id: 'triple',    slot: '三拍子 · Triple',        name: '三拍子',   meter: '3/4', bars: ['m','m','m'], bpm: 89,  file: 'audio/wugang-3.mp3',      borrowed: '吴刚 三拍子' },
+    { id: 'quad',      slot: '四拍子 · Quadruple',     name: '四拍子',   meter: '4/4', bars: ['m','m','m','m'], bpm: 89, file: 'audio/wugang-4.mp3',   borrowed: '吴刚 四拍子' },
   ];
 
-  // Side signals: the Level 2 spec asks for 月亮/月震 and 流星, but there is no audio for them yet.
-  // The two short Level 3 clips stand in until Xing records the real ones.
-  const SIGNALS = [
-    { id: 'moon',   name: '月亮',  file: 'audio/signal-yueguang.mp3',  placeholder: '占位音频：月光闪耀' },
-    { id: 'meteor', name: '流星',  file: 'audio/signal-yunzheyue.mp3', placeholder: '占位音频：云遮月' },
-  ];
+  const SIGNAL_ART = {
+    moon: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="28" fill="#FFD66B"/><circle cx="40" cy="44" r="5" fill="#F2B84B" opacity=".7"/><circle cx="58" cy="60" r="7" fill="#F2B84B" opacity=".7"/><circle cx="60" cy="40" r="3" fill="#F2B84B" opacity=".7"/><g stroke="#B9B5F2" stroke-width="4" stroke-linecap="round" fill="none"><path d="M8 30 q6 -8 12 0 t12 0"/><path d="M68 22 q6 -8 12 0 t12 0"/><path d="M10 78 q6 -8 12 0 t12 0"/><path d="M66 84 q6 -8 12 0 t12 0"/></g></svg>`,
+    meteor: `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M14 22 L70 62" stroke="#B9B5F2" stroke-width="10" stroke-linecap="round" opacity=".5"/><path d="M22 18 L72 58" stroke="#FFD66B" stroke-width="5" stroke-linecap="round"/><polygon points="74,52 86,60 80,72 72,66 66,74 60,60 48,58 60,50 62,38 70,48" fill="#FFD66B"/><circle cx="24" cy="78" r="2.5" fill="#FFD66B"/><circle cx="86" cy="24" r="2" fill="#FFD66B"/><circle cx="40" cy="90" r="1.8" fill="#FFD66B"/></svg>`,
+    cloud: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="58" cy="40" r="24" fill="#FFD66B"/><path d="M22 70 a14 14 0 0 1 6 -27 a18 18 0 0 1 34 -4 a13 13 0 0 1 18 12 a12 12 0 0 1 -2 19 z" fill="#C9C6EE"/><path d="M26 66 a10 10 0 0 1 4 -19 a14 14 0 0 1 26 -3 a10 10 0 0 1 14 9 a9 9 0 0 1 -1 13 z" fill="#E3E1F7"/></svg>`,
+    sparkle: `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="22" fill="#FFD66B"/><g fill="#FFD66B"><polygon points="50,6 54,20 68,24 54,28 50,42 46,28 32,24 46,20"/><polygon points="84,54 86,62 94,64 86,66 84,74 82,66 74,64 82,62"/><polygon points="16,60 18,66 24,68 18,70 16,76 14,70 8,68 14,66"/><polygon points="70,86 71,90 75,91 71,92 70,96 69,92 65,91 69,90"/></g></svg>`,
+  };
 
-  // ---------- Audio engine ----------
-  const XF = 0.35;         // loop crossfade seconds
-  const SWITCH = 0.6;      // main-to-main crossfade seconds
-  const DUCK = 0.18;       // main gain under a signal
-  const SILENCE = 0.003;   // trim threshold
+  // =====================================================================
+  // AUDIO ENGINE
+  // =====================================================================
+  const XF = 0.35;        // loop crossfade seconds
+  const SWITCH = 0.3;     // main-to-main switch: outgoing fade-out time
+  const ATTACK = 0.12;    // incoming fade-in on a switch (short, so the first beat lands on time)
+  const DUCK = 0.18;      // bed gain under a signal / narration
+  const SILENCE = 0.006;  // trim threshold (about -44 dB)
 
   const AC = window.AudioContext || window.webkitAudioContext;
   const ctx = new AC({ latencyHint: 'interactive' });
   const master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
-  const buffers = new Map();   // file -> { buffer, start, end }
+  const buffers = new Map();   // file -> { buffer, start, end } | null
 
   function trimBounds(buf) {
     const n = buf.length, chs = buf.numberOfChannels;
     const data = []; for (let c = 0; c < chs; c++) data.push(buf.getChannelData(c));
-    let s = 0, e = n - 1;
-    // scan a coarse grid first (every 64 samples): ~75k checks per channel instead of millions
-    const STEP = 64;
+    let s = 0, e = n - 1; const STEP = 64;
     scanS: for (; s < n; s += STEP) for (let c = 0; c < chs; c++) if (data[c][s] > SILENCE || data[c][s] < -SILENCE) break scanS;
     scanE: for (; e > s; e -= STEP) for (let c = 0; c < chs; c++) if (data[c][e] > SILENCE || data[c][e] < -SILENCE) break scanE;
     s = Math.max(0, s - STEP); e = Math.min(n - 1, e + STEP);
-    return { start: Math.max(0, s / buf.sampleRate - 0.01), end: Math.min(buf.duration, e / buf.sampleRate + 0.05) };
+    return { start: Math.max(0, s / buf.sampleRate - 0.005), end: Math.min(buf.duration, e / buf.sampleRate + 0.05) };
   }
   const yieldToUI = () => new Promise(r => setTimeout(r, 0));
 
   async function loadAll(onProgress) {
     const files = new Set();
     LESSONS.forEach(l => l.mains.forEach(m => files.add(m.file)));
-    SIGNALS.forEach(s => files.add(s.file));
+    Object.values(SIGNAL_SETS).forEach(set => set.forEach(s => files.add(s.file)));
     const list = [...files]; let done = 0;
-    // fetch in parallel, decode one at a time so the page stays responsive on an iPad
     const bytes = await Promise.all(list.map(f => fetch(f).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.status))).catch(err => { console.warn('fetch failed', f, err); return null; })));
     for (let i = 0; i < list.length; i++) {
       const f = list[i];
@@ -501,293 +550,671 @@
         if (!bytes[i]) throw new Error('no data');
         const buf = await new Promise((ok, bad) => ctx.decodeAudioData(bytes[i], ok, bad));
         buffers.set(f, { buffer: buf, ...trimBounds(buf) });
-      } catch (err) {
-        console.warn('decode failed', f, err);
-        buffers.set(f, null);
-      }
+      } catch (err) { console.warn('decode failed', f, err); buffers.set(f, null); }
       done++; onProgress(done / list.length);
       await yieldToUI();
     }
   }
 
-  // equal-power fade curves
   const CURVE_N = 64;
   const fadeIn = new Float32Array(CURVE_N), fadeOut = new Float32Array(CURVE_N);
   for (let i = 0; i < CURVE_N; i++) { const t = i / (CURVE_N - 1); fadeIn[i] = Math.sin(t * Math.PI / 2); fadeOut[i] = Math.cos(t * Math.PI / 2); }
 
-  // A Loop plays one buffer forever with crossfaded iterations, through its own lane gain.
+  // lane gain helpers (linear ramps only: setValueCurve on a lane would conflict with later duck() calls)
+  function laneRampTo(g, to, secs) {
+    const t = ctx.currentTime;
+    g.gain.cancelScheduledValues(t);
+    g.gain.setValueAtTime(g.gain.value, t);
+    g.gain.linearRampToValueAtTime(to, t + Math.max(0.01, secs));
+  }
+
+  // Loop: one decoded buffer, looped forever with crossfaded iterations (main music).
   class Loop {
     constructor(entry) {
-      this.entry = entry;
+      this.kind = 'loop'; this.entry = entry;
       this.lane = ctx.createGain(); this.lane.gain.value = 0; this.lane.connect(master);
-      this.nodes = []; this.timer = null; this.nextTime = 0; this.startedAt = 0; this.dead = false;
+      this.nodes = []; this.timer = null; this.nextTime = 0; this.startedAt = 0; this.phase0 = 0; this.dead = false;
       this.len = entry.end - entry.start;
     }
-    scheduleOne(t, first) {
+    scheduleOne(t, offset) {
       const src = ctx.createBufferSource(); src.buffer = this.entry.buffer;
       const g = ctx.createGain(); src.connect(g); g.connect(this.lane);
-      const L = this.len;
-      if (first) { g.gain.setValueAtTime(1, t); }
+      const L = this.len - offset;
+      if (offset > 0 || this.nodes.length === 0) g.gain.setValueAtTime(1, t);
       else { g.gain.setValueAtTime(0, t); g.gain.setValueCurveAtTime(fadeIn, t, XF); }
       g.gain.setValueAtTime(1, t + L - XF);
       g.gain.setValueCurveAtTime(fadeOut, t + L - XF, XF);
-      src.start(t, this.entry.start, L);
+      src.start(t, this.entry.start + offset, L);
       src.stop(t + L + 0.02);
       src.onended = () => { src.disconnect(); g.disconnect(); this.nodes = this.nodes.filter(n => n !== src); };
       this.nodes.push(src);
       this.nextTime = t + L - XF;
     }
-    start(fade) {
-      const t = ctx.currentTime + 0.03;
-      this.startedAt = t;
-      this.scheduleOne(t, true);
+    start(fade, offset) {
+      offset = Math.max(0, Math.min(offset || 0, this.len - XF - 0.5));
+      const t = ctx.currentTime + 0.02;
+      this.startedAt = t; this.phase0 = offset;
+      this.scheduleOne(t, offset);
       this.lane.gain.cancelScheduledValues(t);
-      if (fade > 0) { this.lane.gain.setValueAtTime(0.0001, t); this.lane.gain.exponentialRampToValueAtTime(1, t + fade); }
-      else this.lane.gain.setValueAtTime(1, t);
+      this.lane.gain.setValueAtTime(0, t);
+      this.lane.gain.linearRampToValueAtTime(1, t + Math.max(0.01, fade));
       this.timer = setInterval(() => this.tick(), 200);
     }
-    tick() {
-      if (this.dead) return;
-      while (this.nextTime < ctx.currentTime + 1.0) this.scheduleOne(this.nextTime, false);
-    }
-    position() { // 0..1 within the current iteration
-      const el = (ctx.currentTime - this.startedAt) % (this.len - XF);
-      return Math.max(0, Math.min(1, el / (this.len - XF)));
-    }
+    tick() { if (this.dead) return; while (this.nextTime < ctx.currentTime + 1.0) this.scheduleOne(this.nextTime, 0); }
+    position() { const P = this.len - XF; return ((ctx.currentTime - this.startedAt + this.phase0) % P) / P; }
+    offset() { return this.position() * (this.len - XF); }
     stop(fade) {
       if (this.dead) return; this.dead = true;
       clearInterval(this.timer);
-      const t = ctx.currentTime;
-      this.lane.gain.cancelScheduledValues(t);
-      this.lane.gain.setValueAtTime(Math.max(0.0001, this.lane.gain.value), t);
-      this.lane.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.05, fade));
+      laneRampTo(this.lane, 0, fade);
       const nodes = this.nodes, lane = this.lane;
       setTimeout(() => { nodes.forEach(n => { try { n.stop(); } catch (e) {} }); lane.disconnect(); }, (fade + 0.1) * 1000);
     }
-    duck(to, secs) {
-      const t = ctx.currentTime;
-      this.lane.gain.cancelScheduledValues(t);
-      this.lane.gain.setValueAtTime(Math.max(0.0001, this.lane.gain.value), t);
-      this.lane.gain.exponentialRampToValueAtTime(Math.max(0.0001, to), t + secs);
-    }
+    duck(to, secs) { laneRampTo(this.lane, to, secs); }
   }
 
-  const state = {
-    lessonIdx: 0,
-    mainIdx: -1,          // active main button index, -1 = none
-    loop: null,
-    signal: null,         // { src, gain, index, endAt, startAt }
-    mode: 'duck',         // 'duck' | 'pause'
-    pausedMain: -1,       // main to resume after a signal in pause mode
-  };
+  // OneShot: a decoded buffer played once (side signals).
+  class OneShot {
+    constructor(entry) {
+      this.kind = 'oneshot'; this.entry = entry;
+      this.lane = ctx.createGain(); this.lane.gain.value = 1; this.lane.connect(master);
+      this.src = null; this.startAt = 0; this.endAt = 0; this.dead = false; this.onended = null;
+    }
+    start() {
+      const t = ctx.currentTime + 0.02; const dur = this.entry.end - this.entry.start;
+      const src = ctx.createBufferSource(); src.buffer = this.entry.buffer; src.connect(this.lane);
+      src.start(t, this.entry.start, dur);
+      this.src = src; this.startAt = t; this.endAt = t + dur;
+      src.onended = () => { if (!this.dead) { this.dead = true; this.lane.disconnect(); if (this.onended) this.onended(); } };
+    }
+    position() { return Math.max(0, Math.min(1, (ctx.currentTime - this.startAt) / (this.endAt - this.startAt))); }
+    stop(fade) {
+      if (this.dead) return; this.dead = true;
+      laneRampTo(this.lane, 0, fade);
+      const src = this.src, lane = this.lane;
+      setTimeout(() => { try { src.stop(); } catch (e) {} lane.disconnect(); }, (fade + 0.05) * 1000);
+    }
+    duck(to, secs) { laneRampTo(this.lane, to, secs); }
+  }
 
-  function currentLesson() { return LESSONS[state.lessonIdx]; }
+  // MediaPlayer: an <audio> element through the graph. Used for the theme song, narration and the
+  // movement library, because playbackRate with preservesPitch gives tempo changes without pitch changes
+  // (decoded buffers would need a time-stretcher for that). One instance per file, reused.
+  const mediaPlayers = new Map();
+  class MediaPlayer {
+    constructor(file, loop) {
+      this.kind = 'media'; this.file = file;
+      const el = new Audio(); el.src = file; el.preload = 'auto'; el.loop = !!loop;
+      try { el.preservesPitch = true; el.mozPreservesPitch = true; el.webkitPreservesPitch = true; } catch (e) {}
+      this.el = el;
+      this.srcNode = ctx.createMediaElementSource(el);
+      this.lane = ctx.createGain(); this.lane.gain.value = 0; this.srcNode.connect(this.lane); this.lane.connect(master);
+      this.token = 0; this.active = false; this.onended = null;
+      el.addEventListener('ended', () => { if (this.active) { this.active = false; if (this.onended) this.onended(); } });
+      el.addEventListener('error', () => { if (this.active) { this.active = false; toast('这段音频播放失败：' + file); if (this.onended) this.onended(); } });
+    }
+    static get(file, loop) { let p = mediaPlayers.get(file); if (!p) { p = new MediaPlayer(file, loop); mediaPlayers.set(file, p); } return p; }
+    start(fade, offset) {
+      this.token++; this.active = true;
+      try { this.el.currentTime = offset || 0; } catch (e) {}
+      const p = this.el.play(); if (p && p.catch) p.catch(err => { console.warn('play failed', this.file, err); });
+      const t = ctx.currentTime;
+      this.lane.gain.cancelScheduledValues(t); this.lane.gain.setValueAtTime(0, t);
+      this.lane.gain.linearRampToValueAtTime(1, t + Math.max(0.01, fade));
+    }
+    position() { const d = this.el.duration; return (d && isFinite(d)) ? Math.max(0, Math.min(1, this.el.currentTime / d)) : 0; }
+    offset() { return this.el.currentTime || 0; }
+    stop(fade) {
+      if (!this.active) return; this.active = false;
+      const tok = ++this.token;
+      laneRampTo(this.lane, 0, fade);
+      setTimeout(() => { if (this.token === tok) this.el.pause(); }, (fade + 0.08) * 1000);
+    }
+    duck(to, secs) { laneRampTo(this.lane, to, secs); }
+    setRate(r) { try { this.el.playbackRate = r; } catch (e) {} }
+  }
+
+  // ---------------------------------------------------------------------
+  // Playback state. "bed" = the one continuous thing (main loop / theme song / library track),
+  // "fore" = a short thing on top (side signal / narration). Starting a bed fades out a running fore,
+  // starting a fore ducks or pauses the bed and brings it back afterwards.
+  // ---------------------------------------------------------------------
+  const state = {
+    view: 'class',          // 'class' | 'library' | 'prep'
+    lessonIdx: 0,
+    tab: 'lesson',          // 'lesson' | 'library'
+    bed: null,              // { type: 'main'|'theme'|'lib', player, idx }
+    fore: null,             // { type: 'signal'|'narr', player, idx, id }
+    mode: 'duck',           // 'duck' | 'pause'
+    heldBed: null,          // bed descriptor to bring back after a fore in pause mode
+    resume: null,           // bed descriptor remembered by the space bar pause
+    rate: 1,
+  };
+  const currentLesson = () => LESSONS[state.lessonIdx];
+  const currentSignals = () => SIGNAL_SETS[currentLesson().signals] || SIGNAL_SETS.l2;
+
+  function describe(bed) { return bed ? { type: bed.type, idx: bed.idx, lesson: bed.lesson, pos: bed.player.offset ? bed.player.offset() : 0 } : null; }
+
+  function clearBed(fade) {
+    if (!state.bed) return;
+    state.bed.player.stop(fade); state.bed = null;
+  }
+  function clearFore(fade) {
+    if (!state.fore) return;
+    const f = state.fore; state.fore = null;
+    f.player.onended = null; f.player.stop(fade);
+  }
+  function startBed(desc, fromCue, offset) {
+    // desc: { type, idx, lesson }
+    let player, fade;
+    if (desc.type === 'main') {
+      const lesson = LESSONS[desc.lesson]; const m = lesson.mains[desc.idx]; const entry = buffers.get(m.file);
+      if (!entry) { toast('这段音乐没有加载成功：' + m.name); return; }
+      player = new Loop(entry); fade = state.bed ? ATTACK : 0.06;
+    } else if (desc.type === 'theme') {
+      player = MediaPlayer.get(THEME_SONG.file, false); fade = state.bed ? ATTACK : 0.06;
+      player.onended = () => { if (state.bed && state.bed.player === player) { state.bed = null; state.resume = null; render(); } };
+    } else if (desc.type === 'lib') {
+      const item = LIBRARY[desc.idx];
+      player = MediaPlayer.get(item.file, true); fade = state.bed ? ATTACK : 0.06;
+      player.setRate(state.rate);
+    }
+    clearBed(SWITCH);
+    if (state.fore) clearFore(0.3);          // Xing: a main must take over from a signal, not play on top of it
+    state.heldBed = null; state.resume = null;
+    player.start(fade, offset || 0);
+    state.bed = { type: desc.type, idx: desc.idx, lesson: desc.lesson, player };
+    render();
+  }
+  function stopBed() { clearBed(0.5); state.heldBed = null; render(); }
 
   function playMain(i, fromCue) {
-    const lesson = currentLesson();
-    const m = lesson.mains[i]; const entry = buffers.get(m.file);
-    if (!entry) { toast('这段音乐没有加载成功：' + m.name); return; }
-    if (state.mainIdx === i && state.loop && !fromCue) { stopMain(); return; }
-    if (state.loop) state.loop.stop(SWITCH);
-    const loop = new Loop(entry);
-    loop.start(state.loop ? SWITCH : 0.08);
-    state.loop = loop; state.mainIdx = i; state.pausedMain = -1;
-    if (state.signal && state.mode === 'duck') loop.duck(DUCK, 0.05);
+    const lesson = currentLesson(); if (i < 0 || i >= lesson.mains.length) return;
+    const same = state.bed && state.bed.type === 'main' && state.bed.lesson === state.lessonIdx && state.bed.idx === i;
+    if (same && !fromCue) { stopBed(); return; }
+    if (same) return;
+    startBed({ type: 'main', idx: i, lesson: state.lessonIdx }, fromCue, 0);
+  }
+  function playTheme() {
+    if (state.bed && state.bed.type === 'theme') { stopBed(); return; }
+    startBed({ type: 'theme', idx: 0 }, false, 0);
+  }
+  function playLib(i) {
+    if (state.bed && state.bed.type === 'lib' && state.bed.idx === i) { stopBed(); return; }
+    startBed({ type: 'lib', idx: i }, false, 0);
+  }
+
+  function startFore(type, player, idx, id) {
+    clearFore(0.15);
+    if (state.bed) {
+      if (state.mode === 'duck') state.bed.player.duck(DUCK, 0.12);
+      else { state.heldBed = describe(state.bed); state.bed.player.stop(0.25); state.bed = null; }
+    }
+    const fore = { type, player, idx, id };
+    state.fore = fore;
+    player.onended = () => { if (state.fore === fore) { state.fore = null; afterFore(); } };
+    player.start(0.02, 0);
     render();
   }
-  function stopMain() {
-    if (state.loop) state.loop.stop(0.5);
-    state.loop = null; state.mainIdx = -1; state.pausedMain = -1;
+  function afterFore() {
+    if (state.bed) state.bed.player.duck(1, 0.6);
+    else if (state.heldBed) { const d = state.heldBed; state.heldBed = null; startBed(d, true, d.pos); }
     render();
+  }
+  function playSignal(i) {
+    const s = currentSignals()[i]; if (!s) return;
+    const entry = buffers.get(s.file);
+    if (!entry) { toast('这段信号没有加载成功：' + s.name); return; }
+    startFore('signal', new OneShot(entry), i, s.id);
+  }
+  function playNarration(id) {
+    if (state.fore && state.fore.type === 'narr' && state.fore.id === id) { clearFore(0.2); afterFore(); return; }
+    const p = MediaPlayer.get(`audio/narration/${id}.mp3`, false);
+    startFore('narr', p, -1, id);
   }
   function stopAll() {
-    stopMain(); stopSignal(true);
+    clearFore(0.15); clearBed(0.5); state.heldBed = null; render();
   }
-
-  function playSignal(i) {
-    const s = SIGNALS[i]; const entry = buffers.get(s.file);
-    if (!entry) { toast('这段信号没有加载成功：' + s.name); return; }
-    stopSignal(false);
-    const t = ctx.currentTime + 0.02;
-    const src = ctx.createBufferSource(); src.buffer = entry.buffer;
-    const g = ctx.createGain(); g.gain.value = 1; src.connect(g); g.connect(master);
-    const dur = entry.end - entry.start;
-    src.start(t, entry.start, dur);
-    const sig = { src, gain: g, index: i, startAt: t, endAt: t + dur };
-    state.signal = sig;
-    if (state.loop) {
-      if (state.mode === 'duck') state.loop.duck(DUCK, 0.12);
-      else { state.pausedMain = state.mainIdx; state.loop.stop(0.25); state.loop = null; }
+  // Space bar / clicker: pause everything but remember the bed; next press brings it back where it was.
+  function togglePause() {
+    if (state.bed || state.fore) { state.resume = describe(state.bed) || state.heldBed; stopAll(); if (state.resume) toast('已暂停，再按一次继续'); }
+    else if (state.resume) { const d = state.resume; state.resume = null; if (d.type === 'main' && d.lesson !== state.lessonIdx) selectLesson(d.lesson); startBed(d, true, d.pos); }
+  }
+  function stepMain(dir) {
+    if (state.tab === 'library') {
+      const on = activeLibrary(); if (!on.length) return;
+      let k = state.bed && state.bed.type === 'lib' ? on.indexOf(state.bed.idx) : -1;
+      k = (k + dir + on.length) % on.length; playLib(on[k]); return;
     }
-    src.onended = () => { if (state.signal === sig) { state.signal = null; g.disconnect(); afterSignal(); } };
-    render();
-  }
-  function stopSignal(silent) {
-    const sig = state.signal; if (!sig) return;
-    state.signal = null;
-    const t = ctx.currentTime;
-    sig.gain.gain.cancelScheduledValues(t);
-    sig.gain.gain.setValueAtTime(sig.gain.gain.value, t);
-    sig.gain.gain.linearRampToValueAtTime(0, t + 0.15);
-    try { sig.src.stop(t + 0.16); } catch (e) {}
-    if (!silent) afterSignal();
-  }
-  function afterSignal() {
-    if (state.loop) state.loop.duck(1, 0.6);
-    else if (state.pausedMain >= 0) { const i = state.pausedMain; state.pausedMain = -1; playMain(i, true); }
-    render();
+    const n = currentLesson().mains.length;
+    let i = (state.bed && state.bed.type === 'main' && state.bed.lesson === state.lessonIdx) ? state.bed.idx : (dir > 0 ? -1 : n);
+    i = (i + dir + n) % n; playMain(i, true);
   }
 
-  // ---------- UI ----------
+  // Tempo (library only). The teacher taps the pulse; the track's playbackRate follows.
+  const taps = [];
+  function setRate(r, smooth) {
+    r = Math.max(0.6, Math.min(1.5, r));
+    state.rateTarget = r;
+    if (!smooth) { state.rate = r; applyRate(); return; }
+    if (!state.rateTimer) state.rateTimer = setInterval(() => {
+      const d = state.rateTarget - state.rate;
+      if (Math.abs(d) < 0.004) { state.rate = state.rateTarget; clearInterval(state.rateTimer); state.rateTimer = null; }
+      else state.rate += d * 0.25;
+      applyRate();
+    }, 50);
+  }
+  function applyRate() {
+    if (state.bed && state.bed.type === 'lib') state.bed.player.setRate(state.rate);
+    $('rate').value = Math.round(state.rate * 100);
+    $('ratePct').textContent = Math.round(state.rate * 100) + '%';
+    const item = state.bed && state.bed.type === 'lib' ? LIBRARY[state.bed.idx] : null;
+    $('bpmNow').textContent = item ? Math.round(item.bpm * state.rate) : '--';
+    $('rateNote').textContent = Math.abs(state.rate - 1) < 0.005 ? '原速 · 不改变原始音乐文件' : (state.rate > 1 ? '快一点' : '慢一点') + ' · 只影响这一次课堂';
+    if (item) render();
+  }
+  function tap() {
+    const now = performance.now();
+    if (taps.length && now - taps[taps.length - 1] > 2200) taps.length = 0;
+    taps.push(now); if (taps.length > 8) taps.shift();
+    const btn = $('tapBtn'); btn.classList.add('hit'); setTimeout(() => btn.classList.remove('hit'), 90);
+    if (taps.length < 3) { $('tapHint').textContent = `再点 ${3 - taps.length} 下…`; return; }
+    const d = []; for (let i = 1; i < taps.length; i++) d.push(taps[i] - taps[i - 1]);
+    d.sort((a, b) => a - b); const med = d[Math.floor(d.length / 2)];
+    const tapped = 60000 / med;
+    const item = state.bed && state.bed.type === 'lib' ? LIBRARY[state.bed.idx] : null;
+    if (!item) { $('tapHint').textContent = `${Math.round(tapped)} BPM · 先选一段音乐`; return; }
+    // the pulse the teacher taps may be the beat, its half or its double: take the reading closest to the current speed
+    const cands = [tapped / item.bpm, tapped / item.bpm / 2, tapped / item.bpm * 2];
+    const ratio = cands.reduce((best, c) => Math.abs(Math.log(c / state.rate)) < Math.abs(Math.log(best / state.rate)) ? c : best, cands[0]);
+    setRate(ratio, true);
+    $('tapHint').textContent = `你点的是 ${Math.round(tapped)} BPM`;
+  }
+
+  // =====================================================================
+  // PREP (备课) : what today's class screen shows
+  // =====================================================================
+  const PREP_KEY = 'hf.prep.v3';
+  const prep = {
+    theme: true,
+    lessons: LESSONS.map(l => ({ id: l.id, on: !l.experimental, narr: true })),
+    lib: Object.fromEntries(LIBRARY.map(i => [i.id, ['sustained', 'walk', 'run', 'triple'].includes(i.id)])),
+  };
+  try {
+    const saved = JSON.parse(localStorage.getItem(PREP_KEY) || 'null');
+    if (saved) {
+      prep.theme = !!saved.theme;
+      if (Array.isArray(saved.lessons)) {
+        const known = saved.lessons.filter(s => LESSONS.some(l => l.id === s.id));
+        LESSONS.forEach(l => { if (!known.some(s => s.id === l.id)) known.push({ id: l.id, on: !l.experimental, narr: true }); });
+        prep.lessons = known.map(s => ({ id: s.id, on: !!s.on, narr: s.narr !== false }));
+      }
+      if (saved.lib) LIBRARY.forEach(i => { if (i.id in saved.lib) prep.lib[i.id] = !!saved.lib[i.id]; });
+    }
+  } catch (e) {}
+  function savePrep() { try { localStorage.setItem(PREP_KEY, JSON.stringify(prep)); } catch (e) {} }
+  const activeLessons = () => prep.lessons.filter(p => p.on).map(p => LESSONS.findIndex(l => l.id === p.id)).filter(i => i >= 0);
+  const activeLibrary = () => LIBRARY.map((it, i) => prep.lib[it.id] ? i : -1).filter(i => i >= 0);
+  const lessonPref = id => prep.lessons.find(p => p.id === id);
+
+  // =====================================================================
+  // UI
+  // =====================================================================
   const $ = id => document.getElementById(id);
-  const stage = $('stage'), lessonsEl = $('lessons');
+  const stage = $('stage'), lessonsEl = $('lessons'), libview = $('libview'), prepEl = $('prep');
   const mainBtns = [];
 
-  function buildLessonTabs() {
+  function buildTabs() {
     lessonsEl.innerHTML = '';
-    LESSONS.forEach((l, i) => {
-      const b = document.createElement('button');
-      b.className = 'lesson-tab'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === state.lessonIdx));
+    const act = activeLessons();
+    act.forEach(i => {
+      const l = LESSONS[i]; const b = document.createElement('button');
+      b.className = 'lesson-tab'; b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(state.tab === 'lesson' && i === state.lessonIdx));
       b.innerHTML = `<span class="lv">${l.level}</span>${l.title}${l.experimental ? ' <span class="lv">试验</span>' : ''}`;
       b.addEventListener('click', () => selectLesson(i));
       lessonsEl.appendChild(b);
     });
+    if (activeLibrary().length) {
+      const b = document.createElement('button');
+      b.className = 'lesson-tab lib'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(state.tab === 'library'));
+      b.innerHTML = `<span class="lv">♪</span>律动音乐库`;
+      b.addEventListener('click', selectLibrary);
+      lessonsEl.appendChild(b);
+    }
   }
   function buildMains() {
     mainBtns.forEach(b => b.remove()); mainBtns.length = 0;
     const lesson = currentLesson();
+    stage.style.setProperty('--n', lesson.mains.length);
     lesson.mains.forEach((m, i) => {
       const b = document.createElement('button');
       b.className = 'main-btn'; b.setAttribute('aria-pressed', 'false'); b.dataset.index = i;
       const art = m.img ? `<img src="${m.img}" alt="">` : `<div class="glyph">${m.glyph}</div>`;
       const bars = m.bars.map(k => `<i class="${k}"></i>`).join('');
-      b.innerHTML = `<span class="badge">${i + 1}</span><div class="art">${art}</div><div class="name">${m.name}</div><div class="bars">${bars}</div><div class="progress"><i></i></div>`;
+      b.innerHTML = `<span class="badge">${i + 1}</span><div class="art">${art}</div><div class="name">${m.name}</div>${m.sub ? `<div class="sub">${m.sub}</div>` : ''}<div class="bars">${bars}</div><div class="progress"><i></i></div>`;
       b.addEventListener('click', () => playMain(i, false));
       stage.insertBefore(b, stage.querySelector('.side'));
       mainBtns.push(b);
     });
   }
+  function buildSignals() {
+    currentSignals().forEach((s, i) => {
+      const b = $('sig' + i);
+      b.innerHTML = `<div class="sig-art">${SIGNAL_ART[s.art]}</div><div class="name">${s.name}</div><div class="sub">${s.sub}</div><div class="progress"><i></i></div>`;
+    });
+  }
+  function buildLibrary() {
+    const grid = $('libGrid'); grid.innerHTML = '';
+    const on = activeLibrary();
+    if (!on.length) { grid.innerHTML = `<div class="empty">备课时还没有勾选律动音乐。</div>`; return; }
+    on.forEach(i => {
+      const it = LIBRARY[i]; const b = document.createElement('button');
+      b.className = 'lib-btn'; b.dataset.index = i; b.setAttribute('aria-pressed', 'false');
+      const bars = it.bars.map(k => `<i class="${k}"></i>`).join('');
+      b.innerHTML = `<span class="borrowed">借用 ${it.borrowed}</span><div class="slot">${it.slot}</div><div class="name">${it.name}</div><div class="bars">${bars}</div><div class="meta"><span>${it.meter}</span><span>原速 <b>${it.bpm}</b> BPM</span></div><div class="progress"><i></i></div>`;
+      b.addEventListener('click', () => playLib(i));
+      grid.appendChild(b);
+    });
+  }
   function selectLesson(i) {
-    if (i === state.lessonIdx) return;
-    stopAll();
-    state.lessonIdx = i;
-    buildLessonTabs(); buildMains(); buildStory(); render();
+    if (state.tab === 'lesson' && i === state.lessonIdx) return;
+    if (!(state.bed && state.bed.type === 'theme')) stopAll();   // the theme song may keep going across tabs
+    else clearFore(0.15);
+    state.lessonIdx = i; state.tab = 'lesson';
     try { localStorage.setItem('hf.lesson', String(i)); } catch (e) {}
+    showView();
+  }
+  function selectLibrary() {
+    if (state.tab === 'library') return;
+    if (!(state.bed && state.bed.type === 'theme')) stopAll(); else clearFore(0.15);
+    state.tab = 'library'; showView();
+  }
+  function setView(v) {
+    state.view = v;
+    $('modePrep').setAttribute('aria-pressed', String(v === 'prep'));
+    $('modeClass').setAttribute('aria-pressed', String(v !== 'prep'));
+    showView();
+  }
+  function showView() {
+    const inPrep = state.view === 'prep';
+    if (!inPrep && state.tab === 'lesson' && !activeLessons().includes(state.lessonIdx)) {
+      const act = activeLessons(); if (act.length) state.lessonIdx = act[0]; else if (activeLibrary().length) state.tab = 'library';
+    }
+    prepEl.hidden = !inPrep;
+    stage.hidden = inPrep || state.tab !== 'lesson';
+    libview.hidden = inPrep || state.tab !== 'library';
+    $('storyBtn').hidden = inPrep || state.tab !== 'lesson' || !(lessonPref(currentLesson().id) || {}).narr;
+    lessonsEl.hidden = inPrep;
+    $('themeBtn').hidden = !prep.theme; $('lyricsBtn').hidden = !prep.theme;
+    document.querySelector('.side .side-head').hidden = !prep.theme;
+    document.querySelector('.side').classList.toggle('no-theme', !prep.theme);
+    $('brandSub').textContent = inPrep ? 'HeartFlow · 备课 Prep Mode' : 'HeartFlow · 中秋节';
+    if (inPrep) buildPrep(); else { buildTabs(); if (state.tab === 'lesson') { buildMains(); buildSignals(); } else buildLibrary(); }
+    if (drawerMode === 'story') buildStory();
+    if (!inPrep && state.tab === 'lesson' && !activeLessons().length) {
+      stage.hidden = true; libview.hidden = !activeLibrary().length;
+      if (!activeLibrary().length) toast('备课里什么都没勾选，先去备课模式选一下');
+    }
+    render(); applyRate();
+  }
+
+  function buildPrep() {
+    const lessonRows = prep.lessons.map((p, k) => {
+      const l = LESSONS.find(x => x.id === p.id);
+      const narrN = l.story.filter(e => e[0] === 'p').length;
+      const have = l.story.filter(e => e[0] === 'p' && narrAvail.get(e[2])).length;
+      return `<div class="pick" data-on="${p.on}" data-lesson="${p.id}">
+        <button class="chk" data-act="toggle" aria-label="选择">${p.on ? '✓' : ''}</button>
+        <div class="lbl"><b>${l.level} ${l.title}${l.experimental ? '（试验）' : ''}</b><small>${l.mains.map(m => m.name).join(' · ')} · 信号：${(SIGNAL_SETS[l.signals] || []).map(s => s.name).join(' / ')}</small></div>
+        ${narrN ? `<button class="sub-toggle" data-act="narr" aria-pressed="${p.narr}">旁白 ${have}/${narrN} 段有录音</button>` : ''}
+        <span class="arrows"><button data-act="up" ${k === 0 ? 'disabled' : ''} aria-label="上移">↑</button><button data-act="down" ${k === prep.lessons.length - 1 ? 'disabled' : ''} aria-label="下移">↓</button></span>
+      </div>`;
+    }).join('');
+    const libRows = LIBRARY.map(it => `<div class="pick lib" data-on="${!!prep.lib[it.id]}" data-lib="${it.id}">
+        <button class="chk" data-act="toggle-lib" aria-label="选择">${prep.lib[it.id] ? '✓' : ''}</button>
+        <div class="lbl"><b>${it.slot}</b><small>${it.meter} · 原速 ${it.bpm} BPM · 暂借 ${it.borrowed}</small></div>
+      </div>`).join('');
+    const today = [];
+    if (prep.theme) today.push(`主题歌《${THEME_SONG.name}》 <small>随时可放</small>`);
+    prep.lessons.filter(p => p.on).forEach(p => { const l = LESSONS.find(x => x.id === p.id); today.push(`${l.title} <small>${l.mains.map(m => m.name).join(' / ')}${p.narr && l.story.some(e => e[0] === 'p') ? ' · 带旁白' : ''}</small>`); });
+    const libOn = LIBRARY.filter(it => prep.lib[it.id]);
+    if (libOn.length) today.push(`律动音乐库 <small>${libOn.map(i => i.name).join(' / ')} · 可变速</small>`);
+    prepEl.innerHTML = `
+      <div style="display:grid;gap:16px;align-content:start">
+        <section>
+          <h2>主题歌 <small>Theme Song</small></h2>
+          <div class="pick" data-on="${prep.theme}" data-theme="1">
+            <button class="chk" data-act="toggle-theme" aria-label="选择">${prep.theme ? '✓' : ''}</button>
+            <div class="lbl"><b>《${THEME_SONG.name}》 词曲 ${THEME_SONG.by}</b><small>上课界面右上角常驻一个播放键，主题歌随时可以回来</small></div>
+          </div>
+        </section>
+        <section>
+          <h2>主题课 <small>Theme Core</small></h2>
+          <p class="note">勾选今天要上的课，↑↓ 排顺序。每节课都是三（四）段主音乐 + 两个信号 + 旁白。</p>
+          ${lessonRows}
+        </section>
+        <section>
+          <h2>律动音乐库 <small>Movement Music Library</small></h2>
+          <p class="note">不属于某一节课的通用素材，可以变速。明子手搓的基础律动音乐还没到，先借用主题音乐占位。</p>
+          ${libRows}
+        </section>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <section class="today">
+          <h2>今天的课 <small>Today's Lesson</small></h2>
+          ${today.length ? `<ol>${today.map(t => `<li>${t}</li>`).join('')}</ol>` : '<p class="note">还什么都没选。</p>'}
+          <p class="note">上课模式只显示这里选中的内容。Materials Needed / Today's Goals 等 Xing 给出每节课的教具和目标后再加。</p>
+          <button class="go-class" id="goClass">进入上课模式 →</button>
+        </section>
+        <section>
+          <h2>Teaching Prompt <small>Theory Follows Practice</small></h2>
+          <p class="note">PRD 第 7 条：Verbal / Visual / Physical 三类提示，备课时选、上课时只显示一句。等 Xing 写出第一批提示再接进来。</p>
+        </section>
+      </div>`;
+    prepEl.querySelector('#goClass').addEventListener('click', () => setView('class'));
+    prepEl.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+      const act = b.dataset.act, row = b.closest('.pick');
+      if (act === 'toggle-theme') prep.theme = !prep.theme;
+      else if (act === 'toggle-lib') prep.lib[row.dataset.lib] = !prep.lib[row.dataset.lib];
+      else {
+        const k = prep.lessons.findIndex(p => p.id === row.dataset.lesson); const p = prep.lessons[k];
+        if (act === 'toggle') p.on = !p.on;
+        else if (act === 'narr') p.narr = !p.narr;
+        else if (act === 'up' && k > 0) { prep.lessons.splice(k, 1); prep.lessons.splice(k - 1, 0, p); }
+        else if (act === 'down' && k < prep.lessons.length - 1) { prep.lessons.splice(k, 1); prep.lessons.splice(k + 1, 0, p); }
+      }
+      savePrep(); buildPrep();
+    }));
   }
 
   function render() {
-    mainBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === state.mainIdx && !!state.loop)));
-    [0, 1].forEach(i => $('sig' + i).setAttribute('aria-pressed', String(!!state.signal && state.signal.index === i)));
-    SIGNALS.forEach((s, i) => $('sig' + i + 'sub').textContent = s.placeholder);
-    const lesson = currentLesson();
+    const bed = state.bed, fore = state.fore;
+    mainBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(!!bed && bed.type === 'main' && bed.lesson === state.lessonIdx && bed.idx === i)));
+    [0, 1].forEach(i => $('sig' + i).setAttribute('aria-pressed', String(!!fore && fore.type === 'signal' && fore.idx === i)));
+    $('themeBtn').setAttribute('aria-pressed', String(!!bed && bed.type === 'theme'));
+    $('themeSub').textContent = (bed && bed.type === 'theme') ? '正在播放 · 再点一下停' : '词曲 金幸 · 点一下播放';
+    libview.querySelectorAll('.lib-btn').forEach(b => b.setAttribute('aria-pressed', String(!!bed && bed.type === 'lib' && bed.idx === Number(b.dataset.index))));
     const parts = [];
-    if (state.loop) parts.push(lesson.mains[state.mainIdx].name);
-    if (state.signal) parts.push(SIGNALS[state.signal.index].name + ' 信号');
-    if (!state.loop && state.pausedMain >= 0) parts.push('（' + lesson.mains[state.pausedMain].name + ' 暂停中）');
+    if (bed) {
+      if (bed.type === 'main') parts.push(LESSONS[bed.lesson].mains[bed.idx].name);
+      else if (bed.type === 'theme') parts.push('主题歌《' + THEME_SONG.name + '》');
+      else if (bed.type === 'lib') { const it = LIBRARY[bed.idx]; parts.push(it.name + (Math.abs(state.rate - 1) > 0.005 ? ` · ${Math.round(it.bpm * state.rate)} BPM (${Math.round(state.rate * 100)}%)` : ` · ${it.bpm} BPM`)); }
+    }
+    if (fore) parts.push(fore.type === 'signal' ? currentSignals()[fore.idx].name + ' 信号' : '旁白');
+    if (!bed && state.heldBed) parts.push('（' + bedName(state.heldBed) + ' 暂停中）');
     $('dot').className = 'dot' + (parts.length ? ' on' : '');
-    $('nowText').innerHTML = parts.length ? '正在播放 <b>' + parts.join(' + ') + '</b>' : '未播放';
+    $('nowText').innerHTML = parts.length ? '正在播放 <b>' + parts.join(' + ') + '</b>' : (state.resume ? '已暂停 · 按空格继续 <b>' + bedName(state.resume) + '</b>' : '未播放');
     $('modeDuck').setAttribute('aria-pressed', String(state.mode === 'duck'));
     $('modePause').setAttribute('aria-pressed', String(state.mode === 'pause'));
-    document.querySelectorAll('.cue[data-main]').forEach(c => c.setAttribute('aria-pressed', String(!!state.loop && lesson.mains[state.mainIdx].id === c.dataset.main)));
-    document.querySelectorAll('.cue[data-sig]').forEach(c => c.setAttribute('aria-pressed', String(!!state.signal && String(state.signal.index) === c.dataset.sig)));
+    const lesson = currentLesson();
+    document.querySelectorAll('.cue[data-main]').forEach(c => c.setAttribute('aria-pressed', String(!!bed && bed.type === 'main' && bed.lesson === state.lessonIdx && lesson.mains[bed.idx].id === c.dataset.main)));
+    document.querySelectorAll('.cue[data-sig]').forEach(c => c.setAttribute('aria-pressed', String(!!fore && fore.type === 'signal' && String(fore.idx) === c.dataset.sig)));
+    document.querySelectorAll('.narr-btn[data-narr]').forEach(c => c.setAttribute('aria-pressed', String(!!fore && fore.type === 'narr' && fore.id === c.dataset.narr)));
+  }
+  function bedName(d) {
+    if (!d) return '';
+    if (d.type === 'main') return LESSONS[d.lesson].mains[d.idx].name;
+    if (d.type === 'theme') return '主题歌';
+    if (d.type === 'lib') return LIBRARY[d.idx].name;
+    return '';
   }
 
   function animate() {
+    const bed = state.bed, fore = state.fore;
     mainBtns.forEach((b, i) => {
-      const bar = b.querySelector('.progress i');
-      bar.style.width = (state.loop && i === state.mainIdx) ? (state.loop.position() * 100).toFixed(1) + '%' : '0%';
+      const on = bed && bed.type === 'main' && bed.lesson === state.lessonIdx && bed.idx === i;
+      b.querySelector('.progress i').style.width = on ? (bed.player.position() * 100).toFixed(1) + '%' : '0%';
     });
     [0, 1].forEach(i => {
-      const bar = $('sig' + i).querySelector('.progress i');
-      const s = state.signal;
-      if (s && s.index === i) {
-        const p = (ctx.currentTime - s.startAt) / (s.endAt - s.startAt);
-        bar.style.width = (Math.max(0, Math.min(1, p)) * 100).toFixed(1) + '%';
-      } else bar.style.width = '0%';
+      const bar = $('sig' + i).querySelector('.progress i'); if (!bar) return;
+      bar.style.width = (fore && fore.type === 'signal' && fore.idx === i) ? (fore.player.position() * 100).toFixed(1) + '%' : '0%';
+    });
+    $('themeBtn').querySelector('.progress i').style.width = (bed && bed.type === 'theme') ? (bed.player.position() * 100).toFixed(1) + '%' : '0%';
+    if (!libview.hidden) libview.querySelectorAll('.lib-btn').forEach(b => {
+      const on = bed && bed.type === 'lib' && bed.idx === Number(b.dataset.index);
+      b.querySelector('.progress i').style.width = on ? (bed.player.position() * 100).toFixed(1) + '%' : '0%';
     });
     requestAnimationFrame(animate);
   }
 
-  // Drawer: story or help
+  // ---------- Narration availability ----------
+  // audio/narration/<lessonId>-NN.mp3 : a play button appears next to each paragraph that has a file.
+  const narrAvail = new Map();
+  async function probeNarration() {
+    const ids = []; LESSONS.forEach(l => l.story.forEach(e => { if (e[0] === 'p') ids.push(e[2]); }));
+    await Promise.all(ids.map(async id => {
+      const url = `audio/narration/${id}.mp3`; let ok = false;
+      try {
+        let r = await fetch(url, { method: 'HEAD' });
+        if (r.status === 405 || r.status === 501) r = await fetch(url, { headers: { Range: 'bytes=0-0' } });
+        ok = r.ok;
+      } catch (e) {}
+      narrAvail.set(id, ok);
+    }));
+    if (drawerMode === 'story') buildStory();
+    if (state.view === 'prep') buildPrep();
+  }
+
+  // ---------- Drawer: story / lyrics / help ----------
   const drawer = $('drawer'), drawerBody = $('drawerBody'), drawerTitle = $('drawerTitle');
   let drawerMode = null;
   function buildStory() {
-    if (drawerMode !== 'story') return;
     const lesson = currentLesson();
     drawerTitle.textContent = lesson.title + ' · 旁白';
     const html = lesson.story.map(([k, a, b]) => {
       if (k === 'h') return `<h3>${a}</h3>`;
-      if (k === 'p') return `<p>${a}</p>`;
+      if (k === 'p') {
+        const has = narrAvail.get(b);
+        const btn = has ? `<button class="narr-btn" data-narr="${b}" aria-pressed="false" title="播放 Xing 的旁白录音">▶</button>`
+                        : `<span class="narr-btn missing" title="还没有这段旁白的录音（${b}.mp3）">🎙</span>`;
+        return `<div class="para">${btn}<p>${a}</p></div>`;
+      }
       if (k === 'note') return `<p class="note">${a}</p>`;
       if (k === 'cue') return `<button class="cue" data-main="${a}" aria-pressed="false">${b}</button> `;
       if (k === 'sig') return `<button class="cue sig" data-sig="${a}" aria-pressed="false">${b}</button> `;
       return '';
     }).join('');
-    drawerBody.innerHTML = html + `<p class="note">旁白按 Xing 的文稿整理，第一版不做旁白音频，老师照着读，🎵 标记可以直接点。</p>`;
+    const nP = lesson.story.filter(e => e[0] === 'p').length, nHave = lesson.story.filter(e => e[0] === 'p' && narrAvail.get(e[2])).length;
+    drawerBody.innerHTML = html + (nP ? `<p class="note">每段旁白旁边的 ▶ 播放 Xing 的录音（${nHave}/${nP} 段已有）。老师想自己讲就照着读，🎵 标记直接点。播放录音时主音乐会减弱或暂停，录音放完自动回来。</p>` : '');
     drawerBody.querySelectorAll('.cue[data-main]').forEach(c => c.addEventListener('click', () => {
       const i = lesson.mains.findIndex(m => m.id === c.dataset.main); if (i >= 0) playMain(i, true);
     }));
     drawerBody.querySelectorAll('.cue[data-sig]').forEach(c => c.addEventListener('click', () => playSignal(Number(c.dataset.sig))));
+    drawerBody.querySelectorAll('.narr-btn[data-narr]').forEach(c => c.addEventListener('click', () => playNarration(c.dataset.narr)));
     render();
+  }
+  function buildLyrics() {
+    drawerTitle.textContent = `《${THEME_SONG.name}》 歌词`;
+    drawerBody.innerHTML = `<p class="note">词曲 ${THEME_SONG.by} · 右上角主题歌按钮随时播放</p>` + THEME_SONG.lyrics.map(s => `<p class="lyric">${s.replace(/\n/g, '<br>')}</p>`).join('') + `<p class="note">© 2025 Musixing，仅供内部原型使用。</p>`;
   }
   function buildHelp() {
     drawerTitle.textContent = '说明';
     drawerBody.innerHTML = `
-      <h3>这个原型做什么</h3>
-      <p>按 Level 2 spec：三个大按钮是 Main Music，点一下播放并循环，再点另一个会淡入淡出切换，点正在播放的那个会停。两个小按钮是 Side Signal，播放一次，期间主音乐减弱（或暂停），信号结束后自动回来。</p>
-      <h3>课前检查</h3>
-      <p>iPad 接蓝牙或有线音箱；关掉静音模式；亮度调高；本页会尽量阻止屏幕自动熄灭，但建议在设置里把自动锁定改为“永不”。</p>
-      <h3>键盘快捷键（笔记本测试用）</h3>
+      <h3>v0.3 改了什么</h3>
       <ul class="help-list">
-        <li><span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span> 三段主音乐</li>
-        <li><span class="kbd">Q</span> 月亮信号 <span class="kbd">W</span> 流星信号</li>
-        <li><span class="kbd">空格</span> 全部停止</li>
-        <li><span class="kbd">←</span><span class="kbd">→</span> 切换课</li>
+        <li>🌕 月震 / ☄️ 流星 换成 Xing 上传的正式音频；Level 3 的两节课用 云遮月 / 月光闪耀。</li>
+        <li>🎵 主题歌《中秋节》常驻右上角，随时可以回来；旁边有歌词。</li>
+        <li>▶ 旁白每一段旁边有播放键，文件放进 audio/narration/ 就会出现。</li>
+        <li>切换主音乐时新音乐立刻进（之前淡入太慢，听起来像延迟）。音乐文件开头不需要留 1 秒。</li>
+        <li>信号播放中点主音乐，信号会淡出，不再叠在一起。</li>
+        <li>空格 = 暂停 / 继续（从暂停的地方接着放），遥控翻页器也能用。</li>
+        <li>律动音乐库 + Tap Tempo：看着孩子的步子连点几下，音乐跟着变速，不变调。</li>
+        <li>备课模式：勾选今天要用的课、主题歌和律动音乐；上课模式只显示这些。</li>
       </ul>
+      <h3>按键（键盘或蓝牙翻页器）</h3>
+      <ul class="help-list">
+        <li><span class="kbd">空格</span> 暂停 / 继续 <span class="kbd">Esc</span> 全部停止</li>
+        <li><span class="kbd">→</span> <span class="kbd">Page Down</span> 下一段主音乐 <span class="kbd">←</span> <span class="kbd">Page Up</span> 上一段</li>
+        <li><span class="kbd">1</span>…<span class="kbd">4</span> 直接选主音乐 <span class="kbd">Q</span> <span class="kbd">W</span> 两个信号 <span class="kbd">T</span> 主题歌</li>
+        <li><span class="kbd">[</span> <span class="kbd">]</span> 切换课 <span class="kbd">B</span> 也是暂停（翻页器的黑屏键）</li>
+      </ul>
+      <p class="note">大多数 PPT 翻页器配对 iPad 后发的就是 → / ← / 空格 / B，老师拿着就能开始、停下、换音乐，不用走回 iPad 前。</p>
+      <h3>课前检查</h3>
+      <p>iPad 接蓝牙或有线音箱；关掉静音模式；亮度调高；本页会尽量阻止屏幕自动熄灭，但建议把自动锁定改为“永不”。</p>
       <h3>还缺的东西</h3>
-      <p class="note">月亮 / 流星两个信号目前用 Level 3 的「月光闪耀」和「云遮月」占位，等 Xing 录正式版替换 audio 文件夹里的两个文件即可。循环点按静音自动裁切，还没有按乐句对齐。</p>
+      <p class="note">明子的基础律动音乐（律动库现在借用主题音乐）；Xing 的旁白录音；新节奏两段的时值；每节课的 Materials / Goals；Teaching Prompt 文案；Solfège &amp; Pitch 整条线。</p>
       <p class="note">音乐与图片 © Musixing LLC，仅供内部原型使用。</p>`;
   }
   function openDrawer(mode) {
     if (drawerMode === mode && drawer.classList.contains('open')) return closeDrawer();
     drawerMode = mode;
-    if (mode === 'story') buildStory(); else buildHelp();
+    if (mode === 'story') buildStory(); else if (mode === 'lyrics') buildLyrics(); else buildHelp();
     drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
     $('storyBtn').setAttribute('aria-pressed', String(mode === 'story'));
     $('helpBtn').setAttribute('aria-pressed', String(mode === 'help'));
   }
   function closeDrawer() {
-    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true');
+    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); drawerMode = null;
     $('storyBtn').setAttribute('aria-pressed', 'false'); $('helpBtn').setAttribute('aria-pressed', 'false');
   }
   $('storyBtn').addEventListener('click', () => openDrawer('story'));
   $('helpBtn').addEventListener('click', () => openDrawer('help'));
+  $('lyricsBtn').addEventListener('click', () => openDrawer('lyrics'));
   $('drawerClose').addEventListener('click', closeDrawer);
 
   let toastTimer;
   function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2400); }
 
-  // Controls
+  // ---------- Controls ----------
   $('sig0').addEventListener('click', () => playSignal(0));
   $('sig1').addEventListener('click', () => playSignal(1));
+  $('themeBtn').addEventListener('click', playTheme);
   $('stopBtn').addEventListener('click', stopAll);
+  $('libStop').addEventListener('click', stopAll);
   $('modeDuck').addEventListener('click', () => { state.mode = 'duck'; render(); });
   $('modePause').addEventListener('click', () => { state.mode = 'pause'; render(); });
+  $('modePrep').addEventListener('click', () => setView('prep'));
+  $('modeClass').addEventListener('click', () => setView('class'));
   $('vol').addEventListener('input', e => { master.gain.setTargetAtTime(Number(e.target.value) / 100, ctx.currentTime, 0.02); });
+  $('tapBtn').addEventListener('click', tap);
+  $('rate').addEventListener('input', e => setRate(Number(e.target.value) / 100, false));
+  $('rateReset').addEventListener('click', () => { taps.length = 0; $('tapHint').textContent = '看着孩子的步子，连续点 4 下'; setRate(1, true); });
 
   document.addEventListener('keydown', e => {
-    if (e.target.tagName === 'INPUT') return;
+    if (e.target.tagName === 'INPUT' || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key;
-    if (k === '1' || k === '2' || k === '3') { const i = Number(k) - 1; if (i < currentLesson().mains.length) playMain(i, false); }
-    else if (k === 'q' || k === 'Q') playSignal(0);
-    else if (k === 'w' || k === 'W') playSignal(1);
-    else if (k === ' ' || k === 'Escape') { e.preventDefault(); if (drawer.classList.contains('open') && k === 'Escape') closeDrawer(); else stopAll(); }
-    else if (k === 'ArrowLeft') selectLesson((state.lessonIdx + LESSONS.length - 1) % LESSONS.length);
-    else if (k === 'ArrowRight') selectLesson((state.lessonIdx + 1) % LESSONS.length);
+    if (state.view === 'prep' && k !== 'Escape') return;
+    if (k >= '1' && k <= '4') { if (state.tab === 'lesson') playMain(Number(k) - 1, true); else { const on = activeLibrary(); if (on[Number(k) - 1] !== undefined) playLib(on[Number(k) - 1]); } }
+    else if (k === 'q' || k === 'Q') { if (state.tab === 'lesson') playSignal(0); }
+    else if (k === 'w' || k === 'W') { if (state.tab === 'lesson') playSignal(1); }
+    else if (k === 't' || k === 'T') { if (prep.theme) playTheme(); }
+    else if (k === ' ' || k === 'b' || k === 'B' || k === '.') { e.preventDefault(); togglePause(); }
+    else if (k === 'Escape') { if (drawer.classList.contains('open')) closeDrawer(); else stopAll(); }
+    else if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); stepMain(1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); stepMain(-1); }
+    else if (k === ']' || k === '[') {
+      const act = activeLessons(); const tabs = act.map(i => ({ lesson: i })); if (activeLibrary().length) tabs.push({ lib: true });
+      if (!tabs.length) return;
+      let cur = state.tab === 'library' ? tabs.length - 1 : tabs.findIndex(t => t.lesson === state.lessonIdx);
+      const nx = tabs[(cur + (k === ']' ? 1 : -1) + tabs.length) % tabs.length];
+      if (nx.lib) selectLibrary(); else selectLesson(nx.lesson);
+    }
+    else if (k === 'Enter' && state.tab === 'library') tap();
   });
 
-  // iOS: a looping, silent <audio> element switches the audio session to "playback" so the
-  // Web Audio output keeps going with the mute switch on and with the screen dimmed.
+  // iOS: a looping, silent <audio> element switches the audio session to "playback" so Web Audio keeps
+  // going with the mute switch on and the screen dimmed.
   function makeSilentWav() {
     const rate = 8000, secs = 1, n = rate * secs, bytes = 44 + n * 2, b = new DataView(new ArrayBuffer(bytes));
     const w = (o, s) => { for (let i = 0; i < s.length; i++) b.setUint8(o + i, s.charCodeAt(i)); };
@@ -796,21 +1223,21 @@
     b.setUint16(32, 2, true); b.setUint16(34, 16, true); w(36, 'data'); b.setUint32(40, n * 2, true);
     return URL.createObjectURL(new Blob([b.buffer], { type: 'audio/wav' }));
   }
-  let silent;
+  let silent, wakeLock = null;
   function unlockAudio() {
     ctx.resume().catch(() => {});
     if (!silent) { silent = new Audio(makeSilentWav()); silent.loop = true; silent.volume = 0.01; }
     silent.play().catch(() => {});
-    if (navigator.wakeLock && navigator.wakeLock.request) {
-      navigator.wakeLock.request('screen').then(l => { wakeLock = l; }).catch(() => {});
-    }
+    // warm the media players inside the user gesture so iOS lets them play later from the keyboard
+    MediaPlayer.get(THEME_SONG.file, false); LIBRARY.forEach(it => MediaPlayer.get(it.file, true));
+    if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request('screen').then(l => { wakeLock = l; }).catch(() => {});
   }
-  let wakeLock = null;
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { ctx.resume().catch(() => {}); if (!wakeLock && navigator.wakeLock) navigator.wakeLock.request('screen').then(l => { wakeLock = l; }).catch(() => {}); } });
 
   // ---------- Boot ----------
   try { const s = localStorage.getItem('hf.lesson'); if (s !== null && LESSONS[Number(s)]) state.lessonIdx = Number(s); } catch (e) {}
-  buildLessonTabs(); buildMains(); render(); requestAnimationFrame(animate);
+  showView(); requestAnimationFrame(animate);
+  probeNarration();
 
   const go = $('goBtn');
   loadAll(p => { $('loadbarFill').style.width = (p * 100).toFixed(0) + '%'; }).then(() => {
@@ -818,10 +1245,9 @@
     $('loadText').textContent = missing ? `加载完成，但有 ${missing} 段音频没有成功` : '音乐已就绪';
     go.disabled = false;
   });
-  go.addEventListener('click', () => {
-    unlockAudio();
-    $('veil').hidden = true;
-  });
+  go.addEventListener('click', () => { unlockAudio(); $('veil').hidden = true; });
+
+  window.__hf = { state, LESSONS, LIBRARY, prep, playMain, playSignal, playTheme, playLib, togglePause, setRate, stopAll, buffers, ctx };
 })();
 </script>
 </head><body></body></html>
