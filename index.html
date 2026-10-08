@@ -656,7 +656,10 @@
     static get(file, loop) { let p = mediaPlayers.get(file); if (!p) { p = new MediaPlayer(file, loop); mediaPlayers.set(file, p); } return p; }
     start(fade, offset) {
       this.token++; this.active = true;
-      try { this.el.currentTime = offset || 0; } catch (e) {}
+      // A paused element keeps its position, so only seek when the request is somewhere else.
+      // (Some servers do not support Range requests; seeking then restarts from 0.)
+      const want = offset || 0;
+      if (Math.abs((this.el.currentTime || 0) - want) > 0.75) { try { this.el.currentTime = want; } catch (e) {} }
       const p = this.el.play(); if (p && p.catch) p.catch(err => { console.warn('play failed', this.file, err); });
       const t = ctx.currentTime;
       this.lane.gain.cancelScheduledValues(t); this.lane.gain.setValueAtTime(0, t);
