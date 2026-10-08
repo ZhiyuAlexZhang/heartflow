@@ -750,7 +750,9 @@
   function startFore(type, player, idx, id) {
     clearFore(0.15);
     if (state.bed) {
-      if (state.mode === 'duck') state.bed.player.duck(DUCK, 0.12);
+      // Signals follow the 减弱 / 暂停 toggle. Narration always pauses the bed: Xing's recordings
+      // carry their own music, and two beds at once would be mud.
+      if (state.mode === 'duck' && type !== 'narr') state.bed.player.duck(DUCK, 0.12);
       else { state.heldBed = describe(state.bed); state.bed.player.stop(0.25); state.bed = null; }
     }
     const fore = { type, player, idx, id };
@@ -1119,7 +1121,7 @@
       return '';
     }).join('');
     const nP = lesson.story.filter(e => e[0] === 'p').length, nHave = lesson.story.filter(e => e[0] === 'p' && narrAvail.get(e[2])).length;
-    drawerBody.innerHTML = html + (nP ? `<p class="note">每段旁白旁边的 ▶ 播放 Xing 的录音（${nHave}/${nP} 段已有）。老师想自己讲就照着读，🎵 标记直接点。播放录音时主音乐会减弱或暂停，录音放完自动回来。</p>` : '');
+    drawerBody.innerHTML = html + (nP ? `<p class="note">每段旁白旁边的 ▶ 播放 Xing 的录音（${nHave}/${nP} 段已有）。老师想自己讲就照着读，🎵 标记直接点。播放录音时主音乐会暂停，录音放完从原处接着放。</p>` : '');
     drawerBody.querySelectorAll('.cue[data-main]').forEach(c => c.addEventListener('click', () => {
       const i = lesson.mains.findIndex(m => m.id === c.dataset.main); if (i >= 0) playMain(i, true);
     }));
