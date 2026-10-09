@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------------------------------
+   HeartFlow design tokens, v4. One brand color. White and grey do the rest.
+   Green means next/done, red means destructive only, yellow exists only as a note tint.
+   ------------------------------------------------------------------------------------------ */
+@theme static {
+  --color-brand: #149FE3;
+  --color-brand-hover: #1189C7;
+  --color-brand-dark: #0F7FBE;
+  --color-brand-soft: #E3F3FC;
+  --color-brand-soft2: #9FD6F5;
+
+  /* unit colors: one saturated color per lesson section (band + nodes). Fill / dark edge. */
+  --color-u1: #58CC02; --color-u1-dark: #46A302;
+  --color-u2: #CE82FF; --color-u2-dark: #A560E8;
+  --color-u3: #149FE3; --color-u3-dark: #0F7FBE;
+  --color-u4: #FF9600; --color-u4-dark: #D97E00;
+  --color-u5: #FF4B4B; --color-u5-dark: #D63A3A;
+  --color-u6: #2B70C9; --color-u6-dark: #1F56A0;
+
+  --color-green: #5BB318;
+  --color-green-dark: #4C9A12;
+  --color-green-soft: #E6F5D6;
+
+  --color-red: #EA4B4B;
+  --color-red-dark: #C93A3A;
+  --color-red-soft: #FDE8E8;
+
+  --color-note: #FFF8DB;
+  --color-note-stripe: #F5C400;
+  --color-warm: #FFF4E6;
+
+  --color-ink: #4B4B4B;
+  --color-ink-2: #777777;
+  --color-ink-3: #AFAFAF;
+  --color-line: #E5E5E5;
+  --color-line-dark: #CFCFCF;
+  --color-paper: #FFFFFF;
+  --color-paper-2: #F7F7F7;
+
+  /* sidebar sits on a pale brand tint so the white content area reads as the page. */
+  --color-side: #EEF7FD;
+  --color-side-hover: #DDEFFA;
+  --color-side-line: #CBE4F5;
+
+  /* Latin and numerals get the rounded face; hanzi fall through to the system CJK face. */
+  --font-sans: "Fredoka", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-display: "Fredoka", "ZCOOL QingKe HuangYou", "Yuanti SC", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+
+  --text-xs: 13px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 19px;
+  --text-2xl: 22px;
+  --text-3xl: 28px;
+  --text-4xl: 32px;
+}
+
+:root {
+  --bg: var(--color-paper);
+  --surface: var(--color-paper);
+  --surface-2: var(--color-paper-2);
+  --text: var(--color-ink);
+  --text-2: var(--color-ink-2);
+  --text-3: var(--color-ink-3);
+  --line: var(--color-line);
+  --line-dark: var(--color-line-dark);
+  --focus: 0 0 0 4px var(--color-brand-soft2);
+  color-scheme: light;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.2; font-family: var(--font-display); letter-spacing: 0.01em; }
+  h1 { font-size: 34px; }
+  h2 { font-size: 24px; }
+  h3 { font-size: 19px; }
+  p { margin: 0; }
+  button { font: inherit; color: inherit; }
+  a { color: var(--color-brand); text-decoration: none; font-weight: 700; }
+  :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 12px; }
+  input, textarea, select { font: inherit; color: inherit; }
+  ::selection { background: var(--color-brand-soft); }
+  ::placeholder { color: var(--color-ink-3); }
+}
+
+@layer components {
+  /* Micro label: 13px bold, light grey. Only above content, never as content. */
+  .label { font-size: 13px; font-weight: 700; color: var(--color-ink-3); }
+  .caps { text-transform: uppercase; letter-spacing: 0.08em; }
+  .card { background: var(--surface); border: 2px solid var(--line); border-radius: 16px; }
+  .card-press { border-bottom-width: 4px; transition: transform 60ms ease, border-bottom-width 60ms ease, margin-bottom 60ms ease, background-color 120ms ease; }
+  .card-press:hover { background: var(--surface-2); }
+  .card-press:active { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; }
+  /* Progress bar: 16px, grey track, one fill color, inner highlight. */
+  .bar { position: relative; height: 16px; border-radius: 8px; background: var(--line); overflow: hidden; }
+  .bar > span { position: absolute; inset: 0 auto 0 0; border-radius: 8px; background: var(--fill, var(--color-brand)); transition: width 300ms ease; }
+  .bar > span::after { content: ""; position: absolute; left: 8px; right: 8px; top: 4px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.3); }
+  /* Unit band: a saturated block that names a section. --u is the fill, --u-dark the edge. */
+  .band { background: var(--u, var(--color-brand)); color: #fff; border-radius: 16px; box-shadow: 0 4px 0 var(--u-dark, var(--color-brand-dark)); }
+  /* Path node: a 3D circle. --u fill, --u-dark edge. .is-done / .is-locked recolor it. */
+  .node { width: 72px; height: 72px; border-radius: 999px; background: var(--u, var(--color-brand)); box-shadow: 0 8px 0 var(--u-dark, var(--color-brand-dark)); display: grid; place-items: center; transition: transform 60ms ease, box-shadow 60ms ease; }
+  .node:active { transform: translateY(8px); box-shadow: 0 0 0 var(--u-dark); }
+  .node.is-locked { background: #E5E5E5; box-shadow: 0 8px 0 #CFCFCF; }
+  .node.is-current { outline: 8px solid color-mix(in srgb, var(--u, var(--color-brand)) 18%, transparent); }
+  /* Speech bubble with a tail below. */
+  .bubble { position: relative; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 10px 16px; font-weight: 700; }
+  .bubble::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 16px; height: 16px; background: #fff; border-right: 2px solid var(--line); border-bottom: 2px solid var(--line); transform: translateX(-50%) rotate(45deg); }
+  .bubble.left::after { left: -10px; bottom: auto; top: 50%; transform: translateY(-50%) rotate(135deg); }
+  /* Teacher note: pale yellow with a stripe. The only place yellow appears. */
+  .note { background: var(--color-note); border-left: 4px solid var(--color-note-stripe); border-radius: 12px; padding: 12px 16px; }
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* 3D press: flat fill, 4px shadow below in --edge, sinks on press. */
+.btn3d { box-shadow: 0 4px 0 var(--edge); transform: translateY(0); transition: transform 60ms ease, box-shadow 60ms ease, background-color 120ms ease; }
+.btn3d:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--edge); }
+.btn3d:disabled { box-shadow: none; transform: none; }
+/* Outlined press: 2px border + 4px shadow in the line color. */
+.btn2d { box-shadow: 0 4px 0 var(--edge, var(--line)); transition: transform 60ms ease, box-shadow 60ms ease, background-color 120ms ease; }
+.btn2d:hover:not(:disabled) { background: var(--surface-2); }
+.btn2d:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--edge, var(--line)); }
+.btn2d:disabled { box-shadow: none; }
+
+/* Pulse cells: rhythm notation and brand motif. Always ink or brand, never per-card colors. */
+.pulse { display: flex; gap: 6px; align-items: center; height: 12px; }
+.pulse i { display: block; height: 100%; border-radius: 999px; background: var(--cell, var(--color-ink)); }
+.pulse .l { width: 64px; } .pulse .m { width: 30px; } .pulse .s { width: 14px; }
+.pulse.lg { height: 16px; gap: 8px; } .pulse.lg .l { width: 104px; } .pulse.lg .m { width: 50px; } .pulse.lg .s { width: 22px; }
+.pulse.sm { height: 8px; gap: 4px; } .pulse.sm .l { width: 36px; } .pulse.sm .m { width: 18px; } .pulse.sm .s { width: 9px; }
+.pulse.is-live i { animation: pulse-breathe var(--beat, 680ms) ease-in-out infinite; }
+.pulse.is-live i:nth-child(2) { animation-delay: calc(var(--beat, 680ms) * 0.25); }
+.pulse.is-live i:nth-child(3) { animation-delay: calc(var(--beat, 680ms) * 0.5); }
+.pulse.is-live i:nth-child(4) { animation-delay: calc(var(--beat, 680ms) * 0.75); }
+@keyframes pulse-breathe { 0%, 100% { opacity: 0.5; transform: scaleY(0.7); } 50% { opacity: 1; transform: scaleY(1); } }
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--line-dark) transparent; }
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--line-dark); border-radius: 999px; }
+
+/* Selected / playing: tint fill, tint border. */
+.tile-live { border-color: var(--color-brand-soft2) !important; background: var(--color-brand-soft) !important; --edge: var(--color-brand-soft2); }
+
+input[type="range"] { accent-color: var(--color-brand); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
