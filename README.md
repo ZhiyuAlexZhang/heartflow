@@ -1,13 +1,12 @@
-# HeartFlow for Teachers (v0.5)
+# HeartFlow for Teachers (v0.6)
 
-The teacher-side HeartFlow product: a content library, a lesson-plan (教案) editor, and a class-mode player, in one web app that runs on a laptop for prep and on an iPad for class.
+The teacher-side HeartFlow product, in one web app that runs on a laptop and on an iPad.
 
-This replaces `prototype/` as the codebase going forward. The old prototype still works and is untouched; keep it around until Xing has used this one.
+v0.6 (branch `mind-map`) follows Xing's APP清单 docs: home is the curriculum path (Level 2 / Level 3, one unit band per theme), and class mode is a Musical Mind Map where the teacher plays any character's music in any order. See `docs/HeartFlow-v0.6.md`. The v0.5 lesson-plan editor and library are still here; Settings can show 我的教案 again.
 
 ## Run it
 
 ```bash
-cd app
 npm install          # once
 npm run dev          # http://localhost:5173 (also reachable from an iPad on the same Wi-Fi via this Mac's IP)
 npm run build        # production build in dist/
@@ -20,7 +19,9 @@ Routes (hash-based so the build runs from any static folder):
 
 | route | what |
 |---|---|
-| `#/` | 我的课: your plans plus HeartFlow templates |
+| `#/` | 课程: the curriculum path, `?level=L2` or `L3` |
+| `#/t/:themeId` | 上课: the mind map for a theme, `?page=&hub=&tray=` |
+| `#/plans` | 我的教案: plans plus templates (v0.5) |
 | `#/plans/:id` | 教案 editor |
 | `#/class/:id` | 上课: the stage |
 | `#/library` | activities by teaching objective |
@@ -45,9 +46,15 @@ Stack: Vite, React 19, TypeScript, Tailwind v4, react-router (hash), dnd-kit. De
 
 ## Keyboard / clicker in class mode
 
-Space, B or `.` pause and resume (a Bluetooth presentation clicker sends these). ← → or Page Up / Page Down step through the music of the current step. `[` `]` move between steps. Esc closes a drawer.
+Space, B or `.` pause and resume (a Bluetooth presentation clicker sends these). ← → or Page Up / Page Down step through the current character's music. `[` `]` switch character (or page on single-character pages). Number keys pick a character. Esc closes a drawer. In the v0.5 plan stage, `[` `]` move between steps.
 
-## Adding content
+## Adding content (v0.6)
+
+- Xing's materials: run `python3 scripts/import-audio.py` and `python3 scripts/import-art.py` from this folder. They read `../HeartFlow Music and Movement` and write `public/audio/<theme>/` and `public/img/<theme>/`.
+- A new theme: add its files to both scripts, write `src/content/themes/<theme>.ts` (types in `src/content/map-types.ts`), and list it in `src/content/maps.ts` in teaching order.
+- Visual check: `npm run build && npx vite preview --port 4173 &` then `node scripts/shots-map.mjs shots`.
+
+## Adding content (v0.5 library)
 
 - A new activity: add it to `src/content/midautumn.ts` (or a new theme file) and list its id in the theme. Tag it with objective codes from `src/content/objectives.ts`.
 - A new movement track: `src/content/movement.ts`; set `bpm` to the pulse a teacher would tap.

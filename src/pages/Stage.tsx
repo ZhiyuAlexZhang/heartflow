@@ -279,7 +279,7 @@ function ThemeSongStep({ themeId }: { themeId: string }) {
 }
 
 /* ---------------------------------------------------------------- story drawer */
-function StoryDrawer({ open, onClose, activityId, narration }: { open: boolean; onClose: () => void; activityId: string; narration: boolean }) {
+export function StoryDrawer({ open, onClose, activityId, narration }: { open: boolean; onClose: () => void; activityId: string; narration: boolean }) {
   const a = content.activity(activityId)
   if (!a) return null
   return <Sheet open={open} onClose={onClose} title={`${a.title.zh} · 故事`} width={560}><StoryBody a={a} narration={narration} /></Sheet>
@@ -315,8 +315,8 @@ function StoryBody({ a, narration }: { a: Activity; narration: boolean }) {
 }
 
 /* ---------------------------------------------------------------- whiteboard */
-type Stroke = { color: string; width: number; pts: Array<[number, number]> }
-function Whiteboard({ strokes }: { strokes: React.MutableRefObject<Stroke[]> }) {
+export type Stroke = { color: string; width: number; pts: Array<[number, number]> }
+export function Whiteboard({ strokes }: { strokes: React.MutableRefObject<Stroke[]> }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const cur = useRef<Stroke | null>(null)
   const [color, setColor] = useState('#4B4B4B')
