@@ -150,7 +150,7 @@ function Stat({ label, value, to }: { label: string; value: number | string; to:
   return (
     <Link to={to} className="flex items-center justify-between py-1.5 text-(--text) hover:no-underline">
       <span className="text-[15px]">{label}</span>
-      <span className="inline-flex items-center gap-1 tnum font-bold text-[17px] text-brand">{value}<Icon name="chevronRight" size={16} strokeWidth={3} /></span>
+      <span className="inline-flex items-center gap-1 tnum font-bold text-[17px] text-brand-ink">{value}<Icon name="chevronRight" size={16} strokeWidth={3} /></span>
     </Link>
   )
 }

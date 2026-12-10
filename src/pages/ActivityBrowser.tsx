@@ -45,7 +45,7 @@ export function ActivityBrowser({ onPick, compact, pickLabel = '加入教案' }:
         <div className="flex flex-wrap gap-2">
           {themes.map(t => <Chip key={t.id} active={themeId === t.id} onClick={() => setThemeId(themeId === t.id ? null : t.id)}>{t.title.zh}</Chip>)}
         </div>
-        {(codes.length > 0 || themeId || q) && <button className="text-[13px] font-bold text-brand mt-5" onClick={clear}>清除筛选</button>}
+        {(codes.length > 0 || themeId || q) && <button className="text-[13px] font-bold text-brand-ink mt-5" onClick={clear}>清除筛选</button>}
       </aside>
 
       {list.length === 0 ? (
@@ -67,7 +67,7 @@ export function ActivityRow({ a, onPick, pickLabel, compact }: { a: Activity; on
       </Link>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2 flex-wrap">
-          <Link to={`/library/${a.id}`} className="font-bold text-[19px] text-(--text) hover:text-brand">{a.title.zh}</Link>
+          <Link to={`/library/${a.id}`} className="font-bold text-[19px] text-(--text) hover:text-brand-ink">{a.title.zh}</Link>
           {a.experimental && <Chip>试验</Chip>}
         </div>
         <div className="text-(--text-2) mt-0.5">{theme?.title.zh} · {a.level} · {a.minutes} 分钟</div>

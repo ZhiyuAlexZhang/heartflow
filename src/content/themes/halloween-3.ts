@@ -6,14 +6,14 @@ const A = (id: string) => `audio/halloween-3/${id}.m4a`
 const I = (f: string) => `img/halloween-3/${f}`
 
 export const HALLOWEEN_3: ThemeMap = {
-  id: 'halloween-3', level: 'L2', title: '三拍子的万圣节', en: 'Halloween in 3/4', color: 'u2',
+  id: 'halloween-3', level: 'L2', title: '三拍子的万圣节', en: 'Halloween in 3/4', cover: I('cover.jpg'),
   goal: '三拍子里的三种节奏型：幽灵 · 骷髅 · 僵尸',
   story: '秋风凉凉，秋叶沙沙，冬天即将来临。万圣节夜晚，三个小怪物依次登场。',
   pages: [{
     id: 'main', title: '三拍子的万圣节', en: 'Halloween in 3/4',
     hubs: [
       {
-        id: 'ghost', name: '幽灵', en: 'Ghost', color: 'u2', art: I('ghost.png'), card: I('card-ghost.jpg'),
+        id: 'ghost', name: '幽灵', en: 'Ghost', art: I('ghost.png'), card: I('card-ghost.jpg'),
         center: { id: 'ghost-song', name: '幽灵歌声', sub: '歌声 + 音乐', file: A('ghost-song'), secs: 19.9, kind: 'once' },
         cues: [
           { id: 'ghost-spin', name: '幽灵旋转', file: A('ghost-spin'), secs: 15, kind: 'loop' },
@@ -22,8 +22,8 @@ export const HALLOWEEN_3: ThemeMap = {
         ],
       },
       {
-        id: 'skeleton', name: '骷髅', en: 'Skeleton', color: 'u1', art: I('skeleton.png'), card: I('card-skeleton.jpg'),
-        center: { id: 'skeleton-song', name: '骷髅歌声', sub: '歌声 + 音乐', kind: 'once' },
+        id: 'skeleton', name: '骷髅', en: 'Skeleton', art: I('skeleton.png'), card: I('card-skeleton.jpg'),
+        center: { id: 'skeleton-song', name: '骷髅歌声', sub: '歌声 + 音乐', file: A('skeleton-song'), secs: 22.5, kind: 'once' },
         cues: [
           { id: 'skeleton-shake', name: '骷髅抖一抖', file: A('skeleton-shake'), secs: 16.1, kind: 'loop' },
           { id: 'skeleton-bones', name: '骷髅摇骨头', file: A('skeleton-bones'), secs: 18.8, kind: 'loop' },
@@ -32,7 +32,7 @@ export const HALLOWEEN_3: ThemeMap = {
         ],
       },
       {
-        id: 'zombie', name: '僵尸', en: 'Zombie', color: 'u4', art: I('zombie.png'), card: I('card-zombie.jpg'),
+        id: 'zombie', name: '僵尸', en: 'Zombie', art: I('zombie.png'), card: I('card-zombie.jpg'),
         center: { id: 'zombie-song', name: '僵尸歌声', sub: '歌声 + 音乐', file: A('zombie-song'), secs: 20.4, kind: 'once' },
         cues: [
           { id: 'zombie-low', name: '僵尸低音走', file: A('zombie-low'), secs: 18, kind: 'loop' },
@@ -56,5 +56,5 @@ export const HALLOWEEN_3: ThemeMap = {
     ],
   },
   lyrics: I('lyrics.jpg'),
-  patterns: I('patterns.jpg'),
+  sheets: [{ title: '三拍子的节奏型', src: I('patterns.jpg') }],
 }

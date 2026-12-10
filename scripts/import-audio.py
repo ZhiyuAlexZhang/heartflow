@@ -19,6 +19,13 @@ H3 = f"{L2}/L2 三拍子的万圣节 音乐"
 MH = f"{L3}/L3 万圣节魔法屋 音乐"
 CA = f"{L3}/L3 五彩秋天 音乐"
 MA = " 中秋节主题 （L2-3）/Level 2 中秋节上课音乐小片段"
+MAX = " 中秋节主题 （L2-3）"
+ASX = f"{L2}/秋天的故事补充内容"
+H3X = f"{L2}/三拍子的万圣节补充内容"
+MHX = f"{L3}/万圣节魔法屋补充内容"
+TF = f"{L2}/L2 感恩节农场/L2 感恩节农场  音乐"
+TFS = f"{TF}/L2 感恩节农场 音乐小片段"
+LA = f"{L2}/L3 秋末的舞曲/L3 秋末的舞曲 音乐"
 
 FILES = {
     "autumn-story": {
@@ -42,6 +49,9 @@ FILES = {
         "song-backing": f"{AS}/秋天的故事歌曲伴奏.wav",
         "full-guided": f"{AS}/秋天的故事 活动部分完整版.wav",
         "assessment": f"{AS}/秋天的故事 三个活动听辨.wav",
+        "squirrel-dig": f"{ASX}/小松鼠 扒土.wav",
+        "squirrel-cover": f"{ASX}/小松鼠 盖土.wav",
+        "leaf-fall-strings": f"{ASX}/秋天的故事 树叶落下来（弦乐）.wav",
     },
     "halloween-3": {
         "ghost-song": f"{H3}/三拍子的万圣节  幽灵歌声音乐.wav",
@@ -59,6 +69,7 @@ FILES = {
         "full-backing": f"{H3}/三拍子的万圣节  最终完整版伴奏.wav",
         "full-vocal": f"{H3}/三拍子的万圣节  歌曲完整版本 加t.wav",
         "assessment": f"{H3}/三拍子的万圣节怪物听辨.wav",
+        "skeleton-song": f"{H3X}/三拍子的万圣节 骷髅歌声.wav",
     },
     "magic-house": {
         "witch-stir": f"{MH}/万圣节魔法屋 巫婆搅魔法锅纯音乐.wav",
@@ -81,6 +92,11 @@ FILES = {
         "code": f"{MH}/万圣节魔法屋 说出节奏密码来.wav",
         "backing": f"{MH}/万圣节魔法屋 全部伴奏1.wav",
         "assessment": f"{MH}/万圣节魔法屋 四个活动的听辩.wav",
+        "witch-song": f"{MHX}/万圣节魔法屋 巫婆人声加音乐.wav",
+        "pumpkin-song": f"{MHX}/万圣节魔法屋 南瓜歌人声加音乐.wav",
+        "pumpkin-walk": f"{MHX}/万圣节魔法屋 南瓜走路音乐.wav",
+        "finale": f"{MH}/万圣节魔法屋 尾声歌曲 人声加音乐.wav",
+        "full": f"{MH}/万圣节魔法屋  最终最终1111.wav",
     },
     "colorful-autumn": {
         "song-vocal": f"{CA}/五彩秋天歌曲金幸唱.wav",
@@ -111,6 +127,39 @@ FILES = {
     "midautumn": {
         "change-narrated": f"{MA}/嫦娥音乐活动带旁白.wav",
         "yutu-full": f"{MA}/中秋节 玉兔完整版.wav",
+        "narr-piao": f"{MAX}/旁白/飘1.wav",
+        "narr-piao-layer1": f"{MAX}/旁白/第一层飘.wav",
+        "narr-zou": f"{MAX}/旁白/走2.wav",
+        "narr-tiaowu": f"{MAX}/旁白/跳舞2.wav",
+        "narr-all": f"{MAX}/旁白/飘走跳舞.wav",
+        "assessment-l3": f"{MAX}/中秋节主题补充内容/月宫新节奏（长短短）听辨.wav",
+    },
+    "thanksgiving-farm": {
+        "emma-run": f"{TFS}/农场主女儿 小跑.wav",
+        "wind-3": f"{TFS}/秋风 吹风呀（3拍）.wav",
+        "melody-12321": f"{TFS}/旋律音型12321.wav",
+        "melody-54321": f"{TFS}/旋律音型54321.wav",
+        "melody-56565": f"{TFS}/旋律音型56565.wav",
+        "leaf-song-backing": f"{TFS}/感恩节农场秋叶歌曲伴奏.wav",
+        "farmer-work-3": f"{TFS}/L2 感恩节的农场 农民农活3拍.wav",
+        "turkey-walk": f"{TFS}/L2 感恩节的农场 火鸡走路.wav",
+        "turkey-run": f"{TFS}/L2 感恩节的农场 火鸡小跑.wav",
+        "intro-backing": f"{TFS}/农民火鸡引入歌曲伴奏.wav",
+        "part2-full": f"{TF}/L2 感恩节农场音乐活动部分/感恩节农场第二部分：农民歌曲活动+火鸡活动.wav",
+    },
+    "late-autumn-dance": {
+        "wind": f"{LA}/秋末的舞蹈. 基本风.wav",
+        "dog": f"{LA}/秋末的舞蹈. 基本狗.wav",
+        "bird": f"{LA}/秋末的舞蹈. 基本鸟.wav",
+        "rain": f"{LA}/秋末的舞蹈. 基本雨1.wav",
+        "dog-sniff": f"{LA}/秋末的舞蹈 小狗闻一闻.wav",
+        "dog-look": f"{LA}/秋末的舞蹈 看一看小狗.wav",
+        "waltz": f"{LA}/秋末的舞蹈 小狗小鸟圆舞曲.wav",
+        "bird-flap": f"{LA}/秋末的舞蹈 小鸟拍翅膀音效.wav",
+        "rain-ground": f"{LA}/秋末的舞蹈 雨点地上.wav",
+        "rain-hand": f"{LA}/秋末的舞蹈 雨点手上.wav",
+        "song": f"{LA}/秋末的舞曲  歌曲完整.wav",
+        "full-guided": f"{LA}/秋末的舞蹈 完整版活动 带人声引导.wav",
     },
 }
 
@@ -119,7 +168,9 @@ LN = "loudnorm=I=-16:TP=-1.5:LRA=11"
 def convert(theme, cid, rel):
     src = os.path.join(ROOT, rel)
     out = f"{OUT}/{theme}/{cid}.m4a"
-    if not os.path.exists(src): return f"MISSING {theme}/{cid}  ({rel})"
+    if not os.path.exists(src):
+        # Sources come and go in the shared folder; a file converted earlier stays usable.
+        return f"skip {theme}/{cid}  (source not in the folder, keeping the converted file)" if os.path.exists(out) else f"MISSING {theme}/{cid}  ({rel})"
     if os.path.exists(out) and os.path.getmtime(out) > os.path.getmtime(src): return f"skip {theme}/{cid}"
     p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", src, "-af", f"{LN}:print_format=json", "-f", "null", "-"], capture_output=True, text=True)
     m = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", p.stderr).group(0))

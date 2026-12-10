@@ -6,6 +6,13 @@ Two kinds of source art:
     we keep the card cropped to its frame as a rhythm visual (card-<name>.jpg), and cut the first
     character out for the node (<name>.png).
   - standalone illustrations on white / cream: cut out and trimmed (<name>.png).
+  - regions of a larger sheet, given as a fractional box (x0, y0, x1, y1):
+      cover   a theme cover cropped from the lyric sheet's illustration (cover.jpg)
+      crop    a painted region kept as a picture (<name>.jpg), for characters with no white-background art
+      cutbox  a character on white inside a worksheet, cut out (<name>.png)
+
+A source path starting with "@" is relative to the app folder (already-imported art).
+Sources that are no longer in the materials folder are skipped; the art imported earlier stays.
 
 Run from the app folder:  python3 scripts/import-art.py ["../HeartFlow Music and Movement"]
 """
@@ -18,7 +25,11 @@ OUT = "public/img"
 L2 = "Level 2 Dalcroze II 课堂材料"
 L3 = "Level 3 RS I 课堂材料"
 
-# (theme, name, source, kind)  kind: card | art | rgba | sheet
+TF = f"{L2}/L2 感恩节农场/L2 感恩节农场图片"
+LA = f"{L2}/L3 秋末的舞曲/L3 秋末的舞曲 图片"
+WHERE = f"{L3}/五彩秋天补充内容/树叶会飘向哪里？英文.jpg"
+
+# (theme, name, source, kind[, box])  kind: card | frame | art | rgba | sheet | cover | crop | cutbox
 JOBS = [
     ("autumn-story", "leaf", f"{L2}/L2 秋天的故事 图片/秋叶飘.png", "rgba"),
     ("autumn-story", "squirrel", f"{L2}/L2 秋天的故事 图片/松鼠跳.png", "art"),
@@ -55,6 +66,46 @@ JOBS = [
     ("midautumn", "rhythms", " 中秋节主题 （L2-3）/Pictures/嫦娥和玉兔的节奏.jpg", "sheet"),
     ("midautumn", "lyrics", " 中秋节主题 （L2-3）/Pictures/中秋节歌词单.PNG", "sheet"),
     ("colorful-autumn", "lyrics", f"{L3}/L3 五彩秋天 图片/五彩秋天歌词单.png", "sheet"),
+
+    # --- added Dec 2026 -------------------------------------------------------------------------
+    # theme covers, cropped from the illustration on each lyric sheet
+    ("midautumn", "cover", "@public/img/midautumn/lyrics.jpg", "cover", (0.0, 0.56, 0.62, 0.93)),
+    ("autumn-story", "cover", f"{L2}/L2 秋天的故事 图片/秋天的故事歌词.png", "cover", (0.42, 0.755, 0.90, 0.94)),
+    ("halloween-3", "cover", f"{L2}/L2 三拍子的万圣节 图片/三拍子的万圣节歌词单.jpg", "cover", (0.42, 0.79, 0.90, 0.958)),
+    ("thanksgiving-farm", "cover", f"{TF}/感恩节农场歌词单.png", "cover", (0.25, 0.53, 1.0, 0.848)),
+    ("colorful-autumn", "cover", f"{L3}/L3 五彩秋天 图片/五彩秋天歌词单.png", "cover", (0.10, 0.69, 0.80, 0.96)),
+    ("magic-house", "cover", f"{L3}/L3 万圣节魔法屋 图片/万圣节魔法屋歌词单.jpg", "cover", (0.0, 0.50, 0.38, 0.73)),
+    ("late-autumn-dance", "cover", f"{LA}/a4大图-小鸟.jpg", "cover", (0.10, 0.40, 0.50, 0.68)),
+
+    # 秋天的故事: the phrase worksheet
+    ("autumn-story", "phrases", f"{L2}/L2 秋天的故事 图片/秋天的乐句活动单.png", "sheet"),
+
+    # 五彩秋天 page ③: real up / down visuals, cut from the "Where Will the Leaves Go?" sheet
+    ("colorful-autumn", "where-sheet", WHERE, "sheet"),
+    ("colorful-autumn", "leaves-up-4", WHERE, "cutbox", (0.13, 0.225, 0.865, 0.36)),
+    ("colorful-autumn", "leaves-down-4", WHERE, "cutbox", (0.13, 0.405, 0.865, 0.54)),
+    ("colorful-autumn", "leaves-up-8", WHERE, "cutbox", (0.13, 0.585, 0.865, 0.72)),
+    ("colorful-autumn", "leaves-down-8", WHERE, "cutbox", (0.13, 0.765, 0.865, 0.90)),
+    ("colorful-autumn", "phrase-sheet", f"{L3}/L3 五彩秋天 图片/Musical Phrases of Autumn Leaves.jpg", "sheet"),
+
+    # Level 2 · 感恩节农场
+    ("thanksgiving-farm", "lyrics", f"{TF}/感恩节农场歌词单.png", "sheet"),
+    ("thanksgiving-farm", "emma-life", f"{TF}/Emma_s Life on the Farm.jpg", "sheet"),
+    ("thanksgiving-farm", "note-values", f"{TF}/音符的时值.jpg", "sheet"),
+    ("thanksgiving-farm", "emma", f"{TF}/Emma_s Life on the Farm.jpg", "cutbox", (0.055, 0.378, 0.20, 0.481)),
+    ("thanksgiving-farm", "farmer", f"{TF}/感恩节农场歌词单.png", "crop", (0.455, 0.53, 0.765, 0.749)),
+    ("thanksgiving-farm", "turkey", f"{TF}/感恩节农场歌词单.png", "crop", (0.715, 0.562, 0.885, 0.682)),
+
+    # Level 3 · 秋末的舞曲
+    ("late-autumn-dance", "wind", f"{LA}/a4大图-风.jpg", "card"),
+    ("late-autumn-dance", "bird", f"{LA}/a4大图-小鸟.jpg", "card"),
+    ("late-autumn-dance", "rain", f"{LA}/a4大图-水滴.jpg", "card"),
+    ("late-autumn-dance", "rhythm-wind", f"{LA}/a4大图-节奏1.jpg", "frame"),
+    ("late-autumn-dance", "rhythm-bird", f"{LA}/a4大图-节奏3.jpg", "frame"),
+    ("late-autumn-dance", "dog", f"{LA}/《秋末的舞曲》的曲式结构-英文.jpg", "cutbox", (0.452, 0.715, 0.552, 0.88)),
+    ("late-autumn-dance", "listening-map", f"{LA}/秋末的舞曲-中文.jpg", "sheet"),
+    ("late-autumn-dance", "form", f"{LA}/《秋末的舞曲》的曲式结构-英文.jpg", "sheet"),
+    ("late-autumn-dance", "leaf-patterns", f"{LA}/秋风和秋叶的节奏型 中文.png", "sheet"),
 ]
 
 def orange_mask(a):
@@ -159,13 +210,31 @@ def rgba(src, theme, name):
 def sheet(src, theme, name):
     fit(Image.open(src).convert("RGB"), 1600).save(f"{OUT}/{theme}/{name}.jpg", quality=86, optimize=True)
 
+def box_of(im, box):
+    x0, y0, x1, y1 = box
+    return im.crop((int(x0 * im.width), int(y0 * im.height), int(x1 * im.width), int(y1 * im.height)))
+
+def cover(src, theme, name, box):
+    fit(box_of(Image.open(src).convert("RGB"), box), 960).save(f"{OUT}/{theme}/{name}.jpg", quality=86, optimize=True)
+
+def crop(src, theme, name, box):
+    fit(box_of(Image.open(src).convert("RGB"), box), 640).save(f"{OUT}/{theme}/{name}.jpg", quality=88, optimize=True)
+
+def cutbox(src, theme, name, box):
+    fit(trim(cutout(box_of(Image.open(src).convert("RGB"), box), bg=(255, 255, 255), tol=18)), 640).save(f"{OUT}/{theme}/{name}.png")
+
 if __name__ == "__main__":
     only = set(sys.argv[2:])
-    for theme, name, src, kind in JOBS:
+    Image.MAX_IMAGE_PIXELS = None
+    for theme, name, src, kind, *box in JOBS:
         if only and name not in only and theme not in only: continue
+        path = src[1:] if src.startswith("@") else os.path.join(ROOT, src)
+        if not os.path.exists(path):
+            print("skip", theme, name, "(source not in the materials folder; keeping what is already imported)")
+            continue
         os.makedirs(f"{OUT}/{theme}", exist_ok=True)
         try:
-            {"card": card, "frame": frame, "art": art, "rgba": rgba, "sheet": sheet}[kind](os.path.join(ROOT, src), theme, name)
+            {"card": card, "frame": frame, "art": art, "rgba": rgba, "sheet": sheet, "cover": cover, "crop": crop, "cutbox": cutbox}[kind](path, theme, name, *box)
             print("ok  ", theme, name)
         except Exception as e:
             print("FAIL", theme, name, e)

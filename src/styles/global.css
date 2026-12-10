@@ -1,61 +1,81 @@
 @import "tailwindcss";
+@import "@fontsource-variable/nunito/wght.css";
 
 /* ------------------------------------------------------------------------------------------
-   HeartFlow design tokens, v4. One brand color. White and grey do the rest.
-   Green means next/done, red means destructive only, yellow exists only as a note tint.
+   HeartFlow design tokens, v0.7. One hue.
+   Blue is the brand and the only color on anything interactive or playing. Cool greys carry
+   the rest. Gold marks 重点. Green and red are status only. The pictures are Xing's art.
+   Living reference: #/design. Rationale: docs/HeartFlow-v0.7.md.
    ------------------------------------------------------------------------------------------ */
 @theme static {
-  --color-brand: #149FE3;
-  --color-brand-hover: #1189C7;
-  --color-brand-dark: #0F7FBE;
-  --color-brand-soft: #E3F3FC;
-  --color-brand-soft2: #9FD6F5;
+  /* blue ramp */
+  --color-blue-50: #EEF7FE;
+  --color-blue-100: #D9EEFD;
+  --color-blue-200: #AEDBFA;
+  --color-blue-300: #79C4F6;
+  --color-blue-500: #1899EE;
+  --color-blue-600: #1283D1;
+  --color-blue-700: #0D6AAB;
+  --color-blue-900: #0A3B60;
 
-  /* unit colors: one saturated color per lesson section (band + nodes). Fill / dark edge. */
-  --color-u1: #58CC02; --color-u1-dark: #46A302;
-  --color-u2: #CE82FF; --color-u2-dark: #A560E8;
-  --color-u3: #149FE3; --color-u3-dark: #0F7FBE;
-  --color-u4: #FF9600; --color-u4-dark: #D97E00;
-  --color-u5: #FF4B4B; --color-u5-dark: #D63A3A;
-  --color-u6: #2B70C9; --color-u6-dark: #1F56A0;
+  /* roles (kept as names so components never mention a step of the ramp) */
+  --color-brand: var(--color-blue-500);
+  --color-brand-hover: #2AA3F2;
+  --color-brand-dark: var(--color-blue-600);
+  --color-brand-ink: var(--color-blue-700);
+  --color-brand-soft: var(--color-blue-50);
+  --color-brand-soft2: var(--color-blue-200);
 
-  --color-green: #5BB318;
-  --color-green-dark: #4C9A12;
-  --color-green-soft: #E6F5D6;
+  /* the v0.5 plan pages asked for six unit colors; there is one now */
+  --color-u1: var(--color-blue-500); --color-u1-dark: var(--color-blue-600);
+  --color-u2: var(--color-blue-500); --color-u2-dark: var(--color-blue-600);
+  --color-u3: var(--color-blue-500); --color-u3-dark: var(--color-blue-600);
+  --color-u4: var(--color-blue-500); --color-u4-dark: var(--color-blue-600);
+  --color-u5: var(--color-blue-500); --color-u5-dark: var(--color-blue-600);
+  --color-u6: var(--color-blue-500); --color-u6-dark: var(--color-blue-600);
 
-  --color-red: #EA4B4B;
-  --color-red-dark: #C93A3A;
-  --color-red-soft: #FDE8E8;
+  --color-gold: #FFC83D;
+  --color-gold-dark: #E3A712;
+  --color-gold-ink: #6E4A00;
+  --color-gold-soft: #FFF6DA;
 
-  --color-note: #FFF8DB;
-  --color-note-stripe: #F5C400;
-  --color-warm: #FFF4E6;
+  --color-green: #22A862;
+  --color-green-dark: #1A8A4F;
+  --color-green-soft: #E4F6EC;
 
-  --color-ink: #4B4B4B;
-  --color-ink-2: #777777;
-  --color-ink-3: #AFAFAF;
-  --color-line: #E5E5E5;
-  --color-line-dark: #CFCFCF;
+  --color-red: #E5484D;
+  --color-red-dark: #C6373C;
+  --color-red-soft: #FDECEC;
+
+  --color-note: var(--color-gold-soft);
+  --color-note-stripe: var(--color-gold);
+  --color-warm: var(--color-blue-50);
+
+  /* cool greys */
+  --color-ink: #22313F;
+  --color-ink-2: #56687A;
+  --color-ink-3: #8D9CAB;
+  --color-line: #E2E8EE;
+  --color-line-dark: #C8D2DC;
   --color-paper: #FFFFFF;
-  --color-paper-2: #F7F7F7;
+  --color-paper-2: #F4F7FA;
 
-  /* sidebar sits on a pale brand tint so the white content area reads as the page. */
-  --color-side: #EEF7FD;
-  --color-side-hover: #DDEFFA;
-  --color-side-line: #CBE4F5;
+  --color-side: #FFFFFF;
+  --color-side-hover: var(--color-paper-2);
+  --color-side-line: var(--color-line);
 
-  /* Latin and numerals get the rounded face; hanzi fall through to the system CJK face. */
-  --font-sans: "Fredoka", "Yuanti SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-  --font-display: "Fredoka", "ZCOOL QingKe HuangYou", "Yuanti SC", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  /* Nunito carries Latin and numerals; hanzi fall through to the system face (苹方 on iPad and Mac). */
+  --font-sans: "Nunito Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-display: var(--font-sans);
 
-  --text-xs: 13px;
+  --text-xs: 12px;
   --text-sm: 13px;
   --text-base: 15px;
   --text-lg: 17px;
-  --text-xl: 19px;
-  --text-2xl: 22px;
-  --text-3xl: 28px;
-  --text-4xl: 32px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: 36px;
 }
 
 :root {
@@ -67,7 +87,7 @@
   --text-3: var(--color-ink-3);
   --line: var(--color-line);
   --line-dark: var(--color-line-dark);
-  --focus: 0 0 0 4px var(--color-brand-soft2);
+  --focus: 0 0 0 3px #fff, 0 0 0 6px var(--color-blue-300);
   color-scheme: light;
 }
 
@@ -78,66 +98,95 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 500;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior: none;
   }
-  h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.2; font-family: var(--font-display); letter-spacing: 0.01em; }
-  h1 { font-size: 34px; }
+  h1, h2, h3, h4 { margin: 0; font-weight: 800; line-height: 1.25; color: var(--text); }
+  h1 { font-size: 30px; letter-spacing: -0.01em; }
   h2 { font-size: 24px; }
-  h3 { font-size: 19px; }
+  h3 { font-size: 17px; }
   p { margin: 0; }
   button { font: inherit; color: inherit; }
-  a { color: var(--color-brand); text-decoration: none; font-weight: 700; }
+  a { color: var(--color-brand-ink); text-decoration: none; font-weight: 700; }
   :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 12px; }
   input, textarea, select { font: inherit; color: inherit; }
-  ::selection { background: var(--color-brand-soft); }
+  ::selection { background: var(--color-blue-100); }
   ::placeholder { color: var(--color-ink-3); }
+  img { -webkit-user-drag: none; }
 }
 
 @layer components {
-  /* Micro label: 13px bold, light grey. Only above content, never as content. */
-  .label { font-size: 13px; font-weight: 700; color: var(--color-ink-3); }
-  .caps { text-transform: uppercase; letter-spacing: 0.08em; }
+  /* Small heading above a group. Sentence case, never tracked-out capitals. */
+  .label { font-size: 13px; font-weight: 700; color: var(--text-2); }
+  .caps { letter-spacing: 0.02em; }
+
   .card { background: var(--surface); border: 2px solid var(--line); border-radius: 16px; }
   .card-press { border-bottom-width: 4px; transition: transform 60ms ease, border-bottom-width 60ms ease, margin-bottom 60ms ease, background-color 120ms ease; }
   .card-press:hover { background: var(--surface-2); }
   .card-press:active { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; }
-  /* Progress bar: 16px, grey track, one fill color, inner highlight. */
+
+  /* Progress bar: grey track, one fill, a light stripe along the top of the fill. */
   .bar { position: relative; height: 16px; border-radius: 8px; background: var(--line); overflow: hidden; }
   .bar > span { position: absolute; inset: 0 auto 0 0; border-radius: 8px; background: var(--fill, var(--color-brand)); transition: width 300ms ease; }
-  .bar > span::after { content: ""; position: absolute; left: 8px; right: 8px; top: 4px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.3); }
-  /* Unit band: a saturated block that names a section. --u is the fill, --u-dark the edge. */
-  .band { background: var(--u, var(--color-brand)); color: #fff; border-radius: 16px; box-shadow: 0 4px 0 var(--u-dark, var(--color-brand-dark)); }
-  /* Path node: a 3D circle. --u fill, --u-dark edge. .is-done / .is-locked recolor it. */
-  .node { width: 72px; height: 72px; border-radius: 999px; background: var(--u, var(--color-brand)); box-shadow: 0 8px 0 var(--u-dark, var(--color-brand-dark)); display: grid; place-items: center; transition: transform 60ms ease, box-shadow 60ms ease; }
-  .node:active { transform: translateY(8px); box-shadow: 0 0 0 var(--u-dark); }
-  .node.is-locked { background: #E5E5E5; box-shadow: 0 8px 0 #CFCFCF; }
-  .node.is-current { outline: 8px solid color-mix(in srgb, var(--u, var(--color-brand)) 18%, transparent); }
-  /* Speech bubble with a tail below. */
-  .bubble { position: relative; background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 10px 16px; font-weight: 700; }
-  .bubble::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 16px; height: 16px; background: #fff; border-right: 2px solid var(--line); border-bottom: 2px solid var(--line); transform: translateX(-50%) rotate(45deg); }
-  .bubble.left::after { left: -10px; bottom: auto; top: 50%; transform: translateY(-50%) rotate(135deg); }
-  /* Teacher note: pale yellow with a stripe. The only place yellow appears. */
+  .bar > span::after { content: ""; position: absolute; left: 8px; right: 8px; top: 4px; height: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.35); }
+
+  /* Unit band (legacy plan pages). */
+  .band { background: var(--color-brand); color: #fff; border-radius: 16px; box-shadow: 0 4px 0 var(--color-brand-dark); }
+
+  /* Path node (legacy plan pages): a pressable disc. */
+  .node { width: 72px; height: 72px; border-radius: 999px; background: var(--color-brand); box-shadow: 0 6px 0 var(--color-brand-dark); display: grid; place-items: center; color: #fff; transition: transform 60ms ease, box-shadow 60ms ease; }
+  .node:active { transform: translateY(6px); box-shadow: 0 0 0 var(--color-brand-dark); }
+  .node.is-locked { background: var(--line); box-shadow: 0 6px 0 var(--line-dark); }
+  .node.is-current { outline: 6px solid var(--color-blue-100); }
+
+  .bubble { position: relative; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 8px 14px; font-weight: 700; }
+  .bubble::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 14px; height: 14px; background: #fff; border-right: 2px solid var(--line); border-bottom: 2px solid var(--line); transform: translateX(-50%) rotate(45deg); }
+  .bubble.left::after { left: -9px; bottom: auto; top: 50%; transform: translateY(-50%) rotate(135deg); }
+
+  /* Teacher note: the one place the gold tint is used as a surface. */
   .note { background: var(--color-note); border-left: 4px solid var(--color-note-stripe); border-radius: 12px; padding: 12px 16px; }
+
+  /* ---------------------------------------------------------------- curriculum (home) */
+  /* A theme: cover, title, and the track of its characters. */
+  .unit { border: 2px solid var(--line); border-radius: 20px; background: #fff; overflow: hidden; }
+  .unit.is-current { border-color: var(--color-blue-200); box-shadow: 0 4px 0 var(--color-blue-200); }
+  .unit-head { display: flex; align-items: center; gap: 16px; padding: 16px 20px 16px 16px; }
+  .unit.is-current .unit-head { background: var(--color-brand); color: #fff; }
+  .unit.is-current .unit-head h2 { color: #fff; }
+  .unit-cover { width: 104px; height: 78px; border-radius: 12px; object-fit: cover; background: var(--color-blue-50); flex: none; border: 2px solid var(--line); }
+  .unit.is-current .unit-cover { border-color: rgba(255, 255, 255, 0.55); }
+
+  /* The track: discs joined by a rail. Order is the order Xing introduces the characters. */
+  .track { position: relative; display: flex; gap: 4px; padding: 20px 12px 16px; margin: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .track > li { position: relative; flex: 1 0 96px; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 96px; }
+  .track > li + li::before { content: ""; position: absolute; top: 34px; right: 50%; width: calc(100% + 4px); height: 4px; border-radius: 2px; background: var(--color-blue-100); }
+  .disc { position: relative; z-index: 1; width: 72px; height: 72px; border-radius: 999px; display: grid; place-items: center; overflow: hidden; background: #fff; border: 3px solid var(--color-blue-200); box-shadow: 0 5px 0 var(--color-blue-200); transition: transform 60ms ease, box-shadow 60ms ease, border-color 120ms ease; }
+  .disc:hover { border-color: var(--color-blue-300); }
+  .disc:active { transform: translateY(5px); box-shadow: 0 0 0 var(--color-blue-200); }
+  .disc.is-solid { background: var(--color-brand); border-color: var(--color-brand); box-shadow: 0 5px 0 var(--color-brand-dark); color: #fff; }
+  .disc.is-solid:active { box-shadow: 0 0 0 var(--color-brand-dark); }
+  .disc > img { width: 76%; height: 76%; object-fit: contain; }
+  .disc > img.is-fill { width: 100%; height: 100%; object-fit: cover; }
 }
 
 .tnum { font-variant-numeric: tabular-nums; }
 
-/* 3D press: flat fill, 4px shadow below in --edge, sinks on press. */
+/* 3D press: flat fill, 4px edge below in --edge, sinks on press. */
 .btn3d { box-shadow: 0 4px 0 var(--edge); transform: translateY(0); transition: transform 60ms ease, box-shadow 60ms ease, background-color 120ms ease; }
 .btn3d:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--edge); }
 .btn3d:disabled { box-shadow: none; transform: none; }
-/* Outlined press: 2px border + 4px shadow in the line color. */
-.btn2d { box-shadow: 0 4px 0 var(--edge, var(--line)); transition: transform 60ms ease, box-shadow 60ms ease, background-color 120ms ease; }
+/* Outlined press: 2px border + 4px edge in the line color. */
+.btn2d { box-shadow: 0 4px 0 var(--edge, var(--line)); transition: transform 60ms ease, box-shadow 60ms ease, background-color 120ms ease, border-color 120ms ease; }
 .btn2d:hover:not(:disabled) { background: var(--surface-2); }
 .btn2d:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--edge, var(--line)); }
 .btn2d:disabled { box-shadow: none; }
 
-/* Pulse cells: rhythm notation and brand motif. Always ink or brand, never per-card colors. */
+/* Duration lines: Xing's notation for long / beat / short, and the brand mark. */
 .pulse { display: flex; gap: 6px; align-items: center; height: 12px; }
 .pulse i { display: block; height: 100%; border-radius: 999px; background: var(--cell, var(--color-ink)); }
 .pulse .l { width: 64px; } .pulse .m { width: 30px; } .pulse .s { width: 14px; }
@@ -153,8 +202,8 @@
 .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
 .scroll-thin::-webkit-scrollbar-thumb { background: var(--line-dark); border-radius: 999px; }
 
-/* Selected / playing: tint fill, tint border. */
-.tile-live { border-color: var(--color-brand-soft2) !important; background: var(--color-brand-soft) !important; --edge: var(--color-brand-soft2); }
+/* Selected (not playing): tint fill, tint border. */
+.tile-live { border-color: var(--color-blue-200) !important; background: var(--color-blue-50) !important; --edge: var(--color-blue-200); }
 
 input[type="range"] { accent-color: var(--color-brand); }
 
@@ -162,15 +211,18 @@ input[type="range"] { accent-color: var(--color-brand); }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-/* ---------------------------------------------------------------- v0.6 mind map */
-/* Character node: art on white, a thick ring and a 3D edge in the character's color (--h / --h-dark). */
-.hub-node { border: 6px solid var(--h); box-shadow: 0 10px 0 var(--h-dark); transition: transform 60ms ease, box-shadow 60ms ease; }
-.hub-node:active { transform: translateY(6px); box-shadow: 0 4px 0 var(--h-dark); }
-.hub-node.is-live::after { content: ""; position: absolute; inset: -18px; border-radius: 999px; border: 6px solid var(--h); opacity: 0; animation: hub-ring 1.6s ease-out infinite; }
-@keyframes hub-ring { 0% { opacity: 0.45; transform: scale(0.92); } 100% { opacity: 0; transform: scale(1.12); } }
-/* Path node with art: white disc, ring and edge in the unit color. */
-.art-node { background: #fff; border: 5px solid var(--u); box-shadow: 0 8px 0 var(--u-dark); border-radius: 999px; display: grid; place-items: center; transition: transform 60ms ease, box-shadow 60ms ease; }
-.art-node:active { transform: translateY(8px); box-shadow: 0 0 0 var(--u-dark); }
+/* ---------------------------------------------------------------- class mode: the mind map */
+/* The character in the centre: art on white, a blue ring, a pressable edge. */
+.hub-node { border: 6px solid var(--color-brand); box-shadow: 0 8px 0 var(--color-brand-dark); overflow: hidden; transition: transform 60ms ease, box-shadow 60ms ease; }
+.hub-node:active { transform: translateY(5px); box-shadow: 0 3px 0 var(--color-brand-dark); }
+.hub-node.is-plain { border-color: var(--color-blue-200); box-shadow: 0 8px 0 var(--color-blue-200); cursor: default; }
+.hub-node.is-plain:active { transform: none; box-shadow: 0 8px 0 var(--color-blue-200); }
+.hub-ring { position: absolute; inset: -16px; border-radius: 999px; border: 5px solid var(--color-brand); opacity: 0; pointer-events: none; animation: hub-ring 1.6s ease-out infinite; }
+@keyframes hub-ring { 0% { opacity: 0.4; transform: scale(0.93); } 100% { opacity: 0; transform: scale(1.1); } }
+
 /* "Now playing" bars. */
 .eq-bar { height: 40%; animation: eq 0.9s ease-in-out infinite; }
 @keyframes eq { 0%, 100% { height: 30%; } 50% { height: 100%; } }
+
+/* Legacy art node on the plan path. */
+.art-node { background: #fff; border: 3px solid var(--color-blue-200); box-shadow: 0 5px 0 var(--color-blue-200); border-radius: 999px; display: grid; place-items: center; }

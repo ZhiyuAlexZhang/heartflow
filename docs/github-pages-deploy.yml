@@ -1,0 +1,55 @@
+# Build on every push and pull request. Deploy to GitHub Pages when main changes.
+#
+# This file is the workflow, kept in docs/ until you install it. To turn it on:
+#   mkdir -p .github/workflows && cp docs/github-pages-deploy.yml .github/workflows/deploy.yml
+# and, once, in the repository: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+# After that, merging into main is the release. See docs/DEPLOY.md.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Every audio file and picture the curriculum points at exists
+        run: npm run check
+      - name: Type-check and build
+        run: npm run build
+      - uses: actions/configure-pages@v5
+        if: github.ref == 'refs/heads/main'
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

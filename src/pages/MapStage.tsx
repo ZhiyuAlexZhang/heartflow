@@ -1,17 +1,19 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { Button, Icon, Sheet, Toggle, cx, mmss, useMediaQuery, useNow } from '@/design'
-import { Flat, type FlatName } from '@/design/Flat'
+import { Button, Icon, Segmented, Sheet, Toggle, cx, mmss, useMediaQuery, useNow, type IconName } from '@/design'
 import { content } from '@/content'
-import { LEVELS, TRAY_LABEL, cueId, decodeFiles, hubCues, maps, themeCues, type Cue, type Hub, type MapPage, type ThemeMap, type Tray } from '@/content/maps'
+import { LEVELS, TRAY_KEYS, TRAY_LABEL, cueId, decodeFiles, hubCues, maps, themeCues, type Cue, type Hub, type MapPage, type ThemeMap, type Tray, type Visual } from '@/content/maps'
 import { getEngine, useEngineState } from '@/audio/useEngine'
 import { StoryDrawer, Whiteboard, type Stroke } from './Stage'
 import { TempoPanel, TrackList } from './Movement'
 
-// Class mode, v0.6: the Musical Mind Map. Xing's rule from every 清单 doc: not lesson steps. The
+// Class mode: the Musical Mind Map. Xing's rule from every 清单 doc: not lesson steps. The
 // teacher sees the characters of the page, picks one, and its music sits around it; anything can be
-// played in any order. Theme-wide music (主题歌 / 伴奏 / 完整活动 / 听辨) lives in the footer tray so it is
-// reachable from every page.
+// played in any order. Theme-wide music (主题歌 / 伴奏 / 完整活动 / 旁白 / 听辨) lives in the footer tray so it
+// is reachable from every page.
+//
+// One hue: every character is drawn in brand blue, and the only filled blue thing on the stage is
+// what is playing right now. Gold marks 重点. The characters themselves carry the color.
 //
 // Keys (and a Bluetooth clicker): Space / B / . pause and resume; ← → step through the music of the
 // current character; [ ] switch character (or page); 1–9 pick a character; Esc closes overlays.
@@ -27,14 +29,6 @@ export default function MapStage() {
 }
 
 type Drawer = null | 'more' | 'library' | 'board' | 'story'
-type Visual = { src: string; title: string }
-
-const hubStyle = (h: Pick<Hub, 'color'>) => ({
-  '--h': `var(--color-${h.color})`,
-  '--h-dark': `var(--color-${h.color}-dark)`,
-  '--h-soft': `color-mix(in srgb, var(--color-${h.color}) 14%, white)`,
-  '--h-line': `color-mix(in srgb, var(--color-${h.color}) 40%, white)`,
-} as CSSProperties)
 
 /** Play a cue the way its kind says. Tapping the live cue again stops it. */
 function play(theme: ThemeMap, c: Cue, toggle = true) {
@@ -127,58 +121,56 @@ function StageView({ theme }: { theme: ThemeMap }) {
   useEffect(() => { const h = (e: KeyboardEvent) => keys.current(e); window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h) }, [])
 
   const elapsed = (now - startedAt.current) / 1000
-  const trayKeys = (['song', 'backing', 'full', 'assess'] as const).filter(k => theme.tray[k]?.length)
+  const trayKeys = TRAY_KEYS.filter(k => theme.tray[k]?.length)
   const playing = !!(es.bedId || es.foreId)
   const narrow = !useMediaQuery('(min-width: 900px)')
 
   return (
     <div className="h-full flex flex-col select-none bg-white" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
       {/* header: exit, theme, pages, clock */}
-      <header className="shrink-0 flex items-center gap-4 px-5 h-[76px]">
-        <Link to={`/?level=${theme.level}`} className="w-14 h-14 -ml-2 rounded-[14px] grid place-items-center text-(--text-3) hover:bg-(--surface-2)" aria-label="退出"><Icon name="x" size={28} strokeWidth={2.5} /></Link>
-        <div className="min-w-0 shrink-0">
-          <div className="label tnum">{level.name} · {level.sub}</div>
-          <h1 className="text-[24px] leading-tight truncate">{theme.title}</h1>
+      <header className="shrink-0 flex items-center gap-3 px-4 h-[68px] border-b-2 border-(--line)">
+        <Link to={`/?level=${theme.level}`} className="w-12 h-12 rounded-[12px] grid place-items-center text-(--text-2) hover:bg-(--surface-2)" aria-label="退出课堂"><Icon name="x" size={24} strokeWidth={2.5} /></Link>
+        <div className="min-w-0 shrink">
+          <h1 className="text-[20px] leading-tight truncate">{theme.title}</h1>
+          <div className="text-[12px] font-bold text-(--text-2) tnum truncate">{level.name}（{level.sub}）</div>
         </div>
         {theme.pages.length > 1 && (
-          <nav className="flex-1 min-w-0 flex justify-center gap-2" aria-label="页面">
-            {theme.pages.map((p, i) => (
-              <button key={p.id} onClick={() => goPage(i)} aria-current={i === pageIdx}
-                className={cx('h-12 px-4 rounded-full border-2 font-bold text-[15px] whitespace-nowrap truncate transition-colors', i === pageIdx ? 'bg-brand-soft border-brand-soft2 text-brand' : 'bg-white border-(--line) text-(--text-2) hover:bg-(--surface-2)')}>
-                <span className="tnum mr-1.5">{'①②③④⑤'[i]}</span>{p.title}
-              </button>
-            ))}
-          </nav>
+          <div className="flex-1 min-w-0 flex justify-center overflow-x-auto scroll-thin">
+            <Segmented label="页面" value={String(pageIdx)} onChange={i => goPage(Number(i))} options={theme.pages.map((p, i) => ({ id: String(i), label: <><span className="tnum opacity-60">{i + 1}</span>{p.title}</> }))} />
+          </div>
         )}
-        <div className="ml-auto tnum text-[40px] font-extrabold leading-none text-(--text)" title="已用时间">{mmss(elapsed)}</div>
+        <div className="ml-auto shrink-0 flex items-center gap-2 text-(--text)" title="已上课时间">
+          <Icon name="clock" size={20} strokeWidth={2.25} className="text-(--text-3)" />
+          <span className="tnum text-[28px] font-black leading-none">{mmss(elapsed)}</span>
+        </div>
       </header>
 
       {/* characters on this page */}
       {page.hubs.length > 1 && (
-        <nav className="shrink-0 flex justify-center gap-3 px-5 pb-3 flex-wrap" aria-label="角色">
-          {page.hubs.map((h, i) => <HubTab key={h.id} theme={theme} hub={h} index={i} active={i === hubIdx} onClick={() => goHub(i)} />)}
+        <nav className="shrink-0 flex justify-center gap-2.5 px-5 pt-4 pb-1 flex-wrap" aria-label="角色">
+          {page.hubs.map((h, i) => <HubTab key={h.id} theme={theme} hub={h} active={i === hubIdx} onClick={() => goHub(i)} />)}
         </nav>
       )}
 
       {/* the mind map, plus the page's small signals */}
-      <main className={cx('flex-1 min-h-0 px-5 pb-3', !narrow && page.signals?.length ? 'grid grid-cols-[minmax(0,1fr)_220px] gap-5' : 'flex')}>
+      <main className={cx('flex-1 min-h-0 px-5 py-3', !narrow && page.signals?.length ? 'grid grid-cols-[minmax(0,1fr)_220px] gap-5' : 'flex')}>
         <MindMap key={`${page.id}:${hub.id}`} theme={theme} page={page} hub={hub} narrow={narrow}
           onVisual={setVisual} onStory={() => setDrawer('story')} />
         {page.signals && page.signals.length > 0 && !narrow && <Signals theme={theme} page={page} />}
       </main>
 
       {/* footer: theme tray, pause, now playing */}
-      <footer className="shrink-0 grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 h-[104px] border-t-2 border-(--line)" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
-        <div className="flex items-center gap-2 min-w-0 overflow-x-auto scroll-thin py-1">
+      <footer className="shrink-0 grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 h-[92px] border-t-2 border-(--line) bg-white" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+        <div className="flex items-center gap-2 min-w-0 overflow-x-auto scroll-thin py-1.5">
           {trayKeys.map(k => <TrayButton key={k} k={k} theme={theme} onClick={() => set({ tray: k })} />)}
         </div>
         <button onClick={() => engine.togglePause()} aria-label={playing ? '暂停' : '继续'} style={{ '--edge': playing ? 'var(--color-brand-dark)' : 'var(--line)' } as CSSProperties}
-          className={cx('w-[72px] h-[72px] rounded-full grid place-items-center', playing ? 'btn3d bg-brand text-white' : 'btn2d bg-white border-2 border-(--line) text-(--text-3)')}>
-          <Icon name={playing ? 'pause' : 'play'} size={32} />
+          className={cx('w-16 h-16 rounded-full grid place-items-center', playing ? 'btn3d bg-brand text-white' : 'btn2d bg-white border-2 border-(--line) text-(--text-3)')}>
+          <Icon name={playing ? 'pause' : 'play'} size={28} />
         </button>
         <div className="flex items-center justify-end gap-3 min-w-0">
           <NowPlaying theme={theme} />
-          <Button variant="secondary" size="xl" icon="more" aria-label="更多" onClick={() => setDrawer('more')} className="!text-(--text-3) shrink-0" />
+          <Button variant="secondary" size="lg" icon="more" aria-label="更多" onClick={() => setDrawer('more')} className="!text-(--text-2) shrink-0" />
         </div>
       </footer>
 
@@ -188,13 +180,13 @@ function StageView({ theme }: { theme: ThemeMap }) {
         </Sheet>
       )}
       <Sheet open={drawer === 'more'} onClose={() => setDrawer(null)} title="更多" side="bottom">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
           <MoreTile icon="music" label="律动音乐" onClick={() => setDrawer('library')} />
           <MoreTile icon="board" label="白板" onClick={() => setDrawer('board')} />
           {theme.lyrics && <MoreTile icon="note" label="歌词" onClick={() => { setDrawer(null); setVisual({ src: theme.lyrics!, title: '歌词' }) }} />}
-          {theme.patterns && <MoreTile icon="cards" label="节奏型" onClick={() => { setDrawer(null); setVisual({ src: theme.patterns!, title: '节奏型' }) }} />}
+          {theme.sheets?.map(v => <MoreTile key={v.src} icon="image" label={v.title} onClick={() => { setDrawer(null); setVisual(v) }} />)}
         </div>
-        {theme.story && <p className="note max-w-3xl mx-auto mt-6 text-[15px]"><span className="label block mb-1">故事背景</span>{theme.story}</p>}
+        {theme.story && <p className="note max-w-3xl mx-auto mt-5 text-[15px]"><span className="label block mb-1">故事背景</span>{theme.story}</p>}
       </Sheet>
       <Sheet open={drawer === 'library'} onClose={() => setDrawer(null)} title="律动音乐" side="bottom">
         <div className="lg:grid lg:grid-cols-[1fr_320px] lg:gap-6">
@@ -210,18 +202,20 @@ function StageView({ theme }: { theme: ThemeMap }) {
 }
 
 /* ---------------------------------------------------------------- character tabs */
-function HubTab({ theme, hub, index, active, onClick }: { theme: ThemeMap; hub: Hub; index: number; active: boolean; onClick: () => void }) {
+function HubArt({ hub, className }: { hub: Hub; className?: string }) {
+  if (!hub.art) return <span className={cx('font-black text-brand-ink tracking-[0.06em]', className)}>{hub.glyph}</span>
+  return <img src={hub.art} alt="" className={hub.fill ? 'w-full h-full object-cover' : 'w-[78%] h-[78%] object-contain'} draggable={false} />
+}
+
+function HubTab({ theme, hub, active, onClick }: { theme: ThemeMap; hub: Hub; active: boolean; onClick: () => void }) {
   const es = useEngineState()
   const live = hubCues(hub).some(c => es.bedId === cueId(theme, c) || es.foreId === cueId(theme, c))
   return (
-    <button onClick={onClick} aria-current={active} style={{ ...hubStyle(hub), '--edge': active ? 'var(--h-dark)' : 'var(--line)' } as CSSProperties}
-      className={cx('btn2d relative flex items-center gap-3 h-[72px] pl-2 pr-5 rounded-full border-2 transition-colors', active ? 'border-(--h) bg-(--h-soft)' : 'border-(--line) bg-white')}>
-      <span className="w-14 h-14 rounded-full bg-white grid place-items-center overflow-hidden" style={{ border: `3px solid ${active ? 'var(--h)' : 'var(--line)'}` }}>
-        {hub.art ? <img src={hub.art} alt="" className="w-[82%] h-[82%] object-contain" /> : <span className="font-display font-bold text-[15px]" style={{ color: 'var(--h)' }}>{hub.glyph}</span>}
-      </span>
-      <span className={cx('font-bold text-[19px]', active ? 'text-(--h-dark)' : 'text-(--text)')}>{hub.name}</span>
-      {live && <Eq className="text-(--h)" />}
-      <span className="absolute -top-1.5 -right-1 w-6 h-6 rounded-full bg-white border-2 border-(--line) text-[11px] font-bold text-(--text-3) grid place-items-center tnum">{index + 1}</span>
+    <button onClick={onClick} aria-current={active} style={{ '--edge': active ? 'var(--color-blue-200)' : 'var(--line)' } as CSSProperties}
+      className={cx('btn2d flex items-center gap-2.5 h-14 pl-1.5 pr-4 rounded-full border-2 transition-colors', active ? 'border-blue-200 !bg-blue-50' : 'border-(--line) bg-white')}>
+      <span className={cx('w-10 h-10 rounded-full bg-white grid place-items-center overflow-hidden border-2 text-[11px]', active ? 'border-blue-300' : 'border-(--line)')}><HubArt hub={hub} /></span>
+      <span className={cx('font-extrabold text-[16px]', active ? 'text-brand-ink' : 'text-(--text)')}>{hub.name}</span>
+      {live && <Eq className="text-brand" />}
     </button>
   )
 }
@@ -282,31 +276,34 @@ function MindMap({ theme, page, hub, narrow, onVisual, onStory }:
 
   const center = (
     <div className="flex flex-col items-center gap-3 min-w-0">
-      <button ref={node} onClick={() => hub.center && play(theme, hub.center)} aria-label={hub.center ? `${hub.name} · ${hub.center.name}` : hub.name}
-        className={cx('hub-node relative rounded-full bg-white grid place-items-center shrink-0', nodeLive && 'is-live')}
-        style={{ width: 'clamp(140px, 24vh, 232px)', height: 'clamp(140px, 24vh, 232px)' }}>
-        {hub.art ? <img src={hub.art} alt="" className="w-[76%] h-[76%] object-contain" draggable={false} /> : <span className="font-display font-bold text-[clamp(36px,6vh,56px)] tracking-[0.08em]" style={{ color: 'var(--h)' }}>{hub.glyph}</span>}
-      </button>
+      <span className="relative grid place-items-center shrink-0">
+        <button ref={node} onClick={() => hub.center && play(theme, hub.center)} disabled={!hub.center?.file} aria-label={hub.center ? `${hub.name}：${hub.center.name}` : hub.name}
+          className={cx('hub-node relative rounded-full bg-white grid place-items-center', !hub.center?.file && 'is-plain')}
+          style={{ width: 'clamp(128px, 22vh, 208px)', height: 'clamp(128px, 22vh, 208px)' }}>
+          <HubArt hub={hub} className="text-[clamp(32px,5.5vh,52px)]" />
+        </button>
+        {nodeLive && <span className="hub-ring" aria-hidden="true" />}
+      </span>
       <div className="text-center">
-        <div className="font-display font-bold text-[28px] leading-tight" style={{ color: 'var(--h-dark)' }}>{hub.name}</div>
-        {page.target && page.hubs.length === 1 && <div className="text-[13px] font-bold text-(--text-3) mt-0.5">{page.target}</div>}
+        <div className="font-black text-[24px] leading-tight text-(--text)">{hub.name}</div>
+        {page.target && page.hubs.length === 1 && <div className="text-[13px] font-bold text-(--text-2) mt-0.5">{page.target}</div>}
       </div>
       {hub.center && <CuePill theme={theme} cue={hub.center} filled />}
       <div className="flex items-center gap-2">
         {card && (
-          <button onClick={() => onVisual({ src: card, title: liveCue?.card ? liveCue.name : `${hub.name} · 节奏型` })} className="btn2d h-16 rounded-[14px] border-2 border-(--line) bg-white overflow-hidden px-1.5 flex items-center gap-2" style={{ '--edge': 'var(--line)' } as CSSProperties} aria-label="放大图片">
-            <img src={card} alt="" className="h-12 w-auto rounded-[8px]" draggable={false} />
+          <button onClick={() => onVisual({ src: card, title: liveCue?.card ? liveCue.name : `${hub.name}的节奏型` })} className="btn2d h-14 rounded-[14px] border-2 border-(--line) bg-white overflow-hidden px-1.5 flex items-center gap-2" style={{ '--edge': 'var(--line)' } as CSSProperties} aria-label="放大图片">
+            <img src={card} alt="" className="h-10 w-auto max-w-[120px] object-cover rounded-[8px]" draggable={false} />
             <Icon name="search" size={18} strokeWidth={2.5} className="text-(--text-3) mr-1.5" />
           </button>
         )}
-        {hub.storyId && <Button variant="secondary" size="lg" icon="book" onClick={onStory}>故事 · 旁白</Button>}
+        {hub.storyId && <Button variant="secondary" size="lg" icon="book" onClick={onStory}>故事和旁白</Button>}
       </div>
     </div>
   )
 
   if (narrow) return (
-    <div className="flex-1 overflow-auto scroll-thin" style={hubStyle(hub)}>
-      <div className="flex flex-col items-center gap-4 py-4">{center}</div>
+    <div className="flex-1 overflow-auto scroll-thin">
+      <div className="relative flex flex-col items-center gap-4 py-4">{center}</div>
       <div className="grid gap-3 sm:grid-cols-2 pb-6">
         {hub.cues.map(c => <CuePill key={c.id} theme={theme} cue={c} />)}
         {page.signals?.map(c => <CuePill key={c.id} theme={theme} cue={c} />)}
@@ -315,11 +312,11 @@ function MindMap({ theme, page, hub, narrow, onVisual, onStory }:
   )
 
   return (
-    <div ref={wrap} className="relative flex-1 min-w-0 min-h-0 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-[clamp(24px,4vw,64px)]" style={hubStyle(hub)}>
+    <div ref={wrap} className="relative flex-1 min-w-0 min-h-0 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-[clamp(24px,4vw,64px)]">
       <svg className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
         {paths.map(p => {
           const live = liveIds.has(cueId(theme, { id: p.id } as Cue))
-          return <path key={p.id} d={p.d} fill="none" stroke={live ? 'var(--h)' : 'var(--h-line)'} strokeWidth={live ? 5 : 3} strokeLinecap="round" strokeDasharray={p.id.startsWith('slot') ? '2 8' : undefined} />
+          return <path key={p.id} d={p.d} fill="none" stroke={live ? 'var(--color-brand)' : 'var(--color-blue-200)'} strokeWidth={live ? 4 : 3} strokeLinecap="round" strokeDasharray={p.id.startsWith('slot') ? '2 8' : undefined} />
         })}
       </svg>
       <div className="relative flex flex-col items-end justify-center gap-[clamp(10px,2vh,18px)] min-w-0">
@@ -335,50 +332,39 @@ function MindMap({ theme, page, hub, narrow, onVisual, onStory }:
 }
 
 /* ---------------------------------------------------------------- one piece of music */
+// States, in order of loudness: 待补 (dashed, grey) < idle (white) < centre (pale blue) < playing (solid blue).
 function CuePill({ theme, cue, filled, ref }: { theme: ThemeMap; cue: Cue; filled?: boolean; ref?: (el: HTMLElement | null) => void }) {
   const live = useLive(theme, cue)
   const pos = useCuePos(live, cue.kind)
   const missing = !cue.file
   const meta = missing ? '待补' : cue.kind === 'shot' ? '信号' : cue.kind === 'loop' ? '循环' : cue.secs ? mmss(cue.secs) : ''
-  const solid = filled && !missing
   return (
     <button ref={ref} onClick={() => play(theme, cue)} disabled={missing} aria-pressed={live}
-      style={{ '--edge': missing ? 'transparent' : solid || live ? 'var(--h-dark)' : 'var(--line)' } as CSSProperties}
-      className={cx('relative w-full max-w-[320px] min-h-[64px] flex items-center gap-3 text-left rounded-[20px] border-2 pl-2 pr-4 py-2 transition-colors',
-        missing ? 'border-dashed border-(--line-dark) bg-(--surface-2) text-(--text-3) cursor-not-allowed' : solid ? 'btn3d border-(--h) bg-(--h) text-white' : live ? 'btn2d border-(--h) bg-(--h-soft)' : 'btn2d border-(--line) bg-white',
+      style={{ '--edge': missing ? 'transparent' : live ? 'var(--color-brand-dark)' : filled ? 'var(--color-blue-200)' : 'var(--line)' } as CSSProperties}
+      className={cx('relative w-full max-w-[320px] min-h-[64px] flex items-center gap-3 text-left rounded-[18px] border-2 pl-2 pr-4 py-2 transition-colors',
+        missing ? 'border-dashed border-(--line-dark) bg-(--surface-2) text-(--text-3) cursor-not-allowed' : live ? 'btn3d border-brand bg-brand text-white' : filled ? 'btn2d border-blue-200 !bg-blue-50' : 'btn2d border-(--line) bg-white',
         filled && 'min-w-[264px] max-w-[300px]')}>
       {cue.art ? (
-        <span className="relative w-14 h-14 shrink-0 rounded-[14px] bg-white grid place-items-center" style={{ border: `2px solid ${live ? 'var(--h)' : 'var(--line)'}` }}>
+        <span className={cx('relative w-14 h-14 shrink-0 rounded-[12px] bg-white grid place-items-center border-2', live ? 'border-white/60' : 'border-(--line)')}>
           <img src={cue.art} alt="" className="w-[86%] h-[86%] object-contain" style={cue.flip ? { transform: 'scaleY(-1)' } : undefined} draggable={false} />
-          {cue.count && <span className="absolute -bottom-1.5 -left-1.5 min-w-6 h-6 px-1 rounded-full text-[12px] font-bold text-white grid place-items-center tnum" style={{ background: 'var(--h)' }}>{cue.count}</span>}
-          {cue.flip !== undefined && <span className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-white border-2 grid place-items-center text-[13px] font-bold" style={{ borderColor: 'var(--h)', color: 'var(--h)' }}>{cue.flip ? '↑' : '↓'}</span>}
-          <PlayBadge live={live} missing={missing} />
+          {cue.count && <span className="absolute -bottom-1.5 -left-1.5 min-w-6 h-6 px-1 rounded-full text-[12px] font-extrabold text-white bg-blue-700 grid place-items-center tnum">{cue.count}</span>}
+          {!missing && <span className={cx('absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full grid place-items-center', live ? 'bg-white text-brand-ink' : 'bg-brand text-white')}><Icon name={live ? 'pause' : 'play'} size={12} strokeWidth={3} /></span>}
         </span>
       ) : (
-        <span className={cx('w-11 h-11 shrink-0 rounded-full grid place-items-center', missing ? 'bg-(--line)' : '')}
-          style={missing ? undefined : { background: solid ? 'rgba(255,255,255,0.22)' : live ? 'var(--h)' : 'var(--h-soft)', color: solid || live ? '#fff' : 'var(--h-dark)' }}>
+        <span className={cx('w-11 h-11 shrink-0 rounded-full grid place-items-center', missing ? 'bg-(--line)' : live ? 'bg-white/20 text-white' : filled ? 'bg-white text-brand-ink' : 'bg-blue-50 text-brand-ink')}>
           <Icon name={missing ? 'clock' : live ? (cue.kind === 'shot' ? 'stop' : 'pause') : cue.kind === 'shot' ? 'sparkle' : 'play'} size={20} strokeWidth={2.5} />
         </span>
       )}
       <span className="min-w-0 flex-1">
-        <span className={cx('block font-bold text-[17px] leading-snug', !missing && !solid && 'text-(--text)')}>{cue.name}</span>
-        <span className={cx('block text-[13px] font-bold leading-snug mt-0.5 truncate', solid ? 'text-white/80' : 'text-(--text-3)')}>
+        <span className={cx('block font-extrabold text-[16px] leading-snug', !missing && !live && 'text-(--text)')}>{cue.name}</span>
+        <span className={cx('block text-[13px] font-bold leading-snug mt-0.5 truncate', live ? 'text-white/85' : missing ? 'text-(--text-3)' : 'text-(--text-2)')}>
           {[cue.sub, meta].filter(Boolean).join(' · ')}
         </span>
       </span>
-      {live && !solid && <Eq className="text-(--h) shrink-0" />}
-      {cue.key && <span className="absolute -top-3 -right-2 h-6 px-2 rounded-full bg-[#FFC800] text-[#7A4F00] text-[12px] font-bold inline-flex items-center gap-1 shadow-[0_2px_0_#E0A800]"><Star />重点</span>}
-      {live && cue.kind !== 'loop' && <span className="absolute left-4 right-4 bottom-1 h-1 rounded-full overflow-hidden" style={{ background: solid ? 'rgba(255,255,255,0.3)' : 'var(--h-line)' }}><span className="block h-full rounded-full" style={{ width: `${pos * 100}%`, background: solid ? '#fff' : 'var(--h)' }} /></span>}
+      {live && <Eq className="text-white shrink-0" />}
+      {cue.key && <span className="absolute -top-3 -right-2 h-6 px-2 rounded-full bg-gold text-gold-ink text-[12px] font-extrabold inline-flex items-center gap-1 shadow-[0_2px_0_var(--color-gold-dark)]"><Star />重点</span>}
+      {live && cue.kind !== 'loop' && <span className="absolute left-4 right-4 bottom-1 h-1 rounded-full overflow-hidden bg-white/30"><span className="block h-full rounded-full bg-white" style={{ width: `${pos * 100}%` }} /></span>}
     </button>
-  )
-}
-
-function PlayBadge({ live, missing }: { live: boolean; missing: boolean }) {
-  if (missing) return null
-  return (
-    <span className="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full grid place-items-center text-white" style={{ background: live ? 'var(--h)' : 'var(--h-dark)' }}>
-      <Icon name={live ? 'pause' : 'play'} size={12} strokeWidth={3} />
-    </span>
   )
 }
 
@@ -388,9 +374,9 @@ function Star() {
 
 function CustomSlot({ ref }: { ref?: (el: HTMLElement | null) => void }) {
   return (
-    <div ref={ref} className="w-full max-w-[320px] min-h-[64px] flex items-center gap-3 rounded-[20px] border-2 border-dashed border-(--line-dark) px-4 py-2 text-(--text-3)">
+    <div ref={ref} className="w-full max-w-[320px] min-h-[64px] flex items-center gap-3 rounded-[18px] border-2 border-dashed border-(--line-dark) pl-2 pr-4 py-2 text-(--text-3)">
       <span className="w-11 h-11 rounded-full border-2 border-dashed border-(--line-dark) grid place-items-center"><Icon name="plus" size={20} strokeWidth={2.5} /></span>
-      <span><span className="block font-bold text-[15px]">老师自己的音乐</span><span className="block text-[13px] font-bold">以后开放</span></span>
+      <span><span className="block font-extrabold text-[15px]">老师自己的音乐</span><span className="block text-[13px] font-bold">以后开放</span></span>
     </div>
   )
 }
@@ -420,34 +406,41 @@ function Signals({ theme, page }: { theme: ThemeMap; page: MapPage }) {
 function SignalTile({ theme, cue, gold }: { theme: ThemeMap; cue: Cue; gold?: boolean }) {
   const live = useLive(theme, cue)
   const pos = useCuePos(live, cue.kind)
-  const style = gold ? { '--edge': '#E0A800', background: live ? '#FFE066' : '#FFF4CC', borderColor: '#FFC800' } : { '--edge': live ? 'var(--color-brand-soft2)' : 'var(--line)' }
+  // A page with a single shared signal (说出节奏密码来！) gives it the whole column, in gold.
+  if (gold) return (
+    <button onClick={() => play(theme, cue)} disabled={!cue.file} aria-pressed={live} style={{ '--edge': 'var(--color-gold-dark)' } as CSSProperties}
+      className={cx('btn3d relative flex-1 max-h-[220px] min-h-[120px] flex flex-col items-center justify-center gap-1 px-3 py-3 rounded-[18px] border-2 border-gold text-center overflow-hidden', live ? 'bg-gold' : 'bg-gold-soft')}>
+      <span className="w-12 h-12 rounded-full bg-gold text-gold-ink grid place-items-center mb-1.5 border-2 border-white/70"><Icon name={live ? 'stop' : 'key'} size={24} strokeWidth={2.5} /></span>
+      <span className="block font-black text-[20px] leading-snug text-gold-ink">{cue.name}</span>
+      {cue.sub && <span className="block text-[13px] font-bold text-gold-ink/75">{cue.sub}</span>}
+      <span className="absolute left-0 bottom-0 h-1.5 bg-gold-dark" style={{ width: `${pos * 100}%` }} />
+    </button>
+  )
   return (
-    <button onClick={() => play(theme, cue)} disabled={!cue.file} aria-pressed={live} style={style as CSSProperties}
-      className={cx('btn2d relative min-h-[84px] flex items-center gap-3 px-3 py-3 rounded-[16px] border-2 text-left overflow-hidden', !gold && (live ? 'tile-live' : 'bg-white border-(--line)'), gold && 'flex-1 max-h-[220px] flex-col justify-center gap-0.5 text-center')}>
-      {gold
-        ? <span className="text-[44px] leading-none mb-1" aria-hidden="true">🔑</span>
-        : <span className={cx('w-11 h-11 shrink-0 rounded-full grid place-items-center', live ? 'bg-brand text-white' : 'bg-brand-soft text-brand')}><Icon name={live ? (cue.kind === 'shot' ? 'stop' : 'pause') : cue.kind === 'shot' ? 'sparkle' : 'play'} size={20} strokeWidth={2.5} /></span>}
+    <button onClick={() => play(theme, cue)} disabled={!cue.file} aria-pressed={live} style={{ '--edge': live ? 'var(--color-brand-dark)' : 'var(--line)' } as CSSProperties}
+      className={cx('relative min-h-[72px] flex items-center gap-3 px-2.5 py-2.5 rounded-[16px] border-2 text-left overflow-hidden', live ? 'btn3d bg-brand border-brand text-white' : 'btn2d bg-white border-(--line)')}>
+      <span className={cx('w-11 h-11 shrink-0 rounded-full grid place-items-center', live ? 'bg-white/20 text-white' : 'bg-blue-50 text-brand-ink')}><Icon name={live ? (cue.kind === 'shot' ? 'stop' : 'pause') : cue.kind === 'shot' ? 'sparkle' : 'play'} size={20} strokeWidth={2.5} /></span>
       <span className="min-w-0">
-        <span className={cx('block font-bold leading-snug', gold ? 'text-[22px] text-[#7A4F00]' : 'text-[17px]')}>{cue.name}</span>
-        {(cue.sub || cue.from) && <span className={cx('block text-[13px] font-bold leading-snug mt-0.5', gold ? 'text-[#A06A00]' : 'text-(--text-3)')}>{cue.from ? `来自 ${cue.from}` : cue.sub}</span>}
+        <span className="block font-extrabold leading-snug text-[16px]">{cue.name}</span>
+        {(cue.sub || cue.from) && <span className={cx('block text-[13px] font-bold leading-snug mt-0.5', live ? 'text-white/85' : 'text-(--text-2)')}>{cue.from ? `来自 ${cue.from}` : cue.sub}</span>}
       </span>
-      <span className="absolute left-0 bottom-0 h-1.5" style={{ width: `${pos * 100}%`, background: gold ? '#E0A800' : 'var(--color-brand)' }} />
+      <span className="absolute left-0 bottom-0 h-1.5 bg-white/60" style={{ width: `${pos * 100}%` }} />
     </button>
   )
 }
 
 /* ---------------------------------------------------------------- footer */
-const TRAY_ICON: Record<keyof Tray, FlatName> = { song: 'mic', backing: 'music', full: 'play', assess: 'trophy' }
+const TRAY_ICON: Record<keyof Tray, IconName> = { song: 'mic', backing: 'music', full: 'playCircle', narr: 'book', assess: 'headphones' }
 
 function TrayButton({ k, theme, onClick }: { k: keyof Tray; theme: ThemeMap; onClick: () => void }) {
   const es = useEngineState()
   const cues = theme.tray[k] ?? []
   const live = cues.some(c => es.bedId === cueId(theme, c))
   return (
-    <button onClick={onClick} style={{ '--edge': live ? 'var(--color-brand-soft2)' : 'var(--line)' } as CSSProperties}
-      aria-label={TRAY_LABEL[k]} className={cx('btn2d h-16 pl-2.5 pr-2.5 sm:pr-4 rounded-[16px] border-2 inline-flex items-center gap-2 font-bold text-[15px] whitespace-nowrap', live ? 'tile-live text-brand' : 'bg-white border-(--line) text-(--text)')}>
-      <Flat name={TRAY_ICON[k]} size={36} /><span className="hidden sm:inline">{TRAY_LABEL[k]}</span>
-      {cues.length > 1 && <span className="hidden sm:inline tnum text-[13px] text-(--text-3)">{cues.length}</span>}
+    <button onClick={onClick} style={{ '--edge': live ? 'var(--color-blue-200)' : 'var(--line)' } as CSSProperties}
+      aria-label={TRAY_LABEL[k]} className={cx('btn2d h-14 px-3 sm:px-4 rounded-[14px] border-2 inline-flex items-center gap-2 font-extrabold text-[15px] whitespace-nowrap', live ? 'tile-live text-brand-ink' : 'bg-white border-(--line) text-(--text)')}>
+      <Icon name={TRAY_ICON[k]} size={22} strokeWidth={2.25} className={live ? '' : 'text-brand-ink'} /><span className="hidden sm:inline">{TRAY_LABEL[k]}</span>
+      {live ? <Eq className="text-brand" /> : cues.length > 1 && <span className="hidden sm:inline tnum text-[13px] text-(--text-3)">{cues.length}</span>}
     </button>
   )
 }
@@ -458,22 +451,23 @@ function NowPlaying({ theme }: { theme: ThemeMap }) {
   const id = es.foreId ?? es.bedId
   const cue = id ? all.find(c => cueId(theme, c) === id) : undefined
   const pos = useCuePos(!!cue, es.foreId ? 'shot' : 'once')
-  if (!cue) return <div className="hidden lg:block text-[13px] font-bold text-(--text-3) text-right">点一个角色或音乐开始</div>
+  if (!cue) return <div className="hidden lg:block text-[13px] font-bold text-(--text-3) text-right">点一段音乐开始</div>
   return (
     <div className="hidden md:block min-w-0 max-w-[280px] w-full">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-bold text-[15px] truncate">{cue.name}{cue.sub ? <span className="text-(--text-3)"> · {cue.sub}</span> : null}</span>
-        <span className="tnum text-[13px] font-bold text-(--text-3) shrink-0">{cue.kind === 'loop' ? '循环' : cue.secs ? `${mmss(pos * cue.secs)} / ${mmss(cue.secs)}` : ''}</span>
+        <span className="font-extrabold text-[15px] truncate">{cue.name}{cue.sub ? <span className="text-(--text-2) font-bold">　{cue.sub}</span> : null}</span>
+        <span className="tnum text-[13px] font-bold text-(--text-2) shrink-0">{cue.kind === 'loop' ? '循环' : cue.secs ? `${mmss(pos * cue.secs)} / ${mmss(cue.secs)}` : ''}</span>
       </div>
       <div className="bar mt-1.5 !h-2.5"><span style={{ width: `${pos * 100}%`, transition: 'none' }} /></div>
     </div>
   )
 }
 
-function MoreTile({ icon, label, onClick }: { icon: FlatName; label: string; onClick: () => void }) {
+function MoreTile({ icon, label, onClick }: { icon: IconName; label: string; onClick: () => void }) {
   return (
-    <button onClick={onClick} className="card card-press h-32 flex flex-col items-center justify-center gap-3 text-(--text)" style={{ '--edge': 'var(--line)' } as CSSProperties}>
-      <Flat name={icon} size={44} /><span className="font-bold text-[17px]">{label}</span>
+    <button onClick={onClick} className="card card-press h-28 px-3 flex flex-col items-center justify-center gap-2.5 text-(--text)">
+      <span className="w-11 h-11 rounded-[12px] bg-blue-50 text-brand-ink grid place-items-center"><Icon name={icon} size={24} strokeWidth={2.25} /></span>
+      <span className="font-extrabold text-[15px] leading-tight text-center">{label}</span>
     </button>
   )
 }
@@ -481,11 +475,12 @@ function MoreTile({ icon, label, onClick }: { icon: FlatName; label: string; onC
 /* ---------------------------------------------------------------- tray sheet */
 function TraySheet({ theme, k, onVisual }: { theme: ThemeMap; k: keyof Tray; onVisual: (v: Visual) => void }) {
   const cues = theme.tray[k] ?? []
-  const visual = k === 'song' ? theme.lyrics && { src: theme.lyrics, title: '歌词' } : k === 'assess' ? theme.patterns && { src: theme.patterns, title: '节奏型' } : undefined
+  const visual: Visual | undefined = k === 'song' ? (theme.lyrics ? { src: theme.lyrics, title: '歌词' } : undefined) : k === 'assess' ? theme.sheets?.[0] : undefined
   const blurb: Partial<Record<keyof Tray, string>> = {
     full: '较长的完整音乐。适合老师直接播放，带孩子体验整个故事。',
     assess: '孩子熟悉每个角色的音乐以后，用来检查他们能不能只靠耳朵分辨和回应。',
     backing: '老师自己带活动时用。',
+    narr: '旁白录音自带音乐。播放时会接替正在放的音乐。',
   }
   return (
     <div className="max-w-3xl mx-auto">
@@ -494,7 +489,7 @@ function TraySheet({ theme, k, onVisual }: { theme: ThemeMap; k: keyof Tray; onV
       {visual && (
         <button onClick={() => onVisual(visual)} className="card card-press mt-4 w-full flex items-center gap-4 p-3 text-left" style={{ '--edge': 'var(--line)' } as CSSProperties}>
           <img src={visual.src} alt="" className="h-20 w-auto rounded-[10px] border-2 border-(--line)" />
-          <span className="font-bold text-[17px]">看{visual.title}</span>
+          <span className="font-extrabold text-[16px]">{visual.title}</span>
           <Icon name="chevronRight" className="ml-auto text-(--text-3)" strokeWidth={3} />
         </button>
       )}
@@ -510,12 +505,12 @@ function TrayRow({ theme, cue }: { theme: ThemeMap; cue: Cue }) {
     <li className={cx('relative card flex items-center gap-4 p-3 pr-5 overflow-hidden', live && 'tile-live', missing && '!border-dashed !bg-(--surface-2)')}>
       <button onClick={() => play(theme, cue)} disabled={missing} aria-label={live ? '停止' : '播放'} aria-pressed={live}
         style={{ '--edge': live ? 'var(--color-brand-dark)' : 'var(--line)' } as CSSProperties}
-        className={cx('shrink-0 w-14 h-14 rounded-full grid place-items-center', missing ? 'border-2 border-dashed border-(--line-dark) text-(--text-3)' : live ? 'btn3d bg-brand text-white' : 'btn2d bg-white text-brand border-2 border-(--line)')}>
-        <Icon name={missing ? 'clock' : live ? 'pause' : 'play'} size={24} />
+        className={cx('shrink-0 w-14 h-14 rounded-full grid place-items-center', missing ? 'border-2 border-dashed border-(--line-dark) text-(--text-3)' : live ? 'btn3d bg-brand text-white' : 'btn2d bg-white text-brand-ink border-2 border-(--line)')}>
+        <Icon name={missing ? 'clock' : live ? 'pause' : 'play'} size={22} />
       </button>
       <div className="min-w-0 flex-1">
-        <div className={cx('font-bold text-[17px]', missing && 'text-(--text-3)')}>{cue.name}</div>
-        <div className="text-[13px] font-bold text-(--text-3)">{[cue.sub, missing ? '待补' : null].filter(Boolean).join(' · ')}</div>
+        <div className={cx('font-extrabold text-[16px]', missing && 'text-(--text-3)')}>{cue.name}</div>
+        <div className="text-[13px] font-bold text-(--text-2)">{[cue.sub, missing ? '待补' : null].filter(Boolean).join(' · ')}</div>
       </div>
       {cue.secs ? <span className="tnum font-bold text-(--text-2)">{live ? `${mmss(pos * cue.secs)} / ` : ''}{mmss(cue.secs)}</span> : null}
       {live && <span className="absolute left-0 bottom-0 h-1.5 bg-brand" style={{ width: `${pos * 100}%` }} />}
@@ -528,13 +523,13 @@ function VisualOverlay({ visual, onClose }: { visual: Visual; onClose: () => voi
   return (
     <div className="fixed inset-0 z-[70] bg-white flex flex-col" role="dialog" aria-modal="true" onClick={onClose}>
       <div className="flex items-center justify-between px-6 h-16 shrink-0">
-        <div className="font-bold text-[19px]">{visual.title}</div>
-        <button onClick={onClose} aria-label="关闭" className="w-12 h-12 rounded-full grid place-items-center text-(--text-3) hover:bg-(--surface-2)"><Icon name="x" strokeWidth={2.5} /></button>
+        <div className="font-extrabold text-[20px]">{visual.title}</div>
+        <button onClick={onClose} aria-label="关闭" className="w-12 h-12 rounded-[12px] grid place-items-center text-(--text-2) hover:bg-(--surface-2)"><Icon name="x" strokeWidth={2.5} /></button>
       </div>
       <div className="flex-1 min-h-0 grid place-items-center p-6 pt-0">
         <img src={visual.src} alt={visual.title} className="max-w-full max-h-full object-contain" draggable={false} />
       </div>
-      <p className="text-center text-[13px] font-bold text-(--text-3) pb-4">点任意位置关闭 · 音乐不会停</p>
+      <p className="text-center text-[13px] font-bold text-(--text-2) pb-4">点任意位置关闭，音乐不会停。</p>
     </div>
   )
 }
