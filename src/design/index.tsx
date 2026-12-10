@@ -92,7 +92,7 @@ export function Pulse({ bars, size, live, beatMs, color, className }:
 }
 
 /* ---------------------------------------------------------------- Brand */
-/** The mark: duration lines (one long, two beats, four short) on the brand tile. Same drawing as the app icon. */
+/** The app icon's drawing: duration lines (one long, two beats, four short) on the brand tile. Not used in the interface; the logo there is the wordmark. */
 export function Mark({ size = 36 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" className="shrink-0">
@@ -105,15 +105,13 @@ export function Mark({ size = 36 }: { size?: number }) {
     </svg>
   )
 }
+/** The logo is type only, on one line: HeartFlow heavy, "for Teachers" regular, both in brand blue. */
 export function Wordmark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg'; stage?: boolean }) {
-  const mark = size === 'lg' ? 48 : size === 'sm' ? 30 : 36
+  const px = size === 'lg' ? 30 : size === 'sm' ? 17 : 18
   return (
-    <span className="inline-flex items-center gap-2.5 select-none whitespace-nowrap leading-none">
-      <Mark size={mark} />
-      <span className="flex flex-col gap-[3px]">
-        <span className="font-black text-(--text) tracking-[-0.01em]" style={{ fontSize: size === 'lg' ? 26 : size === 'sm' ? 16 : 18 }}>HeartFlow</span>
-        <span className="font-bold text-(--text-2)" style={{ fontSize: size === 'lg' ? 14 : 11.5 }}>for Teachers</span>
-      </span>
+    <span className="inline-flex items-baseline gap-[0.26em] select-none whitespace-nowrap text-brand leading-none tracking-[-0.01em]" style={{ fontSize: px }}>
+      <span className="font-black">HeartFlow</span>
+      <span className="font-medium">for Teachers</span>
     </span>
   )
 }

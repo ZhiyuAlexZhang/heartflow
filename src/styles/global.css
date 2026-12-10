@@ -5,6 +5,7 @@
    HeartFlow design tokens, v0.7. One hue.
    Blue is the brand and the only color on anything interactive or playing. Cool greys carry
    the rest. Gold marks 重点. Green and red are status only. The pictures are Xing's art.
+   One exception: the main navigation uses full-color illustrated icons (design/FlatColor.tsx).
    Living reference: #/design. Rationale: docs/HeartFlow-v0.7.md.
    ------------------------------------------------------------------------------------------ */
 @theme static {
@@ -60,8 +61,10 @@
   --color-paper: #FFFFFF;
   --color-paper-2: #F4F7FA;
 
-  --color-side: #FFFFFF;
-  --color-side-hover: var(--color-paper-2);
+  /* the sidebar: a cool grey ground. It separates navigation from the (blue) content, the colored
+     nav icons sit cleanly on it, and the white selected item reads as raised. */
+  --color-side: var(--color-paper-2);
+  --color-side-hover: #E9EEF3;
   --color-side-line: var(--color-line);
 
   /* Nunito carries Latin and numerals; hanzi fall through to the system face (苹方 on iPad and Mac). */

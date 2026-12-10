@@ -4,7 +4,7 @@ Status: built 2026-12-10. Supersedes the design section of v0.5 and adds to v0.6
 
 ## 1. What changed
 
-- **Design system rebuilt around one blue.** The rainbow of unit colors, the illustrated multi-color icons, the clouds and stars, the bouncing 开始 bubble and the display fonts are gone. Living reference: `#/design`.
+- **Design system rebuilt around one blue.** The rainbow of unit colors, the clouds and stars, the bouncing 开始 bubble and the display fonts are gone. The multi-color illustrated icons stay only in the main navigation. Living reference: `#/design`.
 - **December materials are in.** Two new themes (感恩节农场, 秋末的舞曲), nine recordings for the autumn and Halloween themes (eight of them were 待补), the 中秋节 narration recordings, theme covers, and real up and down leaf pictures.
 - **It ships.** Installable, works offline, deploys from GitHub on merge. See `docs/DEPLOY.md`.
 
@@ -32,9 +32,9 @@ Greys are cool, so they sit with the blue instead of next to it.
 
 **Type.** Nunito for Latin and numerals, bundled with the app (no Google Fonts, so it loads offline and in China). Hanzi use the system face: 苹方 on iPad and Mac, 微软雅黑 on Windows. Headings 800, body 15 px / 500 / 1.6, class clock 28 px / 900 with tabular numerals. No tracked-out capitals, no display face.
 
-**The mark.** Duration lines: one long, two beats, four short. It is the notation on Xing's cards (the orange lines under each character) and the content of the 音符的时值 sheet. Same drawing for the app icon, the favicon and the sidebar. `scripts/make-icons.py` redraws the PNGs.
+**The logo and the app icon.** The logo is type only, on one line: HeartFlow heavy, "for Teachers" regular, brand blue. The app icon and favicon need a square drawing, so they use duration lines: one long, two beats, four short. It is the notation on Xing's cards (the orange lines under each character). `scripts/make-icons.py` redraws the PNGs.
 
-**Icons.** One line set, one color, drawn in `src/design/Icon.tsx`. No emoji in the interface.
+**Icons.** Inside pages: one line set, one color, drawn in `src/design/Icon.tsx`. The main navigation is the exception: it keeps the full-color illustrated icons from v0.6 (`src/design/FlatColor.tsx`) with the v0.6 proportions (56 px rows, 36 px icons). The sidebar ground is cool grey (`#F4F7FA`), which separates navigation from the blue content and lets the white selected item read as raised. Alex's calls, Dec 10: the sidebar should not be a single tone, and its ground is grey rather than pale blue. No emoji in the interface.
 
 **Pictures.** Xing's illustrations do the work characters do in the reference. Each theme has a cover cropped from the illustration on its lyric sheet (`import-art.py`, kind `cover`). Characters sit on white discs; the two painted ones (农民, 火鸡) fill their disc.
 

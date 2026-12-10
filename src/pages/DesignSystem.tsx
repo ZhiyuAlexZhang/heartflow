@@ -1,5 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
 import { Bar, Button, Chip, Empty, Icon, Input, Mark, PageTitle, Pulse, Segmented, Stepper, Toggle, Wordmark, cx, type IconName } from '@/design'
+import { FlatColor } from '@/design/FlatColor'
 
 // The living styleguide for v0.7. Everything here is the real component or the real class, so this
 // page cannot drift from the app. The reasoning is in docs/HeartFlow-v0.7.md.
@@ -21,12 +22,12 @@ export default function DesignSystem() {
       <Section title="原则">
         <ul className="space-y-4">
           {[
-            ['只有一个颜色。', '蓝色是品牌，也是唯一用在按钮和“正在播放”上的颜色。主题和角色不分配颜色，画面的色彩来自金幸老师的插画。'],
+            ['交互只用一个颜色。', '蓝色是品牌，也是唯一用在按钮和“正在播放”上的颜色。主题和角色不分配颜色，画面的色彩来自金幸老师的插画和主导航的图标。'],
             ['实心蓝只属于正在播放的那一段。', '上课时一眼就能找到它。没播的是白底，角色的核心音乐是浅蓝底。'],
             ['金色只标“重点”。', '绿色只表示完成和就绪，红色只表示删除。'],
             ['白底，2px 冷灰描边，不用阴影。', '能按的东西下面有 4px 底边，按下去会沉。卡片 16px 圆角，按钮 12 到 16px。'],
             ['一屏一个实心主按钮。', '其余是白底蓝字。按钮写动词，按下去发生什么就写什么。'],
-            ['图标一套线条，一个颜色。', '图标自己不带颜色，也不用表情符号。'],
+            ['页面里的图标一套线条，一个颜色。', '只有左侧主导航用彩色插画图标，让菜单有辨识度。界面里不用表情符号。'],
           ].map(([h, b]) => (
             <li key={h} className="flex gap-3"><span className="mt-[9px] w-2 h-2 rounded-full bg-brand shrink-0" /><div><b className="font-extrabold text-(--text)">{h}</b> <span className="text-(--text-2)">{b}</span></div></li>
           ))}
@@ -36,9 +37,12 @@ export default function DesignSystem() {
       <Section title="标志">
         <div className="card p-6 flex flex-wrap items-center gap-x-10 gap-y-6">
           <Wordmark size="lg" />
-          <div className="flex items-end gap-4"><Mark size={72} /><Mark size={48} /><Mark size={32} /><Mark size={20} /></div>
+          <Wordmark />
+          <div className="rounded-[12px] bg-brand px-5 py-3"><span className="text-white text-[18px] leading-none tracking-[-0.01em]"><b className="font-black">HeartFlow</b> <span className="font-medium">for Teachers</span></span></div>
         </div>
-        <p className="text-(--text-2) mt-3">标志是时值线：一条长的，两条一拍的，四条短的。和教具卡片上角色脚下的橙色线是同一种记法，也是 App 的图标。</p>
+        <p className="text-(--text-2) mt-3">标志只有文字，写在一行里：HeartFlow 用最粗的字重，for Teachers 用常规字重，都是品牌蓝。放在蓝底上时用白色。</p>
+        <div className="card p-6 mt-4 flex items-end gap-4"><Mark size={72} /><Mark size={48} /><Mark size={32} /><Mark size={20} /></div>
+        <p className="text-(--text-2) mt-3">主屏幕图标和浏览器标签页需要一个方形图形，用的是时值线：一条长的，两条一拍的，四条短的。它只出现在 App 图标上，界面里不用。</p>
       </Section>
 
       <Section title="颜色">
@@ -141,6 +145,13 @@ export default function DesignSystem() {
         <div className="card p-5 flex flex-wrap gap-2">
           {ICONS.map(i => <span key={i} title={i} className="w-12 h-12 rounded-[12px] bg-blue-50 text-brand-ink grid place-items-center"><Icon name={i} size={24} strokeWidth={2.25} /></span>)}
         </div>
+      </Section>
+
+      <Section title="主导航的图标">
+        <div className="rounded-[16px] border-2 border-side-line bg-side p-5 flex flex-wrap gap-5">
+          {(['flag', 'book', 'music', 'settings'] as const).map(i => <FlatColor key={i} name={i} size={36} />)}
+        </div>
+        <p className="text-(--text-2) mt-3">彩色、实心、36px，只用在左侧菜单和手机底部导航。</p>
       </Section>
 
       <Section title="空状态">

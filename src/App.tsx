@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { HashRouter, NavLink, Outlet, Route, Routes } from 'react-router-dom'
 import { useRegisterSW } from 'virtual:pwa-register/react'
-import { Button, Icon, ToastProvider, Wordmark, cx, type IconName } from '@/design'
+import { Button, Icon, ToastProvider, Wordmark, cx } from '@/design'
+import { FlatColor, type FlatName } from '@/design/FlatColor'
 import { useAudioUnlock } from '@/audio/useEngine'
 import { APP_VERSION, useOnline } from '@/lib/offline'
 import Home from '@/pages/Home'
@@ -44,8 +45,10 @@ export default function App() {
 
 // The curriculum is home. 教案 (lesson plans) and the objective library stay in the app but out of
 // the main nav until the pilot shows teachers want them; Settings can turn 教案 back on.
-const NAV: Array<{ to: string; zh: string; icon: IconName; end?: boolean; plans?: boolean }> = [
-  { to: '/', zh: '课程', icon: 'route', end: true },
+// The main nav is the one place with full-color illustrated icons (Alex, Dec 2026: the sidebar should
+// not be a single tone). Everything inside a page still uses the one-color line set.
+const NAV: Array<{ to: string; zh: string; icon: FlatName; end?: boolean; plans?: boolean }> = [
+  { to: '/', zh: '课程', icon: 'flag', end: true },
   { to: '/plans', zh: '我的教案', icon: 'book', plans: true },
   { to: '/library/movement', zh: '律动音乐', icon: 'music' },
   { to: '/settings', zh: '设置', icon: 'settings' },
@@ -62,19 +65,19 @@ function Shell() {
   const online = useOnline()
   const nav = NAV.filter(n => !n.plans || showPlans)
   return (
-    <div className="min-h-full md:grid md:grid-cols-[232px_1fr]">
-      <aside className="hidden md:flex flex-col px-4 pt-5 pb-4 border-r-2 border-(--line) bg-white sticky top-0 h-screen">
-        <div className="px-2 pb-7"><Wordmark /></div>
-        <nav className="flex flex-col gap-1" aria-label="主导航">
+    <div className="min-h-full md:grid md:grid-cols-[256px_1fr]">
+      <aside className="hidden md:flex flex-col px-4 pt-6 pb-4 border-r-2 border-side-line bg-side sticky top-0 h-screen">
+        <div className="px-2 pt-1 pb-6"><Wordmark /></div>
+        <nav className="flex flex-col gap-1.5" aria-label="主导航">
           {nav.map(n => (
             <NavLink key={n.to} to={n.to} end={n.end ?? n.to === '/library'}
-              className={({ isActive }) => cx('flex items-center gap-3 h-12 px-3 rounded-[12px] border-2 transition-colors text-[15px] font-extrabold',
-                isActive ? 'bg-blue-50 border-blue-200 text-brand-ink' : 'border-transparent text-(--text-2) hover:bg-(--surface-2) hover:text-(--text)')}>
-              <Icon name={n.icon} size={22} strokeWidth={2.25} />{n.zh}
+              className={({ isActive }) => cx('flex items-center gap-4 h-14 px-3 rounded-[12px] border-2 transition-colors text-[15px] font-extrabold',
+                isActive ? 'bg-white border-blue-200 text-brand shadow-[0_2px_0_var(--color-side-line)]' : 'border-transparent text-(--text-2) hover:bg-side-hover hover:text-(--text)')}>
+              <span className="w-9 h-9 grid place-items-center shrink-0"><FlatColor name={n.icon} size={36} /></span>{n.zh}
             </NavLink>
           ))}
         </nav>
-        <div className="mt-auto px-2 flex items-center justify-between text-[12px] font-bold text-(--text-3)">
+        <div className="mt-auto px-2 flex items-center justify-between text-[12px] font-bold text-(--text-2)">
           <span className="inline-flex items-center gap-1.5">
             <span className={cx('w-2 h-2 rounded-full', online ? 'bg-green' : 'bg-gold-dark')} />{online ? '已联网' : '离线使用中'}
           </span>
@@ -86,19 +89,14 @@ function Shell() {
           <Wordmark size="sm" />
           {!online && <span className="text-[12px] font-bold text-(--text-2) inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-gold-dark" />离线使用中</span>}
         </div>
-        <div className="px-5 md:px-10 py-7 md:py-9 max-w-[1120px] mx-auto"><Outlet /></div>
+        <div className="px-5 md:px-8 py-7 md:py-9 max-w-[1104px] mx-auto"><Outlet /></div>
       </main>
       <nav className="md:hidden fixed inset-x-0 bottom-0 bg-white border-t-2 border-(--line) grid z-40" aria-label="主导航"
         style={{ gridTemplateColumns: `repeat(${nav.length}, minmax(0, 1fr))`, paddingBottom: 'env(safe-area-inset-bottom)' }}>
         {nav.map(n => (
           <NavLink key={n.to} to={n.to} end={n.end ?? n.to === '/library'}
-            className={({ isActive }) => cx('h-16 flex flex-col items-center justify-center gap-1 text-[11px] font-extrabold', isActive ? 'text-brand-ink' : 'text-(--text-3)')}>
-            {({ isActive }) => (
-              <>
-                <span className={cx('w-12 h-8 rounded-[10px] grid place-items-center border-2', isActive ? 'bg-blue-50 border-blue-200' : 'border-transparent')}><Icon name={n.icon} size={22} strokeWidth={2.25} /></span>
-                {n.zh}
-              </>
-            )}
+            className={({ isActive }) => cx('h-16 flex flex-col items-center justify-center gap-1 text-[11px] font-extrabold border-t-[3px] -mt-[2px]', isActive ? 'text-brand-ink border-brand' : 'text-(--text-2) border-transparent')}>
+            <FlatColor name={n.icon} size={28} />{n.zh}
           </NavLink>
         ))}
       </nav>
