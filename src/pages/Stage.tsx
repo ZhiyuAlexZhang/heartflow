@@ -129,7 +129,7 @@ function StageView({ plan }: { plan: Plan }) {
 function TrayTile({ icon, label, onClick }: { icon: 'music' | 'pen' | 'book'; label: string; onClick: () => void }) {
   return (
     <button onClick={onClick} className="card card-press h-32 flex flex-col items-center justify-center gap-3 text-(--text)" style={{ '--edge': 'var(--line)' } as React.CSSProperties}>
-      <Icon name={icon} size={32} strokeWidth={2.25} className="text-brand" /><span className="font-bold text-[17px]">{label}</span>
+      <Icon name={icon} size={32} strokeWidth={2.25} className="text-brand-ink" /><span className="font-bold text-[17px]">{label}</span>
     </button>
   )
 }
@@ -193,7 +193,7 @@ function ActivityStep({ block, stepMusicRef, openStory }: { block: Extract<Block
           <h2 className="text-[28px] shrink-0">{a.title.zh}</h2>
           {a.segments.find(x => x.img)?.img && <Sticker src={a.segments.find(x => x.img)!.img!} size={84} tone="u3" shape="circle" className="ml-2" />}
           <button onClick={openStory} className="bubble left text-left text-[17px] font-semibold text-(--text) max-w-[60ch] truncate" title={a.teachingPoint.zh}>{a.teachingPoint.zh}</button>
-          <button onClick={openStory} className="ml-auto btn2d inline-flex items-center gap-2 h-14 px-6 rounded-[16px] border-2 border-(--line) bg-white text-brand font-bold text-[15px] shrink-0" style={{ '--edge': 'var(--line)' } as React.CSSProperties}><Icon name="book" size={22} strokeWidth={2.5} />故事{block.narration && ' · 旁白'}</button>
+          <button onClick={openStory} className="ml-auto btn2d inline-flex items-center gap-2 h-14 px-6 rounded-[16px] border-2 border-(--line) bg-white text-brand-ink font-bold text-[15px] shrink-0" style={{ '--edge': 'var(--line)' } as React.CSSProperties}><Icon name="book" size={22} strokeWidth={2.5} />故事{block.narration && ' · 旁白'}</button>
         </div>
         <div className="flex-1 min-h-0 grid gap-4" style={{ gridTemplateColumns: `repeat(${Math.min(n, 4)}, minmax(0, 1fr))`, gridAutoRows: n > 4 ? 'minmax(0, 1fr)' : undefined }}>
           {segments.map(s => (
@@ -264,7 +264,7 @@ function ThemeSongStep({ themeId }: { themeId: string }) {
     <div className="h-full grid md:grid-cols-[1fr_1fr] gap-6 items-center">
       <button onClick={() => engine.playBed({ id, file: t.song.file, kind: 'media' }, { toggle: true })} aria-pressed={live}
         style={{ '--edge': live ? 'var(--color-brand-dark)' : 'var(--line)' } as React.CSSProperties}
-        className={cx('card relative h-[min(60vh,420px)] w-full overflow-hidden flex flex-col items-center justify-center gap-4', live ? 'btn3d !bg-brand !border-brand text-white' : 'btn2d text-brand')}>
+        className={cx('card relative h-[min(60vh,420px)] w-full overflow-hidden flex flex-col items-center justify-center gap-4', live ? 'btn3d !bg-brand !border-brand text-white' : 'btn2d text-brand-ink')}>
         <Icon name={live ? 'pause' : 'play'} size={64} />
         <span className="text-[40px] font-bold">《{t.song.name}》</span>
         <span className={cx('text-[15px]', live ? 'text-white/75' : 'text-(--text-3)')}>主题歌 · {t.song.by}</span>
@@ -302,7 +302,7 @@ function StoryBody({ a, narration }: { a: Activity; narration: boolean }) {
           <div key={i} className="flex gap-3">
             {narration && (
               <button disabled={!has} aria-label={has ? '播放旁白' : '还没有录音'} onClick={() => engine.playFore({ id: `narr:${e.narrationId}`, file: narrationFile(e.narrationId), kind: 'media', pausesBed: true }, { toggle: true })}
-                className={cx('shrink-0 w-12 h-12 mt-0.5 rounded-full grid place-items-center border-2 transition-colors', has ? (live ? 'bg-brand text-white border-brand' : 'border-(--line) text-brand hover:bg-(--surface-2)') : 'border-dashed border-(--line) text-(--text-3)')}>
+                className={cx('shrink-0 w-12 h-12 mt-0.5 rounded-full grid place-items-center border-2 transition-colors', has ? (live ? 'bg-brand text-white border-brand' : 'border-(--line) text-brand-ink hover:bg-(--surface-2)') : 'border-dashed border-(--line) text-(--text-3)')}>
                 <Icon name={live ? 'pause' : 'play'} size={16} />
               </button>
             )}

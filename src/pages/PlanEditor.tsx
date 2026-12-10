@@ -89,7 +89,7 @@ export default function PlanEditor() {
           })}
           {!readOnly && (
             <li className="flex flex-col items-center">
-              <button onClick={() => { update(p => ({ ...p, sections: [...p.sections, { id: uid(), title: '新环节', minutes: 5, blocks: [] }] })); setActive(plan.sections.length) }} className="w-[72px] h-[72px] rounded-full border-4 border-dashed border-(--line) grid place-items-center text-(--text-3) hover:border-brand-soft2 hover:text-brand" aria-label="新环节"><Icon name="plus" size={28} strokeWidth={3} /></button>
+              <button onClick={() => { update(p => ({ ...p, sections: [...p.sections, { id: uid(), title: '新环节', minutes: 5, blocks: [] }] })); setActive(plan.sections.length) }} className="w-[72px] h-[72px] rounded-full border-4 border-dashed border-(--line) grid place-items-center text-(--text-3) hover:border-brand-soft2 hover:text-brand-ink" aria-label="新环节"><Icon name="plus" size={28} strokeWidth={3} /></button>
             </li>
           )}
         </ol>
@@ -118,7 +118,7 @@ export default function PlanEditor() {
               </div>
               <div className="card mt-5 overflow-hidden">
                 <BlockList section={sec} readOnly={readOnly} onChange={blocks => setSection(sec.id, x => ({ ...x, blocks }))} />
-                {!readOnly && <button onClick={() => setAdding(sec.id)} className="w-full h-16 flex items-center justify-center gap-2 text-brand font-bold border-t-2 border-dashed border-(--line) hover:bg-(--surface-2)"><Icon name="plus" size={22} strokeWidth={2.5} />添加内容</button>}
+                {!readOnly && <button onClick={() => setAdding(sec.id)} className="w-full h-16 flex items-center justify-center gap-2 text-brand-ink font-bold border-t-2 border-dashed border-(--line) hover:bg-(--surface-2)"><Icon name="plus" size={22} strokeWidth={2.5} />添加内容</button>}
               </div>
               <section className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[15px]">
                 <div><span className="label">教学目标</span><div className="flex flex-wrap gap-2 mt-2">{s.objectives.length === 0 ? <span className="text-(--text-3)">加入活动后自动汇总</span> : s.objectives.map(o => <ObjectiveChip key={o.code} o={o} />)}</div></div>
@@ -184,13 +184,13 @@ function BlockBody({ block, onChange, readOnly }: { block: Block; onChange: (b: 
       return (
         <div>
           {label}
-          <div className="flex items-baseline gap-2 flex-wrap mt-0.5"><Link to={`/library/${a.id}`} className="font-bold text-[17px] text-(--text) hover:text-brand">{a.title.zh}</Link><span className="text-[13px] text-(--text-3)">{a.level} · 建议 {a.minutes} 分钟</span></div>
+          <div className="flex items-baseline gap-2 flex-wrap mt-0.5"><Link to={`/library/${a.id}`} className="font-bold text-[17px] text-(--text) hover:text-brand-ink">{a.title.zh}</Link><span className="text-[13px] text-(--text-3)">{a.level} · 建议 {a.minutes} 分钟</span></div>
           <div className="mt-3 flex flex-wrap gap-2">
             {a.segments.map(seg => {
               const on = block.segmentIds.includes(seg.id)
               return (
                 <button key={seg.id} disabled={readOnly} aria-pressed={on} onClick={() => onChange({ ...block, segmentIds: on ? block.segmentIds.filter(x => x !== seg.id) : a.segments.map(s => s.id).filter(x => x === seg.id || block.segmentIds.includes(x)) })}
-                  className={cx('inline-flex items-center gap-2 h-10 pl-3 pr-4 rounded-full border-2 text-[13px] font-bold transition-colors', on ? 'bg-brand-soft border-brand-soft2 text-brand' : 'bg-white border-(--line) text-(--text-3)')}>
+                  className={cx('inline-flex items-center gap-2 h-10 pl-3 pr-4 rounded-full border-2 text-[13px] font-bold transition-colors', on ? 'bg-brand-soft border-brand-soft2 text-brand-ink' : 'bg-white border-(--line) text-(--text-3)')}>
                   <Pulse bars={seg.bars} size="sm" color={on ? 'var(--color-brand)' : 'var(--color-line-dark)'} />{seg.name.zh}
                 </button>
               )

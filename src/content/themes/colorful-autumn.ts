@@ -7,14 +7,14 @@ const I = (f: string) => `img/colorful-autumn/${f}`
 const L2 = (id: string) => `audio/autumn-story/${id}.m4a`
 
 export const COLORFUL_AUTUMN: ThemeMap = {
-  id: 'colorful-autumn', level: 'L3', title: '五彩秋天', en: 'Colorful Autumn', color: 'u1',
+  id: 'colorful-autumn', level: 'L3', title: '五彩秋天', en: 'Colorful Autumn', cover: I('cover.jpg'),
   goal: '四种基本时值 → 乐句与 Anapest → 旋律方向',
   pages: [
     {
       id: 'movement', title: '孩子们的秋日律动', en: "Children's Autumn Movement",
       target: '复习 4/4 中四种基本时值',
       hubs: [{
-        id: 'children', name: '五彩秋天', en: 'Theme Song', color: 'u4', art: I('sun-art.png'),
+        id: 'children', name: '五彩秋天', en: 'Theme Song', art: I('sun-art.png'),
         center: { id: 'song-vocal', name: '《五彩秋天》', sub: '人声演唱版', file: A('song-vocal'), secs: 79.3, kind: 'once' },
         cues: [
           { id: 'stretch', name: '伸懒腰', sub: 'Whole note', file: A('stretch'), secs: 24, kind: 'loop', art: I('stretch.png'), card: I('card-stretch.jpg') },
@@ -29,8 +29,8 @@ export const COLORFUL_AUTUMN: ThemeMap = {
       id: 'phrase', title: '秋叶的乐句和大自然的节奏', en: 'Rhythm & Phrase of Autumn',
       target: '乐句 + Anapest 短短长',
       hubs: [{
-        id: 'phrase', name: '秋叶的乐句', en: 'Musical Phrase', color: 'u1', art: 'img/autumn-story/leaf.png',
-        center: { id: 'phrase', name: '秋叶画乐句', sub: '带唱 · 引导孩子画乐句', file: A('phrase'), secs: 49.8, kind: 'once' },
+        id: 'phrase', name: '秋叶的乐句', en: 'Musical Phrase', art: 'img/autumn-story/leaf.png',
+        center: { id: 'phrase', name: '秋叶画乐句', sub: '带唱 · 引导孩子画乐句', file: A('phrase'), secs: 49.8, kind: 'once', card: I('phrase-sheet.jpg') },
         cues: [
           { id: 'sun', name: '太阳', sub: '一个全音符', file: A('sun'), secs: 22.5, kind: 'loop', art: I('sun-art.png'), card: I('card-sun.jpg') },
           { id: 'wind', name: '风', sub: '两个二分音符', file: A('wind'), secs: 18.8, kind: 'loop', card: I('card-wind.jpg') },
@@ -49,13 +49,13 @@ export const COLORFUL_AUTUMN: ThemeMap = {
       id: 'where', title: '叶子去哪里了？', en: 'Where Did the Leaves Go?',
       target: '旋律方向：往上还是往下？',
       hubs: [{
-        id: 'where', name: '叶子去哪里了', en: 'Up or down?', color: 'u6', art: I('leaves-down.png'),
-        center: { id: 'where', name: '叶子往哪里飘', file: A('where'), secs: 30.3, kind: 'once' },
+        id: 'where', name: '叶子去哪里了', en: 'Up or down?', art: I('leaves-down.png'),
+        center: { id: 'where', name: '叶子往哪里飘', file: A('where'), secs: 30.3, kind: 'once', card: I('where-sheet.jpg') },
         cues: [
-          { id: 'up-4', name: '四片叶子向上', file: A('up-4'), secs: 19.8, kind: 'loop', art: I('leaves-down.png'), flip: true, count: 4 },
-          { id: 'down-4', name: '四片叶子向下', file: A('down-4'), secs: 18.6, kind: 'loop', art: I('leaves-down.png'), count: 4 },
-          { id: 'up-8', name: '八片叶子向上', file: A('up-8'), secs: 19.2, kind: 'loop', art: I('leaves-down.png'), flip: true, count: 8 },
-          { id: 'down-8', name: '八片叶子向下', file: A('down-8'), secs: 18.6, kind: 'loop', art: I('leaves-down.png'), count: 8 },
+          { id: 'up-4', name: '四片叶子向上', file: A('up-4'), secs: 19.8, kind: 'loop', art: I('leaves-up-4.png'), count: 4 },
+          { id: 'down-4', name: '四片叶子向下', file: A('down-4'), secs: 18.6, kind: 'loop', art: I('leaves-down-4.png'), count: 4 },
+          { id: 'up-8', name: '八片叶子向上', file: A('up-8'), secs: 19.2, kind: 'loop', art: I('leaves-up-8.png'), count: 8 },
+          { id: 'down-8', name: '八片叶子向下', file: A('down-8'), secs: 18.6, kind: 'loop', art: I('leaves-down-8.png'), count: 8 },
         ],
       }],
     },
@@ -78,5 +78,5 @@ export const COLORFUL_AUTUMN: ThemeMap = {
     ],
   },
   lyrics: I('lyrics.jpg'),
-  patterns: I('rhythm.jpg'),
+  sheets: [{ title: '秋天的节奏', src: I('rhythm.jpg') }, { title: '叶子去哪里了', src: I('where-sheet.jpg') }],
 }

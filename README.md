@@ -1,8 +1,12 @@
-# HeartFlow for Teachers (v0.6)
+# HeartFlow for Teachers (v0.7)
 
-The teacher-side HeartFlow product, in one web app that runs on a laptop and on an iPad.
+The teacher-side HeartFlow product: one web app that installs on an iPad or a laptop, works offline, and plays Xing's curriculum in class.
 
-v0.6 (branch `mind-map`) follows Xing's APP清单 docs: home is the curriculum path (Level 2 / Level 3, one unit band per theme), and class mode is a Musical Mind Map where the teacher plays any character's music in any order. See `docs/HeartFlow-v0.6.md`. The v0.5 lesson-plan editor and library are still here; Settings can show 我的教案 again.
+- Home is the curriculum (Level 2 / Level 3, one unit per theme). Class mode is a Musical Mind Map: the teacher plays any character's music in any order. See `docs/HeartFlow-v0.6.md`.
+- v0.7 rebuilt the design system around one blue, imported the December materials (感恩节农场, 秋末的舞曲 and the 补充内容), and made the app installable and deployable. See `docs/HeartFlow-v0.7.md`.
+- Releasing is a merge into `main`. See `docs/DEPLOY.md`.
+
+The v0.5 lesson-plan editor and library are still here; Settings can show 我的教案 again.
 
 ## Run it
 
@@ -10,10 +14,11 @@ v0.6 (branch `mind-map`) follows Xing's APP清单 docs: home is the curriculum p
 npm install          # once
 npm run dev          # http://localhost:5173 (also reachable from an iPad on the same Wi-Fi via this Mac's IP)
 npm run build        # production build in dist/
-npm run preview      # serve dist/ on http://localhost:4173
+npm run preview      # serve dist/ on http://localhost:4173 (the service worker only runs here and in production, not in dev)
+npm run check        # every audio file and picture the curriculum points at exists
 ```
 
-Audio and art live in `public/audio` and `public/img` (copied from `prototype/`). Narration recordings go in `public/audio/narration/<id>.mp3`; see `docs/HeartFlow-v0.5.md` for the naming table. The app checks which exist at load and shows ▶ only for those.
+Audio and art live in `public/audio` and `public/img`. They are generated from Xing's materials folder by the two import scripts below; do not edit them by hand.
 
 Routes (hash-based so the build runs from any static folder):
 
@@ -33,25 +38,27 @@ Routes (hash-based so the build runs from any static folder):
 
 ```
 src/
-  content/     HeartFlow-owned content: types, objectives taxonomy, Mid-Autumn theme, movement tracks
-  plans/       teacher-owned plans: types, localStorage repo, templates, Build-My-Class summary
-  audio/       Web Audio engine (ported from the prototype) + React hooks
-  design/      tokens are in styles/global.css; components (Button, Chip, Pulse, Sheet, ...) here
-  pages/       Home, Library, ActivityDetail, Movement, PlanEditor, Stage, DesignSystem
-docs/          PRD v0.5, engine port spec
-scripts/       screenshots.mjs: visual check of every route
+  content/     HeartFlow-owned content: the mind-map model, one file per theme, the v0.5 library
+  plans/       teacher-owned plans (v0.5): types, localStorage repo, templates
+  audio/       Web Audio engine + React hooks
+  design/      components (Button, Segmented, Icon, Mark, Sheet, ...); tokens are in styles/global.css
+  lib/         offline.ts: audio cache, downloads, install state
+  pages/       Path (课程), MapStage (上课), Movement, Settings, DesignSystem, and the v0.5 pages
+docs/          v0.5 / v0.6 / v0.7 notes, DEPLOY.md, the GitHub Pages workflow (github-pages-deploy.yml), engine port spec
+scripts/       import-audio.py, import-art.py, make-icons.py, check-content.mjs, screenshot scripts
 ```
 
-Stack: Vite, React 19, TypeScript, Tailwind v4, react-router (hash), dnd-kit. Design tokens live in `src/styles/global.css` (`@theme`), components in `src/design/`, and the living styleguide at `#/design`. No backend yet: plans persist in `localStorage`; `PlanRepo` and `ContentRepo` are the two interfaces to back with Supabase when accounts arrive.
+Stack: Vite, React 19, TypeScript, Tailwind v4, react-router (hash), dnd-kit, vite-plugin-pwa. Design tokens live in `src/styles/global.css` (`@theme`), components in `src/design/`, and the living styleguide at `#/design`. No backend yet: settings and plans persist in `localStorage`; `PlanRepo` and `ContentRepo` are the two interfaces to back with Supabase when accounts arrive.
 
 ## Keyboard / clicker in class mode
 
 Space, B or `.` pause and resume (a Bluetooth presentation clicker sends these). ← → or Page Up / Page Down step through the current character's music. `[` `]` switch character (or page on single-character pages). Number keys pick a character. Esc closes a drawer. In the v0.5 plan stage, `[` `]` move between steps.
 
-## Adding content (v0.6)
+## Adding content
 
 - Xing's materials: run `python3 scripts/import-audio.py` and `python3 scripts/import-art.py` from this folder. They read `../HeartFlow Music and Movement` and write `public/audio/<theme>/` and `public/img/<theme>/`.
-- A new theme: add its files to both scripts, write `src/content/themes/<theme>.ts` (types in `src/content/map-types.ts`), and list it in `src/content/maps.ts` in teaching order.
+- A new theme: add its files to both scripts, write `src/content/themes/<theme>.ts` (types in `src/content/map-types.ts`), and list it in `src/content/maps.ts` in teaching order. Give it a `cover` (kind `cover` in `import-art.py`: a box on the lyric sheet's illustration).
+- A recording that was 待补: add the file to `import-audio.py`, run it, and add `file` and `secs` to the cue. `npm run check` tells you if a name is wrong.
 - Visual check: `npm run build && npx vite preview --port 4173 &` then `node scripts/shots-map.mjs shots`.
 
 ## Adding content (v0.5 library)

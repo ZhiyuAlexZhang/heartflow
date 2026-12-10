@@ -6,15 +6,16 @@ const A = (id: string) => `audio/autumn-story/${id}.m4a`
 const I = (f: string) => `img/autumn-story/${f}`
 
 export const AUTUMN_STORY: ThemeMap = {
-  id: 'autumn-story', level: 'L2', title: '秋天的故事', en: 'Autumn Story', color: 'u4',
+  id: 'autumn-story', level: 'L2', title: '秋天的故事', en: 'Autumn Story', cover: I('cover.jpg'),
   goal: '短短长乐句 · 三个角色的律动与听辨',
   pages: [{
     id: 'main', title: '秋天的故事', en: 'Autumn Story',
     hubs: [
       {
-        id: 'leaf', name: '秋叶', en: 'Leaf', color: 'u4', art: I('leaf.png'),
+        id: 'leaf', name: '秋叶', en: 'Leaf', art: I('leaf.png'),
         center: { id: 'leaf-fall', name: '树叶落下来', sub: '核心音乐', file: A('leaf-fall'), secs: 33.6, kind: 'loop', key: true },
         cues: [
+          { id: 'leaf-fall-strings', name: '树叶落下来', sub: '弦乐版', file: A('leaf-fall-strings'), secs: 33.6, kind: 'loop' },
           { id: 'leaf-phrase', name: '秋叶的短短长乐句', sub: '乐句', file: A('leaf-phrase'), secs: 40.8, kind: 'loop', card: I('card-leaf-phrase.jpg') },
           { id: 'leaf-spin', name: '秋叶旋转', file: A('leaf-spin'), secs: 38.4, kind: 'loop' },
           { id: 'leaf-shiver', name: '树叶颤抖', file: A('leaf-shiver'), secs: 21.6, kind: 'loop' },
@@ -24,17 +25,17 @@ export const AUTUMN_STORY: ThemeMap = {
         ],
       },
       {
-        id: 'squirrel', name: '松鼠', en: 'Squirrel', color: 'u5', art: I('squirrel.png'),
+        id: 'squirrel', name: '松鼠', en: 'Squirrel', art: I('squirrel.png'),
         center: { id: 'squirrel-jump', name: '小松鼠跳', sub: '核心音乐', file: A('squirrel-jump'), secs: 31.2, kind: 'loop', key: true },
         cues: [
           { id: 'squirrel-tail', name: '小松鼠摇尾巴', file: A('squirrel-tail'), secs: 16.8, kind: 'loop' },
           { id: 'squirrel-phrase', name: '跳到这儿又跳到那儿', sub: '乐句', file: A('squirrel-phrase'), secs: 19.2, kind: 'loop', card: I('card-squirrel-phrase.jpg') },
-          { id: 'squirrel-dig', name: '小松鼠扒土', kind: 'shot' },
-          { id: 'squirrel-cover', name: '小松鼠把土盖上', kind: 'shot' },
+          { id: 'squirrel-dig', name: '小松鼠扒土', file: A('squirrel-dig'), secs: 12.4, kind: 'shot' },
+          { id: 'squirrel-cover', name: '小松鼠把土盖上', file: A('squirrel-cover'), secs: 11.4, kind: 'shot' },
         ],
       },
       {
-        id: 'bear', name: '大熊', en: 'Bear', color: 'u6', art: I('bear.png'),
+        id: 'bear', name: '大熊', en: 'Bear', art: I('bear.png'),
         center: { id: 'bear-walk', name: '大熊走路', sub: '核心音乐', file: A('bear-walk'), secs: 19.2, kind: 'loop', key: true },
         cues: [
           { id: 'bear-phrase', name: '走到这儿又走到那儿', sub: '乐句', file: A('bear-phrase'), secs: 38.4, kind: 'loop', card: I('card-bear-phrase.jpg') },
@@ -59,4 +60,5 @@ export const AUTUMN_STORY: ThemeMap = {
     ],
   },
   lyrics: I('lyrics.jpg'),
+  sheets: [{ title: '秋天的乐句', src: I('phrases.jpg') }],
 }

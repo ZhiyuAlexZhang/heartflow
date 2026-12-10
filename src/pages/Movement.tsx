@@ -37,7 +37,7 @@ export function TrackList({ tracks, stage, selectable, selected, onToggleSelect 
             <button aria-pressed={live} aria-label={`${live ? '停止' : '播放'} ${t.name.zh}`}
               onClick={() => engine.playBed({ id: `lib:${t.id}`, file: t.file, kind: 'media', loop: true, rate: true }, { toggle: true })}
               style={{ '--edge': live ? 'var(--color-brand-dark)' : 'var(--line)' } as React.CSSProperties}
-              className={cx('shrink-0 w-14 h-14 rounded-full grid place-items-center', live ? 'btn3d bg-brand text-white' : 'btn2d bg-white text-brand border-2 border-(--line)')}>
+              className={cx('shrink-0 w-14 h-14 rounded-full grid place-items-center', live ? 'btn3d bg-brand text-white' : 'btn2d bg-white text-brand-ink border-2 border-(--line)')}>
               <Icon name={live ? 'stop' : 'play'} size={24} />
             </button>
             <div className="min-w-0 flex-1">
@@ -82,9 +82,9 @@ export function TempoPanel() {
         {es.tapCount > 0 && es.tapCount < 3 ? `再点 ${3 - es.tapCount} 下` : es.tapBpm ? `你点的是 ${Math.round(es.tapBpm)} BPM` : '连续点三下以上'}
       </div>
       <div className="mt-5">
-        <div className="flex items-center justify-between text-[13px] font-bold text-(--text-2) mb-2"><span>速度</span><span className="tnum text-brand">{pct}%</span></div>
+        <div className="flex items-center justify-between text-[13px] font-bold text-(--text-2) mb-2"><span>速度</span><span className="tnum text-brand-ink">{pct}%</span></div>
         <input type="range" min={60} max={150} value={pct} onChange={e => engine.setRate(Number(e.target.value) / 100)} className="w-full h-2" aria-label="速度" />
-        <div className="flex justify-between text-[13px] text-(--text-3) mt-1"><span>慢</span><button className="text-brand font-bold" onClick={() => engine.setRate(1, true)}>原速</button><span>快</span></div>
+        <div className="flex justify-between text-[13px] text-(--text-3) mt-1"><span>慢</span><button className="text-brand-ink font-bold" onClick={() => engine.setRate(1, true)}>原速</button><span>快</span></div>
       </div>
     </div>
   )

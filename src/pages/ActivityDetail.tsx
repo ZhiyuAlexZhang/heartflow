@@ -38,7 +38,7 @@ function Detail({ a }: { a: Activity }) {
 
   return (
     <>
-      <Link to="/library" className="inline-flex items-center gap-1.5 text-[13px] text-(--text-3) hover:text-brand mb-6"><Icon name="arrowLeft" size={18} strokeWidth={2.5} />素材库</Link>
+      <Link to="/library" className="inline-flex items-center gap-1.5 text-[13px] text-(--text-3) hover:text-brand-ink mb-6"><Icon name="arrowLeft" size={18} strokeWidth={2.5} />素材库</Link>
       <div className="lg:grid lg:grid-cols-[1fr_368px] lg:gap-12 items-start">
         <div className="min-w-0 max-w-[600px]">
           <div className="text-(--text-2)">{theme?.title.zh} · {a.level} · 建议 {a.minutes} 分钟</div>
@@ -84,7 +84,7 @@ function Detail({ a }: { a: Activity }) {
               return (
                 <div key={i} className="flex gap-4">
                   <button disabled={!has} aria-label={has ? '播放旁白' : '还没有录音'} onClick={() => engine.playFore({ id: `narr:${e.narrationId}`, file: narrationFile(e.narrationId), kind: 'media', pausesBed: true }, { toggle: true })}
-                    className={cx('shrink-0 w-10 h-10 mt-0.5 rounded-full grid place-items-center border-2 transition-colors', has ? (live ? 'bg-brand border-brand text-white' : 'border-(--line) text-brand hover:bg-(--surface-2)') : 'border-dashed border-(--line) text-(--text-3)')}>
+                    className={cx('shrink-0 w-10 h-10 mt-0.5 rounded-full grid place-items-center border-2 transition-colors', has ? (live ? 'bg-brand border-brand text-white' : 'border-(--line) text-brand-ink hover:bg-(--surface-2)') : 'border-dashed border-(--line) text-(--text-3)')}>
                     <Icon name={live ? 'pause' : 'play'} size={14} />
                   </button>
                   <p className="leading-relaxed text-[17px]">{e.text}</p>
@@ -134,9 +134,9 @@ export function SegmentCard({ name, sub, img, glyph, bars, live, dim, missing, o
       className={cx('card card-press relative flex flex-col items-center gap-2 overflow-hidden text-center min-h-0 disabled:opacity-50 transition-[opacity,transform] duration-200',
         big ? 'p-6 h-full' : 'p-4', live && 'tile-live !border-brand !border-4', dim && 'opacity-60')}>
       <div className={cx('w-full flex-1 min-h-0 flex items-center justify-center rounded-[16px] p-4', big ? '' : 'h-32', live ? 'bg-white/70' : 'bg-warm')}>
-        {img ? <img src={img} alt="" className="h-full w-auto max-w-full object-contain drop-shadow-[0_6px_0_rgba(0,0,0,0.08)]" /> : <span className={cx('font-display font-bold leading-none', live ? 'text-brand' : 'text-(--text-2)', big ? 'text-[clamp(80px,14vw,200px)]' : 'text-6xl')}>{glyph ?? '♪'}</span>}
+        {img ? <img src={img} alt="" className="h-full w-auto max-w-full object-contain drop-shadow-[0_6px_0_rgba(0,0,0,0.08)]" /> : <span className={cx('font-display font-bold leading-none', live ? 'text-brand-ink' : 'text-(--text-2)', big ? 'text-[clamp(80px,14vw,200px)]' : 'text-6xl')}>{glyph ?? '♪'}</span>}
       </div>
-      <div className={cx('font-bold leading-none', big ? 'text-[clamp(24px,3vw,40px)]' : 'text-[17px]', live && 'text-brand')}>{name}</div>
+      <div className={cx('font-bold leading-none', big ? 'text-[clamp(24px,3vw,40px)]' : 'text-[17px]', live && 'text-brand-ink')}>{name}</div>
       {sub && <div className="text-[13px] text-(--text-3)">{sub}</div>}
       <Pulse bars={bars} size={big ? 'lg' : undefined} live={live} color={live ? 'var(--color-brand)' : 'var(--color-ink)'} />
       {missing && <div className="text-[13px] text-(--text-3)">音频未加载</div>}
