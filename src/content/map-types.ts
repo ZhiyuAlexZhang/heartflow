@@ -63,6 +63,8 @@ export interface Hub {
 export interface MapPage {
   id: string
   title: string
+  /** at most five characters, for the label under the page's circle on the curriculum table */
+  short?: string
   en?: string
   /** Musical Target, one line */
   target?: string

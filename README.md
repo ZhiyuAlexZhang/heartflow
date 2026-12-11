@@ -2,7 +2,7 @@
 
 The teacher-side HeartFlow product: one web app that installs on an iPad or a laptop, works offline, and plays Xing's curriculum in class.
 
-- Home is the curriculum (Level 2 / Level 3, one unit per theme). Class mode is a Musical Mind Map: the teacher plays any character's music in any order. See `docs/HeartFlow-v0.6.md`.
+- Home is the curriculum (Level 2 / Level 3, one table row per theme). Class mode is a Musical Mind Map: the teacher plays any character's music in any order. See `docs/HeartFlow-v0.6.md`.
 - v0.7 rebuilt the design system around one blue, imported the December materials (感恩节农场, 秋末的舞曲 and the 补充内容), and made the app installable and deployable. See `docs/HeartFlow-v0.7.md`.
 - Releasing is a merge into `main`. See `docs/DEPLOY.md`.
 
@@ -24,7 +24,7 @@ Routes (hash-based so the build runs from any static folder):
 
 | route | what |
 |---|---|
-| `#/` | 课程: the curriculum path, `?level=L2` or `L3` |
+| `#/` | 课程: the curriculum table, `?level=L2` or `L3` |
 | `#/t/:themeId` | 上课: the mind map for a theme, `?page=&hub=&tray=` |
 | `#/plans` | 我的教案: plans plus templates (v0.5) |
 | `#/plans/:id` | 教案 editor |

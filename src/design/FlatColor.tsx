@@ -22,7 +22,7 @@ export function FlatColor({ name, size = 40, mono, tone = 'color', ...rest }: { 
     </svg>
   )
 }
-const BLUE = Object.fromEntries(Object.keys(C).map(k => [k, k === 'white' ? '#FFFFFF' : k === 'cream' ? '#EEF7FE' : k === 'ink' ? '#0A3B60' : k === 'brown' ? '#0D6AAB' : k === 'greyLight' ? '#AEDBFA' : k === 'grey' ? '#79C4F6' : k.endsWith('Light') ? '#AEDBFA' : k.endsWith('Dark') ? '#1283D1' : '#1899EE'])) as typeof C
+const BLUE = Object.fromEntries(Object.keys(C).map(k => [k, k === 'white' ? '#FFFFFF' : k === 'cream' ? '#EDF8FE' : k === 'ink' ? '#0A3B60' : k === 'brown' ? '#0E73A8' : k === 'greyLight' ? '#A6DEFB' : k === 'grey' ? '#6FCBF8' : k.endsWith('Light') ? '#A6DEFB' : k.endsWith('Dark') ? '#1899D6' : '#1CB0F6'])) as typeof C
 const WHITE = Object.fromEntries(Object.keys(C).map(k => [k, k.endsWith('Light') ? 'rgba(255,255,255,0.75)' : k.endsWith('Dark') ? 'rgba(255,255,255,0.45)' : k === 'ink' || k === 'brown' ? 'rgba(0,0,0,0.25)' : '#FFFFFF'])) as typeof C
 const MONO = Object.fromEntries(Object.keys(C).map(k => [k, k.endsWith('Light') ? '#D6D6D6' : k.endsWith('Dark') ? '#9A9A9A' : k === 'white' ? '#FFFFFF' : k === 'cream' ? '#F0F0F0' : '#BDBDBD'])) as typeof C
 

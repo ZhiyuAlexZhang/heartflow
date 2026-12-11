@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { HashRouter, NavLink, Outlet, Route, Routes } from 'react-router-dom'
+import { HashRouter, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { useRegisterSW } from 'virtual:pwa-register/react'
 import { Button, Icon, ToastProvider, Wordmark, cx } from '@/design'
 import { FlatColor, type FlatName } from '@/design/FlatColor'
@@ -64,9 +64,11 @@ function Shell() {
   const showPlans = useShowPlans()
   const online = useOnline()
   const nav = NAV.filter(n => !n.plans || showPlans)
+  // 课程 lays out its own columns (main + a rail that runs the full height), so it gets the full width.
+  const wide = useLocation().pathname === '/'
   return (
     <div className="min-h-full md:grid md:grid-cols-[256px_1fr]">
-      <aside className="hidden md:flex flex-col px-4 pt-6 pb-4 border-r-2 border-side-line bg-side sticky top-0 h-screen">
+      <aside className="hidden md:flex flex-col px-4 pt-6 pb-4 border-r-2 border-side-line bg-side sticky top-0 h-dvh">
         <div className="px-2 pt-1 pb-6"><Wordmark /></div>
         <nav className="flex flex-col gap-1.5" aria-label="主导航">
           {nav.map(n => (
@@ -84,12 +86,12 @@ function Shell() {
           <span className="tnum">v{APP_VERSION}</span>
         </div>
       </aside>
-      <main className="min-w-0 pb-28 md:pb-16">
+      <main className={cx('min-w-0 pb-28', wide ? 'md:pb-0' : 'md:pb-16')}>
         <div className="md:hidden flex items-center justify-between px-5 h-16 border-b-2 border-(--line) bg-white">
           <Wordmark size="sm" />
           {!online && <span className="text-[12px] font-bold text-(--text-2) inline-flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-gold-dark" />离线使用中</span>}
         </div>
-        <div className="px-5 md:px-8 py-7 md:py-9 max-w-[1104px] mx-auto"><Outlet /></div>
+        <div className={cx('px-5 md:px-8 py-7 md:py-9', !wide && 'max-w-[1104px] mx-auto')}><Outlet /></div>
       </main>
       <nav className="md:hidden fixed inset-x-0 bottom-0 bg-white border-t-2 border-(--line) grid z-40" aria-label="主导航"
         style={{ gridTemplateColumns: `repeat(${nav.length}, minmax(0, 1fr))`, paddingBottom: 'env(safe-area-inset-bottom)' }}>

@@ -3,25 +3,25 @@
 
 /* ------------------------------------------------------------------------------------------
    HeartFlow design tokens, v0.7. One hue.
-   Blue is the brand and the only color on anything interactive or playing. Cool greys carry
+   Blue is the brand and the only color on anything interactive or playing. Neutral greys carry
    the rest. Gold marks 重点. Green and red are status only. The pictures are Xing's art.
    One exception: the main navigation uses full-color illustrated icons (design/FlatColor.tsx).
    Living reference: #/design. Rationale: docs/HeartFlow-v0.7.md.
    ------------------------------------------------------------------------------------------ */
 @theme static {
   /* blue ramp */
-  --color-blue-50: #EEF7FE;
-  --color-blue-100: #D9EEFD;
-  --color-blue-200: #AEDBFA;
-  --color-blue-300: #79C4F6;
-  --color-blue-500: #1899EE;
-  --color-blue-600: #1283D1;
-  --color-blue-700: #0D6AAB;
+  --color-blue-50: #EDF8FE;
+  --color-blue-100: #D6F0FD;
+  --color-blue-200: #A6DEFB;
+  --color-blue-300: #6FCBF8;
+  --color-blue-500: #1CB0F6;
+  --color-blue-600: #1899D6;
+  --color-blue-700: #0E73A8;
   --color-blue-900: #0A3B60;
 
   /* roles (kept as names so components never mention a step of the ramp) */
   --color-brand: var(--color-blue-500);
-  --color-brand-hover: #2AA3F2;
+  --color-brand-hover: #3DBCF7;
   --color-brand-dark: var(--color-blue-600);
   --color-brand-ink: var(--color-blue-700);
   --color-brand-soft: var(--color-blue-50);
@@ -52,19 +52,19 @@
   --color-note-stripe: var(--color-gold);
   --color-warm: var(--color-blue-50);
 
-  /* cool greys */
-  --color-ink: #22313F;
-  --color-ink-2: #56687A;
-  --color-ink-3: #8D9CAB;
-  --color-line: #E2E8EE;
-  --color-line-dark: #C8D2DC;
+  /* neutral greys */
+  --color-ink: #3C3C3C;
+  --color-ink-2: #6B6B6B;
+  --color-ink-3: #A3A3A3;
+  --color-line: #E5E5E5;
+  --color-line-dark: #CFCFCF;
   --color-paper: #FFFFFF;
-  --color-paper-2: #F4F7FA;
+  --color-paper-2: #F7F7F7;
 
-  /* the sidebar: a cool grey ground. It separates navigation from the (blue) content, the colored
+  /* the sidebar: a light grey ground. It separates navigation from the content, the colored
      nav icons sit cleanly on it, and the white selected item reads as raised. */
   --color-side: var(--color-paper-2);
-  --color-side-hover: #E9EEF3;
+  --color-side-hover: #EDEDED;
   --color-side-line: var(--color-line);
 
   /* Nunito carries Latin and numerals; hanzi fall through to the system face (苹方 on iPad and Mac). */
@@ -154,27 +154,40 @@
   .note { background: var(--color-note); border-left: 4px solid var(--color-note-stripe); border-radius: 12px; padding: 12px 16px; }
 
   /* ---------------------------------------------------------------- curriculum (home) */
-  /* A theme: cover, title, and the track of its characters. */
-  .unit { border: 2px solid var(--line); border-radius: 20px; background: #fff; overflow: hidden; }
-  .unit.is-current { border-color: var(--color-blue-200); box-shadow: 0 4px 0 var(--color-blue-200); }
-  .unit-head { display: flex; align-items: center; gap: 16px; padding: 16px 20px 16px 16px; }
-  .unit.is-current .unit-head { background: var(--color-brand); color: #fff; }
-  .unit.is-current .unit-head h2 { color: #fff; }
-  .unit-cover { width: 104px; height: 78px; border-radius: 12px; object-fit: cover; background: var(--color-blue-50); flex: none; border: 2px solid var(--line); }
-  .unit.is-current .unit-cover { border-color: rgba(255, 255, 255, 0.55); }
+  /* One table: a header row and one row per theme. Every row uses the same two columns, so
+     covers, titles and characters line up down the page. */
+  .tbl { border: 2px solid var(--line); border-radius: 16px; background: #fff; overflow: hidden; }
+  .tbl-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 16px; row-gap: 12px; align-items: center; padding: 14px 20px; }
+  .tbl-row + .tbl-row { border-top: 2px solid var(--line); }
+  .tbl-head { padding-top: 0; padding-bottom: 0; height: 44px; font-size: 13px; font-weight: 700; color: var(--text-2); display: none; }
+  @media (min-width: 960px) {
+    /* theme (flexible) | characters (fixed: five cells) */
+    .tbl-row { grid-template-columns: minmax(0, 1fr) 336px; }
+    .tbl-head { display: grid; }
+  }
 
-  /* The track: discs joined by a rail. Order is the order Xing introduces the characters. */
-  .track { position: relative; display: flex; gap: 4px; padding: 20px 12px 16px; margin: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
-  .track::-webkit-scrollbar { display: none; }
-  .track > li { position: relative; flex: 1 0 96px; display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 96px; }
-  .track > li + li::before { content: ""; position: absolute; top: 34px; right: 50%; width: calc(100% + 4px); height: 4px; border-radius: 2px; background: var(--color-blue-100); }
-  .disc { position: relative; z-index: 1; width: 72px; height: 72px; border-radius: 999px; display: grid; place-items: center; overflow: hidden; background: #fff; border: 3px solid var(--color-blue-200); box-shadow: 0 5px 0 var(--color-blue-200); transition: transform 60ms ease, box-shadow 60ms ease, border-color 120ms ease; }
-  .disc:hover { border-color: var(--color-blue-300); }
-  .disc:active { transform: translateY(5px); box-shadow: 0 0 0 var(--color-blue-200); }
-  .disc.is-solid { background: var(--color-brand); border-color: var(--color-brand); box-shadow: 0 5px 0 var(--color-brand-dark); color: #fff; }
-  .disc.is-solid:active { box-shadow: 0 0 0 var(--color-brand-dark); }
-  .disc > img { width: 76%; height: 76%; object-fit: contain; }
-  .disc > img.is-fill { width: 100%; height: 100%; object-fit: cover; }
+  /* The whole row opens its theme: the title link is stretched over the row. The character
+     circles sit above it and open their own page, so a row has two kinds of target and no arrow. */
+  .row-link::after { content: ""; position: absolute; inset: 0; }
+  .row-link:focus-visible { outline: none; }
+  .row-link:focus-visible::after { outline: 3px solid var(--color-blue-300); outline-offset: -3px; }
+  .tbl-row:has(> .row-link:hover) { background: var(--color-paper-2); }
+  .tbl-row:has(> .row-link:active) { background: var(--color-side-hover); }
+  .tbl-row > .dots { position: relative; z-index: 1; justify-self: start; }
+
+  /* A character in a row: a 48px circle with its name under it, in a fixed 64px cell. The cells are
+     left-aligned with fixed spacing, so the characters form columns down the table. The rows are
+     tall on purpose: with a handful of themes per level there is room to show Xing's art. */
+  .dots { display: flex; gap: 4px; flex-wrap: wrap; }
+  .dot { width: 64px; display: flex; flex-direction: column; align-items: center; gap: 4px; flex: none; color: var(--text); font-weight: 700; font-size: 12px; line-height: 1.2; text-align: center; }
+  .dot > span:first-child { width: 48px; height: 48px; border-radius: 999px; display: grid; place-items: center; overflow: hidden; background: #fff; border: 2px solid var(--line); transition: border-color 120ms ease, transform 60ms ease; }
+  .dot:hover > span:first-child { border-color: var(--color-blue-300); }
+  .dot:active > span:first-child { transform: scale(0.94); }
+  .dot img { width: 78%; height: 78%; object-fit: contain; }
+  .dot img.is-fill { width: 100%; height: 100%; object-fit: cover; }
+  .dot > span:last-child { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .thumb { width: 72px; height: 54px; border-radius: 10px; object-fit: cover; background: var(--color-blue-50); flex: none; }
+  .thumb.is-sm { width: 48px; height: 48px; }
 }
 
 .tnum { font-variant-numeric: tabular-nums; }
