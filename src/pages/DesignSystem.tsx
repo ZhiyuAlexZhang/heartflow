@@ -1,13 +1,14 @@
 import { useState, type CSSProperties, type ReactNode } from 'react'
-import { Bar, Button, Chip, Empty, Icon, Input, Mark, PageTitle, Pulse, Segmented, Stepper, Toggle, Wordmark, cx, type IconName } from '@/design'
+import { Bar, Button, Chip, Empty, Icon, Input, Mark, PageTitle, Pulse, Segmented, Stepper, Tabs, Toggle, Wordmark, cx, type IconName } from '@/design'
+import { FlatColor } from '@/design/FlatColor'
 
 // The living styleguide for v0.7. Everything here is the real component or the real class, so this
 // page cannot drift from the app. The reasoning is in docs/HeartFlow-v0.7.md.
 const RAMP: Array<[string, string, string]> = [
-  ['50', '#EEF7FE', '选中的底色'], ['100', '#D9EEFD', '轨道'], ['200', '#AEDBFA', '选中的描边'], ['300', '#79C4F6', '焦点环'],
-  ['500', '#1899EE', '品牌色'], ['600', '#1283D1', '按钮的底边'], ['700', '#0D6AAB', '白底上的蓝字'], ['900', '#0A3B60', '遮罩'],
+  ['50', '#EDF8FE', '选中的底色'], ['100', '#D6F0FD', '选中的文字'], ['200', '#A6DEFB', '选中的描边'], ['300', '#6FCBF8', '焦点环'],
+  ['500', '#1CB0F6', '品牌色'], ['600', '#1899D6', '按钮的底边'], ['700', '#0E73A8', '白底上的蓝字'], ['900', '#0A3B60', '遮罩'],
 ]
-const GREYS: Array<[string, string]> = [['#22313F', '正文'], ['#56687A', '次要文字'], ['#8D9CAB', '禁用、待补'], ['#C8D2DC', '虚线描边'], ['#E2E8EE', '描边、轨道'], ['#F4F7FA', '输入框、悬停']]
+const GREYS: Array<[string, string]> = [['#3C3C3C', '正文'], ['#6B6B6B', '次要文字'], ['#A3A3A3', '禁用、待补'], ['#CFCFCF', '虚线描边'], ['#E5E5E5', '描边、轨道'], ['#F7F7F7', '输入框、悬停、侧边栏']]
 const ICONS: IconName[] = ['route', 'music', 'settings', 'mic', 'playCircle', 'book', 'headphones', 'board', 'note', 'image', 'key', 'sparkle', 'clock', 'download', 'share', 'refresh', 'search', 'more']
 
 export default function DesignSystem() {
@@ -21,12 +22,12 @@ export default function DesignSystem() {
       <Section title="原则">
         <ul className="space-y-4">
           {[
-            ['只有一个颜色。', '蓝色是品牌，也是唯一用在按钮和“正在播放”上的颜色。主题和角色不分配颜色，画面的色彩来自金幸老师的插画。'],
+            ['交互只用一个颜色。', '蓝色是品牌，也是唯一用在按钮和“正在播放”上的颜色。主题和角色不分配颜色，画面的色彩来自金幸老师的插画和主导航的图标。'],
             ['实心蓝只属于正在播放的那一段。', '上课时一眼就能找到它。没播的是白底，角色的核心音乐是浅蓝底。'],
             ['金色只标“重点”。', '绿色只表示完成和就绪，红色只表示删除。'],
-            ['白底，2px 冷灰描边，不用阴影。', '能按的东西下面有 4px 底边，按下去会沉。卡片 16px 圆角，按钮 12 到 16px。'],
+            ['白底，2px 浅灰描边，不用阴影。', '能按的东西下面有 4px 底边，按下去会沉。卡片 16px 圆角，按钮 12 到 16px。'],
             ['一屏一个实心主按钮。', '其余是白底蓝字。按钮写动词，按下去发生什么就写什么。'],
-            ['图标一套线条，一个颜色。', '图标自己不带颜色，也不用表情符号。'],
+            ['页面里的图标一套线条，一个颜色。', '只有左侧主导航用彩色插画图标，让菜单有辨识度。界面里不用表情符号。'],
           ].map(([h, b]) => (
             <li key={h} className="flex gap-3"><span className="mt-[9px] w-2 h-2 rounded-full bg-brand shrink-0" /><div><b className="font-extrabold text-(--text)">{h}</b> <span className="text-(--text-2)">{b}</span></div></li>
           ))}
@@ -36,9 +37,12 @@ export default function DesignSystem() {
       <Section title="标志">
         <div className="card p-6 flex flex-wrap items-center gap-x-10 gap-y-6">
           <Wordmark size="lg" />
-          <div className="flex items-end gap-4"><Mark size={72} /><Mark size={48} /><Mark size={32} /><Mark size={20} /></div>
+          <Wordmark />
+          <div className="rounded-[12px] bg-brand px-5 py-3"><span className="text-white text-[18px] leading-none tracking-[-0.01em]"><b className="font-black">HeartFlow</b> <span className="font-medium">for Teachers</span></span></div>
         </div>
-        <p className="text-(--text-2) mt-3">标志是时值线：一条长的，两条一拍的，四条短的。和教具卡片上角色脚下的橙色线是同一种记法，也是 App 的图标。</p>
+        <p className="text-(--text-2) mt-3">标志只有文字，写在一行里：HeartFlow 用最粗的字重，for Teachers 用常规字重，都是品牌蓝。放在蓝底上时用白色。</p>
+        <div className="card p-6 mt-4 flex items-end gap-4"><Mark size={72} /><Mark size={48} /><Mark size={32} /><Mark size={20} /></div>
+        <p className="text-(--text-2) mt-3">主屏幕图标和浏览器标签页需要一个方形图形，用的是时值线：一条长的，两条一拍的，四条短的。它只出现在 App 图标上，界面里不用。</p>
       </Section>
 
       <Section title="颜色">
@@ -67,7 +71,7 @@ export default function DesignSystem() {
           <h2 className="mt-3">秋天的故事 Level 2 24 / 800</h2>
           <h3 className="mt-3">卡片标题 17 / 800</h3>
           <p className="mt-3">正文 15 / 500，行高 1.6。老师看着孩子，点一下，音乐就换。Teachers tap, the music follows.</p>
-          <p className="mt-1 text-(--text-2)">次要文字 15 / 500，冷灰。</p>
+          <p className="mt-1 text-(--text-2)">次要文字 15 / 500，中性灰。</p>
           <div className="label mt-3">小标题 13 / 700</div>
           <div className="tnum text-[28px] font-black mt-3">12:34 <span className="text-[13px] font-bold text-(--text-2)">课堂时钟 28 / 900，等宽数字</span></div>
         </div>
@@ -91,31 +95,40 @@ export default function DesignSystem() {
         </div>
       </Section>
 
+      <Section title="标签">
+        <Tabs label="级别" value={seg} onChange={setSeg} options={[{ id: 'L2', label: 'Level 2', sub: 'Dalcroze II' }, { id: 'L3', label: 'Level 3', sub: 'RS I' }]} />
+      </Section>
+
       <Section title="选择">
         <div className="card p-6 flex flex-wrap items-center gap-x-8 gap-y-5">
-          <Segmented label="级别" value={seg} onChange={setSeg} options={[{ id: 'L2', label: 'Level 2', sub: 'Dalcroze II' }, { id: 'L3', label: 'Level 3', sub: 'RS I' }]} />
+          <Segmented label="信号响起时" value={seg} onChange={setSeg} options={[{ id: 'L2', label: '减弱' }, { id: 'L3', label: '暂停' }]} />
           <Toggle checked={on} onChange={setOn} label="蓝牙翻页笔" />
           <Stepper value={n} onChange={setN} suffix="分钟" />
           <div className="flex gap-2"><Chip onClick={() => {}} active>三拍子</Chip><Chip onClick={() => {}}>四拍子</Chip><Chip>Level 2</Chip></div>
         </div>
-        <div className="mt-4 max-w-sm"><Input placeholder="输入框：冷灰底，聚焦时变白" /></div>
+        <div className="mt-4 max-w-sm"><Input placeholder="输入框：浅灰底，聚焦时变白" /></div>
       </Section>
 
       <Section title="课程里的主题">
-        <div className="unit is-current">
-          <div className="unit-head">
-            <img src="img/autumn-story/cover.jpg" alt="" className="unit-cover" />
-            <div className="min-w-0 flex-1"><div className="text-[13px] font-bold text-white/85">主题 2　Autumn Story</div><h2 className="text-[22px] mt-0.5">秋天的故事</h2><div className="text-[14px] font-semibold text-white/90 mt-0.5">短短长乐句</div></div>
-            <Button variant="onBrand" icon="play">上课</Button>
+        <div className="tbl">
+          <div className="tbl-row tbl-head"><span>主题</span><span className="pl-1.5">角色</span></div>
+          <div className="tbl-row">
+            <div className="flex items-center gap-4 min-w-0"><img src="img/autumn-story/cover.jpg" alt="" className="thumb" /><div className="min-w-0"><div className="font-extrabold text-[17px]">秋天的故事</div><div className="text-[13px] text-(--text-2) truncate">短短长乐句</div></div></div>
+            <div className="dots">
+              {[['leaf', '秋叶'], ['squirrel', '松鼠'], ['bear', '大熊']].map(([f, n]) => <span key={f} className="dot"><span><img src={`img/autumn-story/${f}.png`} alt="" /></span><span>{n}</span></span>)}
+            </div>
           </div>
-          <ol className="track">
-            <li><span className="disc is-solid"><Icon name="mic" size={30} strokeWidth={2.25} /></span><b className="text-[13px] font-extrabold">主题歌</b></li>
-            <li><span className="disc"><img src="img/autumn-story/leaf.png" alt="" /></span><b className="text-[13px] font-extrabold">秋叶</b></li>
-            <li><span className="disc"><img src="img/autumn-story/squirrel.png" alt="" /></span><b className="text-[13px] font-extrabold">松鼠</b></li>
-            <li><span className="disc is-solid"><Icon name="headphones" size={30} strokeWidth={2.25} /></span><b className="text-[13px] font-extrabold">听辨</b></li>
-          </ol>
         </div>
-        <p className="text-(--text-2) mt-3">封面取自歌词单上的插画。轨道上的圆片按教学顺序排：主题歌，角色，最后是听辨。蓝色标题只给上次上到的那个主题。</p>
+        <p className="text-(--text-2) mt-3">课程是一张表：每个主题一行，列宽固定，封面、标题和角色上下对齐。圆圈只放角色，下面写名字，大小和间距固定、靠左排，不撑满整行。整行都可以点：点一行进入这个主题，点一个角色直接到那个角色。所以行里不放按钮，也不放箭头。主题歌和听辨不是角色，放在上课页面的底栏里。主题不多的时候行高放大一些，让插画看得清。</p>
+      </Section>
+
+      <Section title="页面的骨架">
+        <ul className="space-y-3 text-(--text-2)">
+          <li><b className="text-(--text) font-extrabold">三栏，用整条竖线分开。</b> 左侧菜单、主栏、右侧栏。主栏所有内容共用同一条左边线。</li>
+          <li><b className="text-(--text) font-extrabold">一组内容只用一个框。</b> 框里用横线分行，不再套框。标题写在框外面。</li>
+          <li><b className="text-(--text) font-extrabold">页面级的切换用下划线标签。</b> 标签下面是一条通栏横线。分段按钮只用在设置里的小选项上。</li>
+          <li><b className="text-(--text) font-extrabold">一屏只有一个实心蓝按钮。</b> 课程页上是右侧栏的“继续上课”。</li>
+        </ul>
       </Section>
 
       <Section title="一段音乐的四种状态">
@@ -141,6 +154,13 @@ export default function DesignSystem() {
         <div className="card p-5 flex flex-wrap gap-2">
           {ICONS.map(i => <span key={i} title={i} className="w-12 h-12 rounded-[12px] bg-blue-50 text-brand-ink grid place-items-center"><Icon name={i} size={24} strokeWidth={2.25} /></span>)}
         </div>
+      </Section>
+
+      <Section title="主导航的图标">
+        <div className="rounded-[16px] border-2 border-side-line bg-side p-5 flex flex-wrap gap-5">
+          {(['flag', 'book', 'music', 'settings'] as const).map(i => <FlatColor key={i} name={i} size={36} />)}
+        </div>
+        <p className="text-(--text-2) mt-3">彩色、实心、36px，只用在左侧菜单和手机底部导航。</p>
       </Section>
 
       <Section title="空状态">

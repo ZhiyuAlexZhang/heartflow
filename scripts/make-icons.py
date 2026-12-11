@@ -3,7 +3,7 @@
 four short, white on HeartFlow blue. Run from the app folder: python3 scripts/make-icons.py"""
 from PIL import Image, ImageDraw
 
-BLUE = (24, 153, 238)
+BLUE = (28, 176, 246)  # --color-blue-500, #1CB0F6
 S = 4  # supersample
 
 def mark(size, radius_frac, inset_frac):

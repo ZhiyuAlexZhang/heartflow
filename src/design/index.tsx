@@ -59,10 +59,29 @@ export function Segmented<T extends string>({ value, onChange, options, label, s
   )
 }
 
+/* ---------------------------------------------------------------- Tabs */
+// Underlined tabs on a full-width rule: the page-level switch (which level, which section).
+export function Tabs<T extends string>({ value, onChange, options, label, className }:
+  { value: T; onChange: (v: T) => void; options: Array<{ id: T; label: ReactNode; sub?: ReactNode }>; label: string; className?: string }) {
+  return (
+    <div role="tablist" aria-label={label} className={cx('flex gap-8 border-b-2 border-(--line)', className)}>
+      {options.map(o => {
+        const on = o.id === value
+        return (
+          <button key={o.id} role="tab" aria-selected={on} onClick={() => onChange(o.id)}
+            className={cx('-mb-[2px] h-12 border-b-[3px] inline-flex items-baseline gap-2 text-[15px] font-extrabold whitespace-nowrap transition-colors', on ? 'border-brand text-brand-ink' : 'border-transparent text-(--text-2) hover:text-(--text)')}>
+            {o.label}{o.sub && <span className={cx('text-[13px] font-bold', on ? 'text-brand-ink/75' : 'text-(--text-3)')}>{o.sub}</span>}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
 /* ---------------------------------------------------------------- Chip */
 // Chips are neutral. A category can carry a 6px dot; the fill never changes.
 export type Hue = NonNullable<Objective['color']>
-export const hueVar: Record<Hue, string> = { rose: '#79C4F6', violet: '#0D6AAB', jade: '#1899EE', moon: '#FFC83D', lilac: '#AEDBFA' }
+export const hueVar: Record<Hue, string> = { rose: '#6FCBF8', violet: '#0E73A8', jade: '#1CB0F6', moon: '#FFC83D', lilac: '#A6DEFB' }
 
 export function Chip({ color, children, onClick, active, className, dot }:
   { color?: Objective['color']; children: ReactNode; onClick?: () => void; active?: boolean; stage?: boolean; className?: string; solid?: boolean; dot?: boolean }) {
@@ -92,7 +111,7 @@ export function Pulse({ bars, size, live, beatMs, color, className }:
 }
 
 /* ---------------------------------------------------------------- Brand */
-/** The mark: duration lines (one long, two beats, four short) on the brand tile. Same drawing as the app icon. */
+/** The app icon's drawing: duration lines (one long, two beats, four short) on the brand tile. Not used in the interface; the logo there is the wordmark. */
 export function Mark({ size = 36 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" className="shrink-0">
@@ -105,15 +124,13 @@ export function Mark({ size = 36 }: { size?: number }) {
     </svg>
   )
 }
+/** The logo is type only, on one line: HeartFlow heavy, "for Teachers" regular, both in brand blue. */
 export function Wordmark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg'; stage?: boolean }) {
-  const mark = size === 'lg' ? 48 : size === 'sm' ? 30 : 36
+  const px = size === 'lg' ? 30 : size === 'sm' ? 17 : 18
   return (
-    <span className="inline-flex items-center gap-2.5 select-none whitespace-nowrap leading-none">
-      <Mark size={mark} />
-      <span className="flex flex-col gap-[3px]">
-        <span className="font-black text-(--text) tracking-[-0.01em]" style={{ fontSize: size === 'lg' ? 26 : size === 'sm' ? 16 : 18 }}>HeartFlow</span>
-        <span className="font-bold text-(--text-2)" style={{ fontSize: size === 'lg' ? 14 : 11.5 }}>for Teachers</span>
-      </span>
+    <span className="inline-flex items-baseline gap-[0.26em] select-none whitespace-nowrap text-brand leading-none tracking-[-0.01em]" style={{ fontSize: px }}>
+      <span className="font-black">HeartFlow</span>
+      <span className="font-medium">for Teachers</span>
     </span>
   )
 }

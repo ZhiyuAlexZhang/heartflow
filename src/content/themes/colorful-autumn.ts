@@ -11,7 +11,7 @@ export const COLORFUL_AUTUMN: ThemeMap = {
   goal: '四种基本时值 → 乐句与 Anapest → 旋律方向',
   pages: [
     {
-      id: 'movement', title: '孩子们的秋日律动', en: "Children's Autumn Movement",
+      id: 'movement', title: '孩子们的秋日律动', short: '秋日律动', en: "Children's Autumn Movement",
       target: '复习 4/4 中四种基本时值',
       hubs: [{
         id: 'children', name: '五彩秋天', en: 'Theme Song', art: I('sun-art.png'),
@@ -26,7 +26,7 @@ export const COLORFUL_AUTUMN: ThemeMap = {
       customSlots: 2,
     },
     {
-      id: 'phrase', title: '秋叶的乐句和大自然的节奏', en: 'Rhythm & Phrase of Autumn',
+      id: 'phrase', title: '秋叶的乐句和大自然的节奏', short: '乐句和节奏', en: 'Rhythm & Phrase of Autumn',
       target: '乐句 + Anapest 短短长',
       hubs: [{
         id: 'phrase', name: '秋叶的乐句', en: 'Musical Phrase', art: 'img/autumn-story/leaf.png',
@@ -46,7 +46,7 @@ export const COLORFUL_AUTUMN: ThemeMap = {
       ],
     },
     {
-      id: 'where', title: '叶子去哪里了？', en: 'Where Did the Leaves Go?',
+      id: 'where', title: '叶子去哪里了？', short: '叶子去哪里', en: 'Where Did the Leaves Go?',
       target: '旋律方向：往上还是往下？',
       hubs: [{
         id: 'where', name: '叶子去哪里了', en: 'Up or down?', art: I('leaves-down.png'),
